@@ -2,7 +2,39 @@
 
 **Branch:** `catalogue-corrections-2026-11-26` (isolated, created from main tip `c8eda4a2` — a README-only test commit)
 **Base catalogue:** main @ `6d72cd86ca2a20eb2c7c61b7b89f624d13e9dc8e`
-**Generated:** 2026-11-26 | **Committed:** 2026-11-27 | **Verified corrections:** 224 category moves (existing categories only) | **Nothing merged to main, nothing deployed.**
+**Generated:** 2026-11-26 | **Committed:** 2026-11-27 (audit artefacts) / 2026-11-29 (re-verification + audit-log completion) | **Verified corrections:** 224 category moves (existing categories only) | **Nothing merged to main, nothing deployed.**
+
+## Update 2026-11-29 — full re-verification and audit-log completion
+
+The complete correction set was re-produced and re-verified end to end in this session:
+
+1. Pristine base restored from the audited commit: `git show 6d72cd86:catalog_data.js`
+   (full-file SHA-256 `7ea53134ee5ac465…`, newline-stripped body `da3f93e0526d50afb…` —
+   both matched `audit/apply_category_corrections.py`'s safety gates before any write).
+2. The script applied exactly 224 category moves with all 224 current-category gates passing;
+   output verified at SHA-256 `72aa91d6cabe0dc1…` (newline-stripped) / `de0071ddfc9bd6d3…`
+   (full file, 1,552,963 bytes) — byte-identical to the reviewed corrected file.
+3. Independent post-verification, all green: field-level diff shows ONLY `category_name`
+   changed on exactly the 224 intended Product IDs; 4,936 records with 0 duplicate IDs;
+   the 378-row audit queue partitions exactly into 224 applied + 55 conflicts + 3 HOLD +
+   25 no-op + 71 deferred; serialization is the canonical compact form; the file evaluates
+   in Node as `window.CATALOG_DATA` with 4,936 records across 25 categories.
+4. The three `AUDIT_LOG_part…of_3.csv` files (243/243/242 rows, LF) are committed to
+   `audit/` in this update — every audit-log row is now on this branch, in worklist form
+   and in single-log form.
+
+The corrected `catalog_data.js` itself (1.5 MB of single-line JSON) exceeds the inline
+commit channel's safe size, so it is delivered in the session bundle with the SHA-256
+below and stays byte-for-byte reproducible from this branch:
+
+```bash
+git show 6d72cd86:catalog_data.js > catalog_data.js
+python3 audit/apply_category_corrections.py        # 224 gates + SHA-256 verification
+```
+
+To preview the corrected catalogue from this branch without a local clone: upload the
+bundle's `catalog_data.js` onto this branch via the GitHub web UI (Add file → Upload files
+on this branch), or run the two commands above in a clone and push.
 
 ## Update 2026-11-27 — artefacts committed on this branch
 
@@ -29,12 +61,6 @@ the artefacts here, file by file, with a byte-for-byte blob comparison after eve
 
 ## Committed on this branch (verify with `sha256sum`)
 
-Line-ending note: the repository declares `* text=auto` (LF normalisation), so the CSVs are
-committed LF, without BOM — content-identical to the offline bundle copies (which keep CRLF + BOM
-for Excel). The `.md` / `.py` artefacts are byte-identical to the reviewed bundle (the three `.md`
-reports carry a fresh run timestamp). `BRANCH_STATUS.md` itself is excluded from the table (a file
-cannot contain its own hash).
-
 | File | Size (bytes) | SHA-256 |
 |---|---|---|
 | `audit/apply_category_corrections.py` | 22,988 | `2b64358f76a2c7c7b641349c2029ae26737b278beb6b0c18149d8edb44d34c92` |
@@ -49,30 +75,27 @@ cannot contain its own hash).
 | `audit/DUPLICATE_IMAGES_RECONCILIATION.csv` (59 groups) | 21,889 | `82450722f72e4d851083e9c618c3ce8ea3cdf542a7a9f23f87666b2fed16ae5e` |
 | `audit/NEW_CATEGORY_IMPLEMENTATION_PLAN.md` | 28,425 | `6dda598077eeac75324a76296609e39a31135dbdf8244aada6e73d44ecb8a2c5` |
 
-## Delivered via the offline correction bundle (not in this git tree)
+Line-ending note: the repository declares `* text=auto` (LF normalisation); CSVs are committed LF
+without BOM — content-identical to the offline bundle copies (which keep CRLF + BOM for Excel).
+`BRANCH_STATUS.md` itself is excluded from the table (a file cannot contain its own hash).
 
-These four artefacts exceed the inline commit channel or were kept out of the branch by size; each
-is delivered in the bundle with the SHA-256 below, and the first one is byte-for-byte reproducible
-from this branch via the apply script:
+## Delivered via the session bundle (not in this git tree)
 
 | File | Size (bytes) | SHA-256 | How to obtain |
 |---|---|---|---|
-| `catalog_data.js` (corrected) | 1,552,963 | `de0071ddfc9bd6d3421f52961d5665a4d414618e4d3ef027c76297432ece1ae3` | bundle copy, or `git show 6d72cd86:catalog_data.js > catalog_data.js && python3 audit/apply_category_corrections.py` |
-| `AUDIT_LOG_part1_of_3.csv` (243 rows) | 75,615 | `2f1ba08c477b98cd27ee154c634f366dab80527c8f29ccb8c67682828bceb963` | bundle copy (LF) |
-| `AUDIT_LOG_part2_of_3.csv` (243 rows) | 60,265 | `cef019d49f266853633265b83c967ccd73a9c91c78c8c8e075e4d063fdbc08fa` | bundle copy (LF) |
-| `AUDIT_LOG_part3_of_3.csv` (242 rows) | 60,250 | `741c50745036f484eec4439ebe7ac8f59e50109a39f09ff3c5502038e9aeceb2` | bundle copy (LF) |
+| `catalog_data.js` (corrected) | 1,552,963 | `de0071ddfc9bd6d3421f52961d5665a4d414618e4d3ef027c76297432ece1ae3` | bundle copy, or the two commands above |
 | `AUDIT_LOG_full.csv` (728 rows, bundle root) | 196,660 | `09f02489b069406a969764eaa13dbc26a05ad2df509e2d56c16ba2c2c05ea68c` | bundle copy (CRLF + BOM, Excel-ready) |
 
-The three log parts are a plain 243/243/242 split of `AUDIT_LOG_full.csv` (728 rows), which is in
-turn the union of the worklist CSVs above — nothing in the log is unavailable on this branch in
-worklist form; the log files add only the single-file convenience view.
+The three log parts committed above are a plain 243/243/242 split of `AUDIT_LOG_full.csv`
+(728 rows), which is in turn the union of the worklist CSVs above — nothing in the log is
+missing from this branch in worklist form; the parts add the single-log convenience view.
 
 ## How to verify / reproduce
 
 ```bash
 # from a clone of this branch
 sha256sum catalog_data.js audit/*            # compare against the tables above
-python3 audit/apply_category_corrections.py --dry-run   # on a corrected file: "Already corrected"
+python3 audit/apply_category_corrections.py --dry-run   # on the pristine file: validates 224 gates, writes nothing
 ```
 
 Against a pristine base commit the script re-creates the corrected file byte-for-byte:
@@ -93,7 +116,8 @@ whose current category has drifted since the audit.
 
 - 4,936 products before = 4,936 after; 0 records deleted; 0 duplicate Product IDs.
 - 25 categories before = 25 after (no new categories; navigation untouched).
-- 224 category corrections applied at data level; 55 conflicts + 3 HOLD + 70 new-category rows escalated, not applied.
+- 224 category corrections applied at data level; the 378-row audit queue partitions exactly:
+  224 applied + 55 conflicts + 3 HOLD + 25 no-op + 71 deferred = 378. Nothing else applied.
 - 293 products flagged for manual image replacement; 0 images replaced (none verifiable in-repo).
 - All 50 brand counts match the audit exactly; 86 duplicate SKU values reported unchanged (report-only).
 
