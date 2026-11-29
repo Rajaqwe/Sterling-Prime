@@ -19,7 +19,7 @@ The complete correction set was re-produced and re-verified end to end in this s
    the 378-row audit queue partitions exactly into 224 applied + 55 conflicts + 3 HOLD +
    25 no-op + 71 deferred; serialization is the canonical compact form; the file evaluates
    in Node as `window.CATALOG_DATA` with 4,936 records across 25 categories.
-4. The three `AUDIT_LOG_part…of_3.csv` files (243/243/242 rows, LF) are committed to
+4. The three `AUDIT_LOG_part…of_3.csv` files (243/243/242 rows, LF) were committed to
    `audit/` in this update — every audit-log row is now on this branch, in worklist form
    and in single-log form.
 
@@ -74,6 +74,9 @@ the artefacts here, file by file, with a byte-for-byte blob comparison after eve
 | `audit/MANUAL_IMAGE_REPLACEMENTS.csv` (293 rows) | 64,820 | `c6b9f08fc7f13031d35d0774027a5c068a77adc917625ab92822572c97b44b35` |
 | `audit/DUPLICATE_IMAGES_RECONCILIATION.csv` (59 groups) | 21,889 | `82450722f72e4d851083e9c618c3ce8ea3cdf542a7a9f23f87666b2fed16ae5e` |
 | `audit/NEW_CATEGORY_IMPLEMENTATION_PLAN.md` | 28,425 | `6dda598077eeac75324a76296609e39a31135dbdf8244aada6e73d44ecb8a2c5` |
+| `audit/AUDIT_LOG_part1_of_3.csv` (243 rows) | 75,615 | `2f1ba08c477b98cd27ee154c634f366dab80527c8f29ccb8c67682828bceb963` |
+| `audit/AUDIT_LOG_part2_of_3.csv` (243 rows) | 60,265 | `cef019d49f266853633265b83c967ccd73a9c91c78c8c8e075e4d063fdbc08fa` |
+| `audit/AUDIT_LOG_part3_of_3.csv` (242 rows) | 60,250 | `741c50745036f484eec4439ebe7ac8f59e50109a39f09ff3c5502038e9aeceb2` |
 
 Line-ending note: the repository declares `* text=auto` (LF normalisation); CSVs are committed LF
 without BOM — content-identical to the offline bundle copies (which keep CRLF + BOM for Excel).
