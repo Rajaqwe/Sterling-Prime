@@ -49,9 +49,68 @@ jobs:
           path.write_text(html, encoding="utf-8")
           PY
 
+      - name: Prepare Cloudflare Pages output
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 - <<'PY'
+          import re
+          import shutil
+          from pathlib import Path
+          from urllib.parse import unquote
+
+          out = Path(".cloudflare-pages")
+          if out.exists():
+              shutil.rmtree(out)
+          out.mkdir()
+
+          # Copy the website files.
+          required = [
+              "index.html",
+              "_headers",
+              "catalog_data.js",
+              "product_descriptions.js",
+              "product_images.js",
+              "product_images.json",
+          ]
+          for name in required:
+              src = Path(name)
+              if not src.is_file():
+                  raise SystemExit(f"Missing required deploy file: {name}")
+              shutil.copy2(src, out / name)
+
+          if Path("CNAME").is_file():
+              shutil.copy2("CNAME", out / "CNAME")
+
+          if Path("assets").is_dir():
+              shutil.copytree("assets", out / "assets")
+
+          # Collect only referenced product images (thumbs & full) so we stay below Cloudflare's 20,000-file limit.
+          refs = set()
+          for name in ("index.html", "catalog_data.js", "product_images.js", "product_images.json"):
+              text = Path(name).read_text(encoding="utf-8", errors="ignore")
+              for m in re.findall(r"""products/(?:full|thumbs)/[^"'\r\n<>?\\|]+""", text):
+                  refs.add(unquote(m).lstrip("./"))
+
+          copied = 0
+          for rel in sorted(refs):
+              src = Path(rel)
+              if src.is_file():
+                  dst = out / rel
+                  dst.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(src, dst)
+                  copied += 1
+
+          total_files = sum(1 for p in out.rglob("*") if p.is_file())
+          print(f"Prepared .cloudflare-pages: {copied} product images, {total_files} total files")
+          if total_files >= 20000:
+              raise SystemExit(f"Too many files for Cloudflare Pages ({total_files} >= 20000)")
+          PY
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy . --project-name=sterling-prime-live
+          command: pages deploy .cloudflare-pages --project-name=sterling-prime-live
