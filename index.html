@@ -6172,8 +6172,8 @@ nav button.btn {
           <span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
         </button>
         <div class="faq-ans-wrap"><div class="faq-ans-inner"><div class="faq-ans">
-          Every B2B order ships with a compliant tax invoice under <strong>GSTIN 27AAECN3915G1ZJ</strong> with accurate HSN codes (typically 18% GST depending on product category) so your finance team claims full input tax credit cleanly. We support corporate Purchase Orders (POs), vendor registration forms, and NEFT/RTGS settlements.
-          <div class="faq-tags"><span>GSTIN: 27AAECN3915G1ZJ</span><span>Full ITC Eligible</span><span>PO &amp; Vendor Onboarding</span></div>
+          Every B2B order ships with a compliant tax invoice and accurate HSN codes (typically 18% GST depending on product category) so your finance team can manage input tax credit. We support corporate Purchase Orders (POs), vendor registration forms, and NEFT/RTGS settlements.
+          <div class="faq-tags"><span>Full ITC Eligible</span><span>PO &amp; Vendor Onboarding</span></div>
         </div></div></div>
       </article>
 
@@ -6236,7 +6236,7 @@ nav button.btn {
 <a class="cr rv" style="--d:.34s" href="tel:+917041614713"><span class="cc"><svg class="ci " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><span><small>Mobile</small><b>+91 70416 14713</b></span><i>→</i></a>
 <a class="cr rv" style="--d:.4s" href="mailto:info@mysterling.in"><span class="cc"><svg class="ci " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>Email</small><b>info@mysterling.in</b></span><i>→</i></a>
 <a class="cr rv" style="--d:.46s" target="_blank" rel="noopener" href="https://wa.me/918758294908?text=Hi%20Sterling%20Prime%2C%20I%20would%20like%20to%20discuss%20corporate%20gifting%20requirements."><span class="cc"><svg class="ci " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1112 20a8 8 0 01-3.8-.9z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1-1.5-2-1-1 .7a4 4 0 01-1.7-1.7l.7-1-1-2z"/></svg></span><span><small>WhatsApp</small><b>Chat with us</b></span><i>→</i></a></div></div>
-<div class="ct-facts"><div class="cf rv" style="--d:.3s"><svg class="ci " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h6M7 14h4"/></svg><small>GSTIN</small><b id="gst">27AAECN3915G1ZJ</b><button type="button" id="cpy">Copy</button></div>
+<div class="ct-facts">
 <div class="cf rv" style="--d:.4s"><svg class="ci " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 9h8v12M7 9h2M7 13h2M7 17h2M15 13h2M15 17h2"/></svg><small>Established in</small><b>Maharashtra, India</b></div>
 <div class="cf rv" style="--d:.5s"><svg class="ci " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><small>Delivery</small><b>Pan India · 10–12 days</b><em>from date of confirmation</em></div></div></section>
 <footer><div class="fbig" aria-hidden="true">Gift. Delight. Repeat.</div><img id="flg" alt="Sterling Prime" style="height:64px;width:auto"><h2>Let’s make every desk a brand experience.</h2><a class="btn" href="https://wa.me/918758294908?text=Hi%20Sterling%20Prime%2C%20I%20would%20like%20to%20discuss%20corporate%20gifting%20requirements.">Chat on WhatsApp</a><p>Thoughtful Gifts. Stronger Relationships.<br>© 2026 Sterling Prime. All Rights Reserved. www.mysterling.in • Pan-India Corporate Gifting Solutions</p></footer>
@@ -7187,9 +7187,6 @@ const io=new IntersectionObserver(a=>a.forEach(e=>{if(!e.isIntersecting)return;i
 ab.querySelectorAll('[data-c]').forEach(e=>io.observe(e))})();
 </script>
 <script>
-(()=>{const b=document.querySelector('#cpy');if(!b)return;b.onclick=async()=>{const t=document.querySelector('#gst').textContent;try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNode(document.querySelector('#gst'));getSelection().removeAllRanges();getSelection().addRange(r);try{document.execCommand('copy')}catch(_){}}b.textContent='Copied ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1800)}})();
-</script>
-<script>
 (()=>{const hv=document.querySelector('#hv');if(!hv)return;hv.querySelectorAll('.hc').forEach(b=>{const p=findIH(+b.dataset.n);b.querySelector('img').onerror=()=>b.classList.add('nf');b.querySelector('img').src=p.u;b.querySelector('img').alt=p.n;b.title=p.n;b.onclick=()=>openP(p)});
 addEventListener('pointermove',e=>{hv.style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(2));hv.style.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(2))})})();
 </script>
@@ -7550,7 +7547,7 @@ tzT=setTimeout(showTz,1200);
     { id: 'clients',    num: '08', label: 'Clients',      sub: 'Trusted pharma & enterprises',dark: false },
     { id: 'about',      num: '09', label: 'Our Story',    sub: 'Quality, craft & trust',      dark: true  },
     { id: 'faq',        num: '10', label: 'B2B FAQ',      sub: 'MOQ, GST, samples & art',     dark: false },
-    { id: 'contact',    num: '11', label: 'Contact',      sub: 'Mumbai studio & GSTIN',       dark: false }
+    { id: 'contact',    num: '11', label: 'Contact',      sub: 'Mumbai studio & contact',       dark: false }
   ];
 
   const rail     = document.getElementById('spqn');
