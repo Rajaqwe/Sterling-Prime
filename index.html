@@ -7787,9 +7787,6 @@ const io=new IntersectionObserver(a=>a.forEach(e=>{if(!e.isIntersecting)return;i
 ab.querySelectorAll('[data-c]').forEach(e=>io.observe(e))})();
 </script>
 <script>
-(()=>{const b=document.querySelector('#cpy');if(!b)return;b.onclick=async()=>{const t=document.querySelector('#gst').textContent;try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNode(document.querySelector('#gst'));getSelection().removeAllRanges();getSelection().addRange(r);try{document.execCommand('copy')}catch(_){}}b.textContent='Copied ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1800)}})();
-</script>
-<script>
 (()=>{const hv=document.querySelector('#hv');if(!hv)return;hv.querySelectorAll('.hc').forEach(b=>{const p=findIH(+b.dataset.n);b.querySelector('img').onerror=()=>b.classList.add('nf');b.querySelector('img').src=p.u;b.querySelector('img').alt=p.n;b.title=p.n;b.onclick=()=>openP(p)});
 addEventListener('pointermove',e=>{hv.style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(2));hv.style.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(2))})})();
 </script>
