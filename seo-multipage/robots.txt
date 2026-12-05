@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mysterling.in/seo-multipage/sitemap.xml
