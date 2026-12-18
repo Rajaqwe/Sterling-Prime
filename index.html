@@ -7475,7 +7475,7 @@ ab.querySelectorAll('[data-c]').forEach(e=>io.observe(e))})();
 (()=>{const hv=document.querySelector('#hv');if(!hv)return;hv.querySelectorAll('.hc').forEach(b=>{const p=findIH(+b.dataset.n);b.querySelector('img').onerror=()=>b.classList.add('nf');b.querySelector('img').src=p.u;b.querySelector('img').alt=p.n;b.title=p.n;b.onclick=()=>openP(p)});
 addEventListener('pointermove',e=>{hv.style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(2));hv.style.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(2))})})();
 </script>
-<script>(()=>{if(innerWidth>768&&!matchMedia('(pointer:coarse)').matches){const s=document.createElement('script');s.defer=true;s.src='assets/chat/butterfly-dots.js';document.body.appendChild(s)}})();</script>
+<script>(()=>{if(innerWidth>768&&!matchMedia('(pointer:coarse)').matches){const loadBf=()=>{const s=document.createElement('script');s.src='assets/chat/butterfly-dots.js';document.body.appendChild(s)};const sched=()=>{'requestIdleCallback'in window?requestIdleCallback(loadBf,{timeout:2000}):setTimeout(loadBf,2000)};document.readyState==='complete'?sched():addEventListener('load',sched,{once:true})}})();</script>
 <script>
 (()=>{const q=s=>document.querySelector(s),rm=matchMedia('(prefers-reduced-motion:reduce)').matches,src=q('#cur img').src;
 /* rotating word */
