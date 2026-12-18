@@ -79,9 +79,10 @@ function uploadStatic(){
 }
 
 const RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let cw=0,ch=0,dpr=1,rs=1,fs=1,dw=0,dh=0,cx=0,cy=0,ox=0,oy=0,R=120,R2=14400,MAXD=162,MAXD2=26244,posInit=false;
+let cw=0,ch=0,heroLeft=0,heroDocTop=0,dpr=1,rs=1,fs=1,dw=0,dh=0,cx=0,cy=0,ox=0,oy=0,R=120,R2=14400,MAXD=162,MAXD2=26244,posInit=false;
 function layout(force){
   const rect=hero.getBoundingClientRect();
+  heroLeft=rect.left+window.scrollX;heroDocTop=rect.top+window.scrollY;
   const nw=Math.round(rect.width),nh=Math.round(rect.height);
   if(!nw||!nh)return;
   if(!force&&nw===cw&&nh===ch)return;
@@ -138,14 +139,20 @@ let hintShown=false,hintHidden=false;
 function showHint(){if(!hintShown){hintShown=true;hint.classList.remove('gone');}}
 function hideHint(){if(hintShown&&!hintHidden){hintHidden=true;hint.classList.add('gone');}}
 function isBlocked(target){return !!(target&&target.closest&&target.closest('#cbw,dialog,#slTray,#slDrawer,nav'));}
-function onPointerMove(e){
-  if(!vis||isBlocked(e.target)){mx=-1e5;my=-1e5;return;}
-  const r=hero.getBoundingClientRect();
-  const x=e.clientX-r.left,y=e.clientY-r.top;
+let ptrRaf=0,ptrX=0,ptrY=0,ptrTarget=null;
+function flushPointerMove(){
+  ptrRaf=0;
+  if(!vis||_tabHidden||isBlocked(ptrTarget)){mx=-1e5;my=-1e5;return;}
+  const x=ptrX-(heroLeft-window.scrollX),y=ptrY-(heroDocTop-window.scrollY);
   if(x<-R||x>cw+R||y<-R||y>ch+R){mx=-1e5;my=-1e5;return;}
   if(mx<-1e4){pmx=x;pmy=y;}
   mx=x;my=y;
   if(introDone&&x>=ox-36&&x<=ox+dw+36&&y>=oy-36&&y<=oy+dh+36)hideHint();
+}
+function onPointerMove(e){
+  if(!vis||_tabHidden){mx=-1e5;my=-1e5;return;}
+  ptrX=e.clientX;ptrY=e.clientY;ptrTarget=e.target;
+  if(!ptrRaf)ptrRaf=requestAnimationFrame(flushPointerMove);
 }
 function onPointerDown(e){
   if(!vis||isBlocked(e.target))return;
@@ -160,12 +167,20 @@ function onPointerDown(e){
 }
 window.addEventListener('pointermove',onPointerMove,{passive:true});
 window.addEventListener('pointerdown',onPointerDown,{passive:true});
-document.addEventListener('mouseleave',function(){mx=-1e5;my=-1e5;});
-window.addEventListener('blur',function(){mx=-1e5;my=-1e5;});
+document.addEventListener('mouseleave',function(){if(ptrRaf){cancelAnimationFrame(ptrRaf);ptrRaf=0;}mx=-1e5;my=-1e5;});
+window.addEventListener('blur',function(){if(ptrRaf){cancelAnimationFrame(ptrRaf);ptrRaf=0;}mx=-1e5;my=-1e5;});
 let rz;const rb=()=>{clearTimeout(rz);rz=setTimeout(()=>layout(false),120);};
 window.addEventListener('resize',rb);
 if(window.ResizeObserver)new ResizeObserver(rb).observe(hero);
-if(window.IntersectionObserver)new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(hero);
+let frameRaf=0;
+function syncLoop(){
+  if(vis&&!_tabHidden&&!contextLost){
+    if(!frameRaf){last=performance.now();frameRaf=requestAnimationFrame(frame);}
+  }else if(frameRaf){
+    cancelAnimationFrame(frameRaf);frameRaf=0;
+  }
+}
+if(window.IntersectionObserver)new IntersectionObserver(e=>{vis=e[0].isIntersecting;syncLoop();}).observe(hero);
 
 function burst(bx,by){
   const BR=R*2.3,BR2=BR*BR;
@@ -187,12 +202,12 @@ const SWIPE=15,DRAG=110;
 let last=performance.now(),t0=0,introT0=-1;
 window.__dots={n:N,info:function(){return{fps:Math.round(1000/emaDt),tier:tier,active:na,res:rs};}};
 
-let _tabHidden=document.hidden;document.addEventListener('visibilitychange',()=>{_tabHidden=document.hidden;});
+let _tabHidden=document.hidden;document.addEventListener('visibilitychange',()=>{_tabHidden=document.hidden;syncLoop();});
 
 function frame(now){
-  if(_tabHidden){requestAnimationFrame(frame);return;}
-  requestAnimationFrame(frame);
-  if(!vis||contextLost){last=now;return;}
+  frameRaf=0;
+  if(_tabHidden||!vis||contextLost){last=now;return;}
+  frameRaf=requestAnimationFrame(frame);
   let dtms=now-last;last=now;
   if(dtms>50)dtms=50;if(dtms<=0)dtms=1;
   const dt=dtms/1000;
@@ -275,6 +290,6 @@ function frame(now){
   gl.bufferSubData(gl.ARRAY_BUFFER,0,pos.subarray(0,na*2));
   gl.drawArrays(gl.POINTS,0,na);
 }
-requestAnimationFrame(frame);
+syncLoop();
 })();
 
