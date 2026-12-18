@@ -18,12 +18,15 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Sterling Prime","url":"https://mysterling.in/","logo":"https://mysterling.in/assets/img/sterling-logo.png","email":"info@mysterling.in","telephone":"+91-9054935136","areaServed":"IN"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
 <style>
+@font-face{font-family:'Bricolage Grotesque Fallback';src:local("Arial"),local("Liberation Sans"),local("Roboto"),local("DejaVu Sans");size-adjust:107%;ascent-override:86.92%;descent-override:25.23%;line-gap-override:0%}
+@font-face{font-family:'Plus Jakarta Sans Fallback';src:local("Arial"),local("Liberation Sans"),local("Roboto"),local("DejaVu Sans");size-adjust:100%;ascent-override:103.8%;descent-override:22.2%;line-gap-override:0%}
 :root{interpolate-size:allow-keywords;color-scheme:light;--bg:#fbf8ff;--s:#ffffff;--tx:#1b1438;--mu:#5d567e;--pk:#ff3d9a;--or:#ff9a1f;--bl:#2f8bff;--vi:#8b4dff;--g:linear-gradient(120deg,var(--pk),var(--or) 45%,var(--bl) 80%,var(--vi));box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 dialog:modal{overscroll-behavior:contain}dialog::backdrop{overflow:hidden;overscroll-behavior:contain}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:clip}
-body{background:linear-gradient(120deg,#fbe5f2 0%,#f7efff 48%,#e5efff 100%) fixed;color:var(--tx);font:400 1rem/1.55 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip}
+body{background:linear-gradient(120deg,#fbe5f2 0%,#f7efff 48%,#e5efff 100%) fixed;color:var(--tx);font:400 1rem/1.55 'Bricolage Grotesque','Bricolage Grotesque Fallback',system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid var(--or);outline-offset:3px}
 nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:22px;padding:12px 5vw;padding-top:calc(12px + env(safe-area-inset-top,0px));background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(14px)}
 nav img{height:38px}nav .sp{flex:1}nav a.l{color:var(--mu);font-weight:600}nav a.l:hover{color:var(--tx)}
@@ -78,8 +81,8 @@ dialog::backdrop{background:#1b143899;backdrop-filter:blur(6px)}
 .ring{height:620px;perspective:1500px;display:grid;place-items:center;overflow:hidden;touch-action:pan-y;user-select:none}
 .rs{position:relative;width:170px;height:232px;transform-style:preserve-3d;cursor:grab}.rs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;box-shadow:0 24px 40px -12px #2b1a6a66;-webkit-user-drag:none;}
 .rv{opacity:0;transform:perspective(800px) rotateX(24deg) translateY(34px);transition:1s cubic-bezier(.2,.9,.2,1)}.rv.in{opacity:1;transform:none}
-#cbw{--cg:linear-gradient(135deg,#2b2e83,#8e2b88,#e62263,#f47920);--bg:#fff;--panel:#fff;--bub:#f2eff9;--tx:#333;--mut:#777;--line:rgba(43,46,131,.14);--ink:#1c1e55;color-scheme:light;font-family:"Plus Jakarta Sans","Segoe UI",Roboto,sans-serif}
-#cbw #fab{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:62px;height:62px;border:0;border-radius:50%;background:var(--cg);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(230,34,99,.4);animation:ring 2.6s infinite;z-index:40;font:800 24px 'Plus Jakarta Sans',sans-serif;border:3px solid #fff}
+#cbw{--cg:linear-gradient(135deg,#2b2e83,#8e2b88,#e62263,#f47920);--bg:#fff;--panel:#fff;--bub:#f2eff9;--tx:#333;--mut:#777;--line:rgba(43,46,131,.14);--ink:#1c1e55;color-scheme:light;font-family:"Plus Jakarta Sans","Plus Jakarta Sans Fallback","Segoe UI",Roboto,sans-serif}
+#cbw #fab{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:62px;height:62px;border:0;border-radius:50%;background:var(--cg);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(230,34,99,.4);animation:ring 2.6s infinite;z-index:40;font:800 24px 'Plus Jakarta Sans','Plus Jakarta Sans Fallback',sans-serif;border:3px solid #fff}
 #cbw #fab::after{content:'';position:absolute;right:0;bottom:0;width:14px;height:14px;border-radius:50%;background:#3ddc84;border:2px solid #fff}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(230,34,99,.45),0 12px 30px rgba(230,34,99,.4)}70%,100%{box-shadow:0 0 0 18px rgba(230,34,99,0),0 12px 30px rgba(230,34,99,.4)}}
 #cbw #box{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 32px));height:min(620px,calc(100% - 48px));display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 70px rgba(43,46,131,.3);transform-origin:bottom right;opacity:0;transform:scale(.88) translateY(24px);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);z-index:41}
@@ -109,14 +112,14 @@ dialog::backdrop{background:#1b143899;backdrop-filter:blur(6px)}
 #cbw .dots span:nth-child(3){animation-delay:.3s}
 @keyframes bl{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-4px)}}
 #cbw .opts{display:flex;flex-wrap:wrap;gap:10px;padding-left:44px;animation:in .35s both}
-#cbw .o{display:inline-flex;justify-content:center;border:0;cursor:pointer;background:var(--cg);color:#fff;font:700 14px 'Plus Jakarta Sans',sans-serif;padding:12px 22px;border-radius:99px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+#cbw .o{display:inline-flex;justify-content:center;border:0;cursor:pointer;background:var(--cg);color:#fff;font:700 14px 'Plus Jakarta Sans','Plus Jakarta Sans Fallback',sans-serif;padding:12px 22px;border-radius:99px;text-decoration:none;transition:transform .2s,box-shadow .2s}
 #cbw .o:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(230,34,99,.3)}
 #cbw .b .o{width:100%;box-sizing:border-box;margin-top:12px}
 #cbw .note{font-size:12px;color:var(--mut);text-align:center;margin-top:10px}
 #cbw #foot{display:none;padding:12px 16px 14px;border-top:1px solid var(--line)}
 #cbw #foot.on{display:block}
 #cbw #foot form{display:flex;gap:10px}
-#cbw #foot input{flex:1;min-width:0;font:15px 'Plus Jakarta Sans',sans-serif;padding:12px 16px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--tx);outline:none}
+#cbw #foot input{flex:1;min-width:0;font:15px 'Plus Jakarta Sans','Plus Jakarta Sans Fallback',sans-serif;padding:12px 16px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--tx);outline:none}
 #cbw #foot input:focus{border-color:#8e2b88}
 #cbw #foot button{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:var(--cg);color:#fff;cursor:pointer}
 #cbw #err{color:#e62263;font-size:12px;margin:0 0 6px 8px}
@@ -523,13 +526,13 @@ dialog{max-width:min(clamp(900px,62vw,1400px),94vw)}
 /* ===== Butterfly shortlist ===== */
 .card-open{display:block;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:inherit}
 .card-open:focus-visible{outline:3px solid var(--or);outline-offset:-3px}
-.sl-add{position:absolute;top:10px;right:10px;z-index:3;display:flex;align-items:center;gap:6px;height:38px;min-width:38px;padding:0 9px;border-radius:99px;border:1.5px solid #ffffffcc;background:#fffffff0;color:var(--pk);font:800 .78rem 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 18px -8px #2b1a6a99;transition:background .25s,color .25s,transform .25s;backdrop-filter:blur(6px)}
+.sl-add{position:absolute;top:10px;right:10px;z-index:3;display:flex;align-items:center;gap:6px;height:38px;min-width:38px;padding:0 9px;border-radius:99px;border:1.5px solid #ffffffcc;background:#fffffff0;color:var(--pk);font:800 .78rem 'Bricolage Grotesque','Bricolage Grotesque Fallback',system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 18px -8px #2b1a6a99;transition:background .25s,color .25s,transform .25s;backdrop-filter:blur(6px)}
 .sl-add svg{width:20px;height:20px;flex:none}.sl-add span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s}
 @media(hover:hover){.card:hover .sl-add span,.sl-add:focus-visible span{max-width:130px}}
 .sl-add:hover{background:var(--g);color:#fff;border-color:transparent;transform:scale(1.05)}.sl-add[aria-pressed=true]{background:var(--g);color:#fff;border-color:transparent}
 .sl-add:focus-visible,.sl-tray:focus-visible,.sl-x:focus-visible,#slPop:focus-visible{outline:3px solid var(--or);outline-offset:3px}
 #slPop[aria-pressed=true]{background:#f3ecff;border-color:var(--vi);color:var(--vi)}
-.sl-tray{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 10px;border:0;border-radius:99px;background:#1b1438;color:#fff;font:800 1rem 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer;box-shadow:0 20px 40px -14px #1b1438aa;transform:translate(-50%,140%);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,.9,.2,1),opacity .3s}
+.sl-tray{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 10px;border:0;border-radius:99px;background:#1b1438;color:#fff;font:800 1rem 'Bricolage Grotesque','Bricolage Grotesque Fallback',system-ui,sans-serif;cursor:pointer;box-shadow:0 20px 40px -14px #1b1438aa;transform:translate(-50%,140%);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,.9,.2,1),opacity .3s}
 .sl-tray.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .sl-ic{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}.sl-ic img{width:30px;display:block}
 .sl-tc{min-width:26px;height:26px;border-radius:99px;background:var(--g);display:grid;place-items:center;padding:0 8px;font-size:.85rem}
@@ -1187,7 +1190,7 @@ dialog{max-width:min(clamp(900px,62vw,1400px),94vw)}
   border: 1px solid rgba(255, 255, 255, .34);
   background: rgba(255, 255, 255, .14);
   color: #fff;
-  font: 700 .72rem 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 700 .72rem 'Bricolage Grotesque','Bricolage Grotesque Fallback', system-ui, sans-serif;
   letter-spacing: .04em;
   text-transform: none;
   cursor: pointer;
@@ -1491,7 +1494,7 @@ dialog{max-width:min(clamp(900px,62vw,1400px),94vw)}
   border: 1px solid currentColor;
   background: transparent;
   color: inherit;
-  font: 700 .78rem 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 700 .78rem 'Bricolage Grotesque','Bricolage Grotesque Fallback', system-ui, sans-serif;
   cursor: pointer;
 }
 
@@ -1615,7 +1618,7 @@ dialog{max-width:min(clamp(900px,62vw,1400px),94vw)}
   border: 1.5px solid color-mix(in srgb, var(--vi) 42%, transparent);
   background: rgba(139, 77, 255, .09);
   color: var(--tx);
-  font: 700 .78rem 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 700 .78rem 'Bricolage Grotesque','Bricolage Grotesque Fallback', system-ui, sans-serif;
   cursor: pointer;
   transition: background .2s ease, border-color .2s ease;
 }
@@ -2249,7 +2252,7 @@ dialog#dlg .dg .dg-act {
   border: 1.5px solid color-mix(in srgb, var(--mu) 28%, transparent);
   background: var(--bg);
   color: var(--tx);
-  font: 700 clamp(.74rem, .84vw, 1rem) 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 700 clamp(.74rem, .84vw, 1rem) 'Bricolage Grotesque','Bricolage Grotesque Fallback', system-ui, sans-serif;
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
@@ -2606,9 +2609,9 @@ dialog#dgImgDlg .dg-full-close svg {
 #reviews .obs-ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);color:#ffe66d;transition:all .32s cubic-bezier(.22,1,.36,1)}
 #reviews .obs-ic svg{width:21px;height:21px}
 #reviews .obs-tab.is-active .obs-ic{background:var(--g);border-color:transparent;color:#fff;box-shadow:0 10px 22px -6px rgba(255,61,154,.68)}
-#reviews .obs-tab b{display:block;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:1.06rem;font-weight:800;line-height:1.2}
-#reviews .obs-tab small{display:block;margin-top:2px;font:500 .78rem/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:rgba(220,213,247,.78)}
-#reviews .obs-num{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:.74rem;font-weight:800;color:rgba(255,255,255,.4)}
+#reviews .obs-tab b{display:block;font-family:'Bricolage Grotesque','Bricolage Grotesque Fallback',system-ui,sans-serif;font-size:1.06rem;font-weight:800;line-height:1.2}
+#reviews .obs-tab small{display:block;margin-top:2px;font:500 .78rem/1.3 'Plus Jakarta Sans','Plus Jakarta Sans Fallback',system-ui,sans-serif;color:rgba(220,213,247,.78)}
+#reviews .obs-num{font-family:'Bricolage Grotesque','Bricolage Grotesque Fallback',system-ui,sans-serif;font-size:.74rem;font-weight:800;color:rgba(255,255,255,.4)}
 #reviews .obs-tab.is-active .obs-num{color:#ffe66d}
 #reviews .obs-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08)}
 #reviews .obs-prog i{display:block;height:100%;width:0%;background:var(--g)}
@@ -2619,21 +2622,21 @@ dialog#dgImgDlg .dg-full-close svg {
 #reviews .obs-stage-content{display:flex;flex-direction:column;gap:14px;animation:spObsFade .44s cubic-bezier(.22,1,.36,1)}
 @keyframes spObsFade{from{opacity:0;transform:translateY(10px) scale(.985);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 #reviews .obs-top-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
-#reviews .obs-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#ffe66d;font:800 .72rem/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
-#reviews .obs-metric-pill{padding:6px 12px;border-radius:999px;background:rgba(61,220,132,.16);border:1px solid rgba(61,220,132,.34);color:#86efac;font:700 .74rem/1 'Plus Jakarta Sans',system-ui,sans-serif}
+#reviews .obs-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#ffe66d;font:800 .72rem/1 'Bricolage Grotesque','Bricolage Grotesque Fallback',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+#reviews .obs-metric-pill{padding:6px 12px;border-radius:999px;background:rgba(61,220,132,.16);border:1px solid rgba(61,220,132,.34);color:#86efac;font:700 .74rem/1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback',system-ui,sans-serif}
 #reviews .obs-title{font-size:clamp(1.48rem,2.4vw,2.1rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:#fff;margin:0}
-#reviews .obs-sub{color:#ff85c0;font:700 .88rem/1.3 'Plus Jakarta Sans',system-ui,sans-serif;margin:-6px 0 0}
-#reviews .obs-quote{color:#dfd8fa;font:400 .96rem/1.6 'Plus Jakarta Sans',system-ui,sans-serif;max-width:52ch;margin:0}
+#reviews .obs-sub{color:#ff85c0;font:700 .88rem/1.3 'Plus Jakarta Sans','Plus Jakarta Sans Fallback',system-ui,sans-serif;margin:-6px 0 0}
+#reviews .obs-quote{color:#dfd8fa;font:400 .96rem/1.6 'Plus Jakarta Sans','Plus Jakarta Sans Fallback',system-ui,sans-serif;max-width:52ch;margin:0}
 #reviews .obs-checks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #reviews .obs-check-card{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);display:flex;align-items:flex-start;gap:10px}
-#reviews .obs-check-card span:last-child{font:600 .85rem/1.38 'Plus Jakarta Sans',system-ui,sans-serif;color:#fff}
+#reviews .obs-check-card span:last-child{font:600 .85rem/1.38 'Plus Jakarta Sans','Plus Jakarta Sans Fallback',system-ui,sans-serif;color:#fff}
 #reviews .obs-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}
 #reviews .obs-desk{display:flex;align-items:center;gap:12px}
-#reviews .obs-desk-av{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--g);color:#fff;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:.82rem}
+#reviews .obs-desk-av{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--g);color:#fff;font-family:'Bricolage Grotesque','Bricolage Grotesque Fallback',system-ui,sans-serif;font-weight:800;font-size:.82rem}
 #reviews .obs-desk strong{display:block;font-size:.92rem;color:#fff}
 #reviews .obs-desk small{display:block;font-size:.76rem;color:rgba(220,213,247,.78)}
 #reviews .obs-chips{display:flex;flex-wrap:wrap;gap:7px}
-#reviews .obs-chips span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font:700 .74rem/1 'Plus Jakarta Sans',system-ui,sans-serif}
+#reviews .obs-chips span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font:700 .74rem/1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback',system-ui,sans-serif}
 @media(max-width:920px){#reviews .obs-layout{grid-template-columns:1fr}#reviews .obs-tab:hover,#reviews .obs-tab.is-active{transform:none}}
 @media(max-width:640px){#reviews.reviews{margin:12px;padding:28px 16px;border-radius:26px}#reviews .obs-checks-grid{grid-template-columns:1fr}}
 
@@ -2657,7 +2660,7 @@ dialog#dgImgDlg .dg-full-close svg {
 #craft .craft-sim[data-craft="foil"] .craft-logo-surface img{filter:sepia(.85) saturate(1.6) contrast(1.15) brightness(.94)}
 #craft .craft-sim[data-craft="rigidbox"] .craft-logo-surface{background:#fff;border:1.5px solid rgba(255,180,92,.55);box-shadow:0 12px 24px -10px rgba(0,0,0,.6)}
 #craft .craft-client-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:18px;background:rgba(16,10,44,.48);border:1px solid rgba(255,255,255,.14)}
-#craft .craft-client-lbl{font:800 .66rem/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#cfc6f2;white-space:nowrap;padding-left:4px}
+#craft .craft-client-lbl{font:800 .66rem/1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback',system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#cfc6f2;white-space:nowrap;padding-left:4px}
 #craft .craft-client-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex:1;min-width:260px}
 #craft .craft-cl-btn{height:44px;padding:6px 10px;border-radius:12px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.78;transition:transform .26s cubic-bezier(.22,1,.36,1),border-color .22s ease,box-shadow .26s ease,opacity .22s ease}
 #craft .craft-cl-btn:hover{opacity:1;transform:translateY(-2px);border-color:#38bdf8}
@@ -2741,7 +2744,7 @@ nav button.btn {
   backdrop-filter: blur(20px) saturate(185%);
   -webkit-backdrop-filter: blur(20px) saturate(185%);
   color: #1b1438;
-  font: 700 0.84rem/1 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 700 0.84rem/1 'Bricolage Grotesque','Bricolage Grotesque Fallback', system-ui, sans-serif;
   letter-spacing: 0.02em;
   pointer-events: none;
   opacity: 0;
@@ -2902,7 +2905,7 @@ nav button.btn {
 
 /* Telemetry Readout at Top of Pill */
 .spqn-pct {
-  font: 800 0.60rem/1 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 800 0.60rem/1 'Bricolage Grotesque','Bricolage Grotesque Fallback', system-ui, sans-serif;
   letter-spacing: 0.04em;
   color: #5d567e;
   margin-bottom: 8px;
@@ -3081,7 +3084,7 @@ nav button.btn {
   border-radius: 9px;
   background: linear-gradient(135deg, rgba(255,61,154,0.14), rgba(139,77,255,0.16));
   color: #6a3a94;
-  font: 800 0.68rem/1 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 800 0.68rem/1 'Bricolage Grotesque','Bricolage Grotesque Fallback', system-ui, sans-serif;
   letter-spacing: 0.04em;
   transition: background 0.25s ease, color 0.25s ease;
 }
@@ -3107,12 +3110,12 @@ nav button.btn {
 }
 .spqn-lbl {
   color: #1b1438;
-  font: 800 0.84rem/1.05 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 800 0.84rem/1.05 'Bricolage Grotesque','Bricolage Grotesque Fallback', system-ui, sans-serif;
   letter-spacing: -0.01em;
 }
 .spqn-sub {
   color: #5d567e;
-  font: 500 0.68rem/1.1 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 500 0.68rem/1.1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
 }
 #spqn.is-dark .spqn-lbl { color: #fff; }
 #spqn.is-dark .spqn-sub { color: rgba(220, 213, 247, 0.78); }
@@ -3148,13 +3151,13 @@ nav button.btn {
   padding: 4px 7px;
   border-radius: 8px;
   background: var(--g);
-  font: 800 0.68rem/1 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 800 0.68rem/1 'Bricolage Grotesque','Bricolage Grotesque Fallback', system-ui, sans-serif;
 }
 #spqn-scrub-hud .spqn-slbl {
-  font: 800 0.82rem/1 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 800 0.82rem/1 'Bricolage Grotesque','Bricolage Grotesque Fallback', system-ui, sans-serif;
 }
 #spqn-scrub-hud .spqn-spct {
-  font: 700 0.72rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 700 0.72rem/1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   color: #ffe66d;
   font-variant-numeric: tabular-nums;
 }
@@ -3289,7 +3292,7 @@ nav button.btn {
   border-radius: 10px;
   background: #1b1438;
   color: #fff;
-  font: 700 0.72rem/1 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 700 0.72rem/1 'Bricolage Grotesque','Bricolage Grotesque Fallback', system-ui, sans-serif;
   white-space: nowrap;
   box-shadow: 0 12px 24px -10px rgba(27, 20, 56, 0.5);
   transition: opacity 0.2s ease, transform 0.26s cubic-bezier(.22,1,.36,1);
@@ -3459,7 +3462,7 @@ nav button.btn {
   background: rgba(255, 255, 255, 0.13);
   border: 1px solid rgba(255, 255, 255, 0.24);
   backdrop-filter: blur(10px);
-  font: 700 0.72rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 700 0.72rem/1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #ffe66d;
@@ -3474,7 +3477,7 @@ nav button.btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font: 600 0.74rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 600 0.74rem/1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   color: rgba(255, 255, 255, 0.84);
   margin-right: 44px;
 }
@@ -3516,7 +3519,7 @@ nav button.btn {
 .spc-title {
   position: relative;
   z-index: 1;
-  font: 800 clamp(1.5rem, 2.8vw, 2.15rem)/1.08 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 800 clamp(1.5rem, 2.8vw, 2.15rem)/1.08 'Bricolage Grotesque','Bricolage Grotesque Fallback', system-ui, sans-serif;
   letter-spacing: -0.025em;
   margin: 0 0 5px;
 }
@@ -3531,7 +3534,7 @@ nav button.btn {
   z-index: 1;
   margin: 0;
   color: rgba(226, 219, 250, 0.88);
-  font: 500 0.88rem/1.45 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 500 0.88rem/1.45 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
 }
 
 /* Scrollable Body with Staggered Reveal */
@@ -3580,7 +3583,7 @@ nav button.btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font: 700 0.76rem/1.2 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 700 0.76rem/1.2 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: #4f4772;
@@ -3610,7 +3613,7 @@ nav button.btn {
   border: 1.5px solid rgba(139, 77, 255, 0.20);
   background: #ffffff;
   color: #1b1438;
-  font: 600 0.92rem/1.4 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 600 0.92rem/1.4 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   outline: none;
   transition: border-color 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
 }
@@ -3651,7 +3654,7 @@ nav button.btn {
 /* Tactile Pill Chip Selectors */
 .spc-group-lbl {
   display: block;
-  font: 700 0.74rem/1.2 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 700 0.74rem/1.2 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #4f4772;
@@ -3669,7 +3672,7 @@ nav button.btn {
   border: 1.5px solid rgba(139, 77, 255, 0.20);
   background: #fff;
   color: #31275a;
-  font: 600 0.80rem/1.1 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 600 0.80rem/1.1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   cursor: pointer;
   transition: transform 0.22s cubic-bezier(.22,1,.36,1), border-color 0.22s ease, background 0.24s ease, color 0.22s ease, box-shadow 0.24s ease;
 }
@@ -3700,7 +3703,7 @@ nav button.btn {
   background: #fef2f2;
   border: 1px solid #fecaca;
   color: #b91c1c;
-  font: 600 0.82rem/1.3 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 600 0.82rem/1.3 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
 }
 #spcErr.show { display: block; }
 
@@ -3722,7 +3725,7 @@ nav button.btn {
   background-size: 220% 100%;
   background-position: 0% 50%;
   color: #fff;
-  font: 800 0.98rem/1 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 800 0.98rem/1 'Bricolage Grotesque','Bricolage Grotesque Fallback', system-ui, sans-serif;
   letter-spacing: 0.01em;
   cursor: pointer;
   display: inline-flex;
@@ -3767,7 +3770,7 @@ nav button.btn {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  font: 600 0.76rem/1.3 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 600 0.76rem/1.3 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   color: #6b638c;
 }
 .spc-meta a {
@@ -3780,7 +3783,7 @@ nav button.btn {
   border: 0;
   background: none;
   color: #8b4dff;
-  font: 700 0.76rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 700 0.76rem/1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   cursor: pointer;
   padding: 4px 6px;
   border-radius: 6px;
@@ -3847,7 +3850,7 @@ nav button.btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font: 800 0.74rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 800 0.74rem/1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   letter-spacing: 0.10em;
   text-transform: uppercase;
   color: #5d567e;
@@ -3904,7 +3907,7 @@ nav button.btn {
   border-radius: 999px;
   background: transparent;
   color: #31275a;
-  font: 700 0.84rem/1 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 700 0.84rem/1 'Bricolage Grotesque','Bricolage Grotesque Fallback', system-ui, sans-serif;
   cursor: pointer;
   white-space: nowrap;
   transition: color 0.28s ease, transform 0.2s ease;
@@ -3913,7 +3916,7 @@ nav button.btn {
 .bgt-chip.on { color: #ffffff; }
 .bgt-chip .bgt-c {
   display: none !important;
-  font: 700 0.68rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 700 0.68rem/1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   padding: 2px 6px;
   border-radius: 99px;
   background: rgba(139, 77, 255, 0.11);
@@ -4002,7 +4005,7 @@ nav button.btn {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.24);
-  font: 800 0.74rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 800 0.74rem/1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #ffe66d;
@@ -4103,10 +4106,10 @@ nav button.btn {
   display: block;
   margin-top: 3px;
   color: rgba(218, 210, 246, 0.78);
-  font: 500 0.78rem/1.3 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 500 0.78rem/1.3 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
 }
 .craft-num {
-  font: 800 0.72rem/1 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 800 0.72rem/1 'Bricolage Grotesque','Bricolage Grotesque Fallback', system-ui, sans-serif;
   letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.36);
 }
@@ -4241,7 +4244,7 @@ nav button.btn {
   box-shadow: 0 22px 44px -10px rgba(0, 0, 0, 0.72), 0 0 0 6px rgba(255, 255, 255, 0.06);
 }
 .craft-mark {
-  font: 800 clamp(1.35rem, 2.2vw, 1.95rem)/1 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 800 clamp(1.35rem, 2.2vw, 1.95rem)/1 'Bricolage Grotesque','Bricolage Grotesque Fallback', system-ui, sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   transition: all 0.4s ease;
@@ -4277,7 +4280,7 @@ nav button.btn {
   color: transparent;
 }
 .craft-mark-sub {
-  font: 700 0.70rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 700 0.70rem/1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   letter-spacing: 0.20em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.70);
@@ -4291,7 +4294,7 @@ nav button.btn {
   border-radius: 999px;
   background: rgba(16, 10, 44, 0.56);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  font: 700 0.68rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 700 0.68rem/1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #ffe66d;
@@ -4301,7 +4304,7 @@ nav button.btn {
   bottom: 10px;
   right: 14px;
   z-index: 2;
-  font: 600 0.68rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 600 0.68rem/1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   color: rgba(255, 255, 255, 0.52);
 }
 
@@ -4323,7 +4326,7 @@ nav button.btn {
 }
 .craft-mat-lbl {
   display: block;
-  font: 800 0.70rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 800 0.70rem/1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #cfc6f2;
@@ -4340,7 +4343,7 @@ nav button.btn {
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
-  font: 700 0.76rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 700 0.76rem/1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.04);
   color: rgba(255, 255, 255, 0.36);
@@ -4372,7 +4375,7 @@ nav button.btn {
 .craft-spec small {
   display: block;
   color: rgba(207, 198, 242, 0.76);
-  font: 700 0.68rem/1.2 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 700 0.68rem/1.2 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -4399,7 +4402,7 @@ nav button.btn {
 }
 .craft-note {
   color: rgba(218, 210, 246, 0.78);
-  font: 600 0.78rem/1.3 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 600 0.78rem/1.3 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
 }
 
 .craft-left {
@@ -4532,7 +4535,7 @@ nav button.btn {
   background: transparent;
   color: var(--tx);
   text-align: left;
-  font: 800 1.04rem/1.3 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 800 1.04rem/1.3 'Bricolage Grotesque','Bricolage Grotesque Fallback', system-ui, sans-serif;
   cursor: pointer;
 }
 .faq-num {
@@ -4543,7 +4546,7 @@ nav button.btn {
   border-radius: 11px;
   background: rgba(139, 77, 255, 0.10);
   color: #5b21b6;
-  font: 800 0.76rem/1 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 800 0.76rem/1 'Bricolage Grotesque','Bricolage Grotesque Fallback', system-ui, sans-serif;
   transition: background 0.3s ease, color 0.3s ease;
 }
 .faq-item.is-open .faq-num {
@@ -4581,7 +4584,7 @@ nav button.btn {
 .faq-ans {
   padding: 0 22px 22px 72px;
   color: var(--mu);
-  font: 500 0.94rem/1.62 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 500 0.94rem/1.62 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
   opacity: 0;
   transform: translateY(-6px);
   transition: opacity 0.34s ease, transform 0.38s cubic-bezier(.22, 1, .36, 1);
@@ -4602,7 +4605,7 @@ nav button.btn {
   background: #f5efff;
   border: 1px solid rgba(139, 77, 255, 0.22);
   color: #5b21b6;
-  font: 700 0.72rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  font: 700 0.72rem/1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback', system-ui, sans-serif;
 }
 
 @media (max-width: 900px) {
@@ -5578,7 +5581,7 @@ nav button.btn {
   background:rgba(255,61,154,.1);
   border:1px solid rgba(255,61,154,.22);
   color:var(--pk);
-  font:800 10.5px/1 'Plus Jakarta Sans',system-ui,sans-serif;
+  font:800 10.5px/1 'Plus Jakarta Sans','Plus Jakarta Sans Fallback',system-ui,sans-serif;
   letter-spacing:.13em;
   text-transform:uppercase;
   margin-bottom:6px;
@@ -5590,7 +5593,7 @@ nav button.btn {
   background:var(--g);
 }
 .sp-shelves-head h2{
-  font-family:'Bricolage Grotesque',system-ui,sans-serif;
+  font-family:'Bricolage Grotesque','Bricolage Grotesque Fallback',system-ui,sans-serif;
   font-size:clamp(1.6rem,2.9vw,2.45rem);
   font-weight:800;
   line-height:1.04;
@@ -5628,6 +5631,7 @@ nav button.btn {
 
 .kr-stage{
   position:relative;
+  min-height:274px;
   padding:8px 0 12px;
   overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%);
@@ -5646,6 +5650,7 @@ nav button.btn {
 .kr-lane{
   position:relative;
   width:100%;
+  min-height:78px;
   overflow:visible;
 }
 .kr-track{
@@ -5763,7 +5768,7 @@ nav button.btn {
   display:inline-flex;
   align-items:center;
   gap:7px;
-  font-family:'Bricolage Grotesque',system-ui,sans-serif;
+  font-family:'Bricolage Grotesque','Bricolage Grotesque Fallback',system-ui,sans-serif;
   font-weight:800;
   font-size:13.5px;
   letter-spacing:-.02em;
@@ -5879,10 +5884,12 @@ nav button.btn {
 
 @media(max-width:768px){
   .kr-stage{
+    min-height:246px;
     -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%);
     mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%);
   }
   .kr-lanes{gap:8px}
+  .kr-lane{min-height:70px}
   .kr-track{gap:8px}
   .kr-card{width:128px;height:70px;border-radius:14px;padding:8px 10px 6px}
   .kr-logo-box{height:30px}
