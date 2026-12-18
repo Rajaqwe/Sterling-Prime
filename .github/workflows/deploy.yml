@@ -69,6 +69,7 @@ jobs:
           required = [
               "index.html",
               "_headers",
+              "favicon.png",
               "catalog_data.js",
               "product_descriptions.js",
               "product_images.js",
@@ -101,6 +102,66 @@ jobs:
                   dst.parent.mkdir(parents=True, exist_ok=True)
                   shutil.copy2(src, dst)
                   copied += 1
+
+          # Validate packaged favicon.png and _headers rules before deploying.
+          packaged_favicon = out / "favicon.png"
+          if not packaged_favicon.is_file() or packaged_favicon.stat().st_size == 0:
+              raise SystemExit("Missing or empty .cloudflare-pages/favicon.png")
+
+          headers_path = out / "_headers"
+          if not headers_path.is_file():
+              raise SystemExit("Missing .cloudflare-pages/_headers")
+
+          parsed_headers: dict[str, list[tuple[str, str]]] = {}
+          current_path = None
+          for line_no, raw_line in enumerate(headers_path.read_text(encoding="utf-8").splitlines(), start=1):
+              stripped = raw_line.strip()
+              if not stripped or stripped.startswith("#"):
+                  continue
+              if not raw_line[0].isspace():
+                  current_path = stripped
+                  parsed_headers.setdefault(current_path, [])
+              else:
+                  if current_path is None:
+                      raise SystemExit(f"Header without path block at _headers:{line_no}")
+                  if ":" not in stripped:
+                      raise SystemExit(f"Malformed header at _headers:{line_no}: {stripped}")
+                  h_name, h_val = stripped.split(":", 1)
+                  parsed_headers[current_path].append((h_name.strip().lower(), h_val.strip()))
+
+          expected_security_headers = {
+              "x-content-type-options": "nosniff",
+              "x-frame-options": "DENY",
+              "referrer-policy": "strict-origin-when-cross-origin",
+              "permissions-policy": "camera=(), microphone=(), geolocation=()",
+              "content-security-policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+          }
+          global_headers = parsed_headers.get("/*", [])
+          global_map = dict(global_headers)
+          for h_name, expected_val in expected_security_headers.items():
+              actual_val = global_map.get(h_name)
+              if actual_val != expected_val:
+                  raise SystemExit(
+                      f"Security header mismatch on /* for {h_name}: expected {expected_val!r}, got {actual_val!r}"
+                  )
+          if any(h_name == "cache-control" for h_name, _ in global_headers):
+              raise SystemExit("Cache-Control must not be set on /* to avoid header conflicts")
+
+          expected_cache_rules = {
+              "/": "public, max-age=0, must-revalidate",
+              "/index.html": "public, max-age=0, must-revalidate",
+              "/catalog_data.js": "public, max-age=31536000, immutable",
+              "/product_descriptions.js": "public, max-age=31536000, immutable",
+              "/products/*": "public, max-age=2592000, stale-while-revalidate=86400",
+              "/assets/*": "public, max-age=86400, stale-while-revalidate=604800",
+              "/favicon.png": "public, max-age=86400, stale-while-revalidate=604800",
+          }
+          for path_rule, expected_cc in expected_cache_rules.items():
+              cc_values = [val for name, val in parsed_headers.get(path_rule, []) if name == "cache-control"]
+              if cc_values != [expected_cc]:
+                  raise SystemExit(
+                      f"Cache-Control mismatch on {path_rule}: expected {[expected_cc]!r}, got {cc_values!r}"
+                  )
 
           total_files = sum(1 for p in out.rglob("*") if p.is_file())
           print(f"Prepared .cloudflare-pages: {copied} product images, {total_files} total files")
