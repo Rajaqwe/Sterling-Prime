@@ -15,40 +15,6 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Center gifting brief heading
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          path = Path("index.html")
-          html = path.read_text(encoding="utf-8")
-          old = '<section class="cta brief" id="brief"><h2 class="rv">Plan your gifting in 30 seconds</h2>'
-          new = '<section class="cta brief" id="brief"><h2 class="rv" style="text-align:center;margin-inline:auto">Plan your gifting in 30 seconds</h2>'
-          if old not in html:
-              raise SystemExit("Gifting brief heading not found; refusing to deploy without the centering fix.")
-          html = html.replace(old, new, 1)
-          style = """\n<style id="brief-form-centered">\n#bf{min-height:205px;align-content:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),220px));justify-content:center}\n#bf .btn{grid-column:1/-1;justify-self:center}\n@media(max-width:520px){#bf{grid-template-columns:minmax(0,1fr)}}\n</style>\n"""
-          if 'id="brief-form-centered"' not in html:
-              if "</head>" not in html:
-                  raise SystemExit("Head closing tag missing; refusing to apply form centering.")
-              html = html.replace("</head>", style + "</head>", 1)
-          path.write_text(html, encoding="utf-8")
-          PY
-
-      - name: Hide hero butterfly on mobile screens
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          path = Path("index.html")
-          html = path.read_text(encoding="utf-8")
-          marker = 'id="mobile-hide-hero-butterfly"'
-          style = """\n<style id="mobile-hide-hero-butterfly">\n@media (max-width: 700px) { #gl { display: none !important; visibility: hidden !important; } }\n</style>\n"""
-          if marker not in html:
-              if "</head>" not in html:
-                  raise SystemExit("Head closing tag missing; refusing to apply mobile butterfly visibility fix.")
-              html = html.replace("</head>", style + "</head>", 1)
-          path.write_text(html, encoding="utf-8")
-          PY
-
       - name: Prepare Cloudflare Pages output
         shell: bash
         run: |
@@ -88,8 +54,12 @@ jobs:
 
           # Collect only referenced product images (thumbs & full) so we stay below Cloudflare's 20,000-file limit.
           refs = set()
-          for name in ("index.html", "catalog_data.js", "product_images.js", "product_images.json"):
-              text = Path(name).read_text(encoding="utf-8", errors="ignore")
+          scan_files = [
+              Path(name)
+              for name in ("index.html", "catalog_data.js", "product_images.js", "product_images.json")
+          ] + sorted(Path("assets/js").glob("*.js"))
+          for path in scan_files:
+              text = path.read_text(encoding="utf-8", errors="ignore")
               for m in re.findall(r"""products/(?:full|thumbs)/[^"'\r\n<>?\\|]+""", text):
                   refs.add(unquote(m).lstrip("./"))
 
