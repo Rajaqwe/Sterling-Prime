@@ -86,6 +86,10 @@ jobs:
           if Path("assets").is_dir():
               shutil.copytree("assets", out / "assets")
 
+          if not Path("catalog/index.json").is_file() or not Path("catalog/cats").is_dir():
+              raise SystemExit("Missing required catalog/ chunks directory; run scripts/build_catalog_chunks.py")
+          shutil.copytree("catalog", out / "catalog")
+
           # Collect only referenced product images (thumbs & full) so we stay below Cloudflare's 20,000-file limit.
           refs = set()
           for name in ("index.html", "catalog_data.js", "product_images.js", "product_images.json"):
