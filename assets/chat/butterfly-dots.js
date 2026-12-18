@@ -39,24 +39,23 @@ for(let i=N-1;i>0;i--){
   t=cb[i];cb[i]=cb[j];cb[j]=t;
 }
 
-const hx=new Float32Array(N),hy=new Float32Array(N);
-const pos=new Float32Array(N*2),vel=new Float32Array(N*2),start=new Float32Array(N*2);
-const kk=new Float32Array(N),spd=new Float32Array(N),phA=new Float32Array(N),phB=new Float32Array(N),sj=new Float32Array(N);
+const home=new Float32Array(N*2),disp=new Float32Array(N*2),vel=new Float32Array(N*2),start=new Float32Array(N*2);
+const kk=new Float32Array(N),wave=new Float32Array(N*3),sj=new Float32Array(N);
+const TWO_PI=6.283185307179586;
 for(let i=0;i<N;i++){
   kk[i]=30+rnd()*22;
-  spd[i]=0.55+rnd()*0.9;
-  phA[i]=(rnd()*2048)|0;
-  phB[i]=(rnd()*2048)|0;
+  wave[i*3]=0.55+rnd()*0.9;
+  wave[i*3+1]=((rnd()*2048)|0)/2048*TWO_PI;
+  wave[i*3+2]=((rnd()*2048)|0)/2048*TWO_PI;
   sj[i]=0.78+rnd()*0.5;
 }
-const LUN=2048,SIN=new Float32Array(LUN);
-for(let i=0;i<LUN;i++)SIN[i]=Math.sin(i/LUN*6.283185307179586);
 
+setTimeout(function initGL(){
 const gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:false});
 if(!gl){canvas.remove();hint.remove();return;}
 let contextLost=false;
-canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();contextLost=true;});
-const VSH='attribute vec2 aPos;attribute vec3 aCol;attribute float aSize;uniform vec2 uRes;uniform float uSc;varying vec3 vCol;void main(){vCol=aCol;vec2 c=(aPos*uSc)/uRes*2.0-1.0;gl_Position=vec4(c.x,-c.y,0.0,1.0);gl_PointSize=max(1.0,aSize*uSc);}';
+canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();contextLost=true;stopLoop();});
+const VSH='attribute vec2 aHome;attribute vec2 aStart;attribute vec2 aDisp;attribute vec3 aCol;attribute float aSize;attribute vec3 aWave;uniform vec2 uRes;uniform float uSc;uniform float uTime;uniform float uWobb;uniform float uIntro;uniform float uIntroDur;uniform float uStag;varying vec3 vCol;void main(){vCol=aCol;vec2 p;if(uIntro>=0.0&&uIntroDur>0.0){float dl=(aWave.y*0.15915494)*uStag;float l=clamp((uIntro-dl)/uIntroDur,0.0,1.0);float m=1.0-l;float e=1.0-m*m*m;p=mix(aStart,aHome,e);}else{float ang=uTime*0.92038847*aWave.x;vec2 wob=vec2(sin(ang+aWave.y),sin(ang*1.31+aWave.z))*uWobb;p=aHome+wob+aDisp;}vec2 c=(p*uSc)/uRes*2.0-1.0;gl_Position=vec4(c.x,-c.y,0.0,1.0);gl_PointSize=max(1.0,aSize*uSc);}';
 const FSH='precision mediump float;varying vec3 vCol;uniform float uAl;void main(){vec2 d=gl_PointCoord-vec2(0.5);float r=length(d)*2.0;float a=smoothstep(1.0,0.45,r);gl_FragColor=vec4(vCol,uAl*a);}';
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;}
 const pr=gl.createProgram();
@@ -65,9 +64,12 @@ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FSH));
 gl.linkProgram(pr);
 if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));
 gl.useProgram(pr);
-const locPos=gl.getAttribLocation(pr,'aPos'),locCol=gl.getAttribLocation(pr,'aCol'),locSize=gl.getAttribLocation(pr,'aSize');
+const locHome=gl.getAttribLocation(pr,'aHome'),locStart=gl.getAttribLocation(pr,'aStart'),locDisp=gl.getAttribLocation(pr,'aDisp');
+const locCol=gl.getAttribLocation(pr,'aCol'),locSize=gl.getAttribLocation(pr,'aSize'),locWave=gl.getAttribLocation(pr,'aWave');
 const uRes=gl.getUniformLocation(pr,'uRes'),uSc=gl.getUniformLocation(pr,'uSc'),uAl=gl.getUniformLocation(pr,'uAl');
-const colBuf=gl.createBuffer(),posBuf=gl.createBuffer();
+const uTime=gl.getUniformLocation(pr,'uTime'),uWobb=gl.getUniformLocation(pr,'uWobb');
+const uIntro=gl.getUniformLocation(pr,'uIntro'),uIntroDur=gl.getUniformLocation(pr,'uIntroDur'),uStag=gl.getUniformLocation(pr,'uStag');
+const colBuf=gl.createBuffer(),homeBuf=gl.createBuffer(),startBuf=gl.createBuffer(),waveBuf=gl.createBuffer(),dispBuf=gl.createBuffer();
 
 const sAb=new ArrayBuffer(N*8),su8=new Uint8Array(sAb),sf32=new Float32Array(sAb);
 for(let i=0;i<N;i++){const o=i*8;su8[o]=cr[i];su8[o+1]=cg[i];su8[o+2]=cb[i];su8[o+3]=255;}
@@ -76,10 +78,48 @@ function uploadStatic(){
   gl.bindBuffer(gl.ARRAY_BUFFER,colBuf);
   for(let i=0;i<N;i++)sf32[i*2+1]=psizeCSS*sj[i];
   gl.bufferData(gl.ARRAY_BUFFER,sAb,gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER,homeBuf);
+  gl.bufferData(gl.ARRAY_BUFFER,home,gl.STATIC_DRAW);
+}
+
+let gridCols=1,gridRows=1,gridCell=32,gridOx=0,gridOy=0,gridDirty=true;
+let cellHead=new Int32Array(2),cellItems=new Int32Array(N);
+function buildGrid(){
+  gridDirty=false;
+  gridCell=Math.max(24,Math.round(R*0.5));
+  gridOx=ox;gridOy=oy;
+  gridCols=Math.max(1,Math.ceil(dw/gridCell));
+  gridRows=Math.max(1,Math.ceil(dh/gridCell));
+  const totalCells=gridCols*gridRows;
+  if(cellHead.length<totalCells+1)cellHead=new Int32Array(totalCells+1);
+  else cellHead.fill(0,0,totalCells+1);
+  const invCell=1/gridCell;
+  for(let i=0;i<N;i++){
+    let gx0=((home[i*2]-gridOx)*invCell)|0;
+    let gy0=((home[i*2+1]-gridOy)*invCell)|0;
+    if(gx0<0)gx0=0;else if(gx0>=gridCols)gx0=gridCols-1;
+    if(gy0<0)gy0=0;else if(gy0>=gridRows)gy0=gridRows-1;
+    cellHead[gy0*gridCols+gx0+1]++;
+  }
+  for(let c=1;c<=totalCells;c++)cellHead[c]+=cellHead[c-1];
+  const curs=cellHead.slice(0,totalCells);
+  for(let i=0;i<N;i++){
+    let gx0=((home[i*2]-gridOx)*invCell)|0;
+    let gy0=((home[i*2+1]-gridOy)*invCell)|0;
+    if(gx0<0)gx0=0;else if(gx0>=gridCols)gx0=gridCols-1;
+    if(gy0<0)gy0=0;else if(gy0>=gridRows)gy0=gridRows-1;
+    cellItems[curs[gy0*gridCols+gx0]++]=i;
+  }
+}
+
+const isActive=new Uint8Array(N),activeList=new Int32Array(N);
+let activeCount=0,dispDirty=false;
+function activate(idx){
+  if(!isActive[idx]){isActive[idx]=1;activeList[activeCount++]=idx;}
 }
 
 const RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let cw=0,ch=0,dpr=1,rs=1,fs=1,dw=0,dh=0,cx=0,cy=0,ox=0,oy=0,R=120,R2=14400,MAXD=162,MAXD2=26244,posInit=false;
+let cw=0,ch=0,dpr=1,rs=1,fs=1,dw=0,dh=0,cx=0,cy=0,ox=0,oy=0,R=120,R2=14400,MAXD=162,MAXD2=26244,glReady=false;
 function layout(force){
   const rect=hero.getBoundingClientRect();
   const nw=Math.round(rect.width),nh=Math.round(rect.height);
@@ -104,10 +144,10 @@ function layout(force){
   const spacing=STEP*fs;
   psizeCSS=Math.min(3.4,Math.max(1.5,spacing*1.5));
   for(let i=0;i<N;i++){
-    hx[i]=cx+((ugx[i]+0.5)*STEP-bcx)*fs;
-    hy[i]=cy+((ugy[i]+0.5)*STEP-bcy)*fs;
-    if(RM&&posInit){pos[i*2]=hx[i];pos[i*2+1]=hy[i];}
+    home[i*2]=cx+((ugx[i]+0.5)*STEP-bcx)*fs;
+    home[i*2+1]=cy+((ugy[i]+0.5)*STEP-bcy)*fs;
   }
+  gridDirty=true;
   canvas.width=Math.max(1,Math.round(cw*dpr*rs));
   canvas.height=Math.max(1,Math.round(ch*dpr*rs));
   canvas.style.width=cw+'px';canvas.style.height=ch+'px';
@@ -116,22 +156,30 @@ function layout(force){
   hint.style.left=cx+'px';
   hint.style.top=Math.min(ch-34,oy+dh+10)+'px';
   hint.textContent=wide?'Move through the butterfly · click to burst':'Touch the butterfly · tap to burst';
+  if(glReady&&RM&&vis&&!_tabHidden&&!contextLost)drawFrame(0,0);
 }
 layout(true);
-gl.enableVertexAttribArray(locCol);gl.vertexAttribPointer(locCol,3,gl.UNSIGNED_BYTE,true,8,0);
-gl.enableVertexAttribArray(locSize);gl.vertexAttribPointer(locSize,1,gl.FLOAT,false,8,4);
-gl.bindBuffer(gl.ARRAY_BUFFER,posBuf);gl.bufferData(gl.ARRAY_BUFFER,pos.byteLength,gl.DYNAMIC_DRAW);
-gl.enableVertexAttribArray(locPos);gl.vertexAttribPointer(locPos,2,gl.FLOAT,false,8,0);
-gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
 
 const INTRO_DUR=RM?0:1250,STAG=RM?0:430;
 let introDone=INTRO_DUR===0;
 for(let i=0;i<N;i++){
   const i2=i*2;
-  if(introDone){pos[i2]=hx[i];pos[i2+1]=hy[i];}
-  else{start[i2]=rnd()*cw;start[i2+1]=rnd()*ch;pos[i2]=start[i2];pos[i2+1]=start[i2+1];}
+  if(introDone){start[i2]=home[i2];start[i2+1]=home[i2+1];}
+  else{start[i2]=rnd()*cw;start[i2+1]=rnd()*ch;}
 }
-posInit=true;
+gl.bindBuffer(gl.ARRAY_BUFFER,colBuf);
+gl.enableVertexAttribArray(locCol);gl.vertexAttribPointer(locCol,3,gl.UNSIGNED_BYTE,true,8,0);
+gl.enableVertexAttribArray(locSize);gl.vertexAttribPointer(locSize,1,gl.FLOAT,false,8,4);
+gl.bindBuffer(gl.ARRAY_BUFFER,homeBuf);
+gl.enableVertexAttribArray(locHome);gl.vertexAttribPointer(locHome,2,gl.FLOAT,false,0,0);
+gl.bindBuffer(gl.ARRAY_BUFFER,startBuf);gl.bufferData(gl.ARRAY_BUFFER,start,gl.STATIC_DRAW);
+gl.enableVertexAttribArray(locStart);gl.vertexAttribPointer(locStart,2,gl.FLOAT,false,0,0);
+gl.bindBuffer(gl.ARRAY_BUFFER,waveBuf);gl.bufferData(gl.ARRAY_BUFFER,wave,gl.STATIC_DRAW);
+gl.enableVertexAttribArray(locWave);gl.vertexAttribPointer(locWave,3,gl.FLOAT,false,0,0);
+gl.bindBuffer(gl.ARRAY_BUFFER,dispBuf);gl.bufferData(gl.ARRAY_BUFFER,disp,gl.DYNAMIC_DRAW);
+gl.enableVertexAttribArray(locDisp);gl.vertexAttribPointer(locDisp,2,gl.FLOAT,false,0,0);
+gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+glReady=true;
 
 let mx=-1e5,my=-1e5,pmx=-1e5,pmy=-1e5,vis=true;
 let hintShown=false,hintHidden=false;
@@ -146,6 +194,7 @@ function onPointerMove(e){
   if(mx<-1e4){pmx=x;pmy=y;}
   mx=x;my=y;
   if(introDone&&x>=ox-36&&x<=ox+dw+36&&y>=oy-36&&y<=oy+dh+36)hideHint();
+  startLoop();
 }
 function onPointerDown(e){
   if(!vis||isBlocked(e.target))return;
@@ -157,6 +206,7 @@ function onPointerDown(e){
   mx=x;my=y;
   if(introDone)hideHint();
   burst(x,y);
+  startLoop();
 }
 window.addEventListener('pointermove',onPointerMove,{passive:true});
 window.addEventListener('pointerdown',onPointerDown,{passive:true});
@@ -165,34 +215,91 @@ window.addEventListener('blur',function(){mx=-1e5;my=-1e5;});
 let rz;const rb=()=>{clearTimeout(rz);rz=setTimeout(()=>layout(false),120);};
 window.addEventListener('resize',rb);
 if(window.ResizeObserver)new ResizeObserver(rb).observe(hero);
-if(window.IntersectionObserver)new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(hero);
+if(window.IntersectionObserver)new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)startLoop();else stopLoop();}).observe(hero);
 
-function burst(bx,by){
-  const BR=R*2.3,BR2=BR*BR;
-  for(let i=0;i<na;i++){
-    const i2=i*2,dx=pos[i2]-bx,dy=pos[i2+1]-by,d2=dx*dx+dy*dy;
-    if(d2<BR2&&d2>1){
-      const d=Math.sqrt(d2),s=(1-d/BR)*1900+350;
-      vel[i2]+=dx/d*s;vel[i2+1]+=dy/d*s;
+function forEachCellInBox(x0,y0,x1,y1,fn){
+  if(gridDirty)buildGrid();
+  const invCell=1/gridCell;
+  let c0=((x0-gridOx)*invCell)|0,c1=((x1-gridOx)*invCell)|0;
+  let r0=((y0-gridOy)*invCell)|0,r1=((y1-gridOy)*invCell)|0;
+  if(c1<0||c0>=gridCols||r1<0||r0>=gridRows)return;
+  if(c0<0)c0=0;if(c1>=gridCols)c1=gridCols-1;
+  if(r0<0)r0=0;if(r1>=gridRows)r1=gridRows-1;
+  for(let r=r0;r<=r1;r++){
+    const rowOff=r*gridCols;
+    for(let c=c0;c<=c1;c++){
+      const cell=rowOff+c;
+      const end=cellHead[cell+1];
+      for(let k=cellHead[cell];k<end;k++){
+        const idx=cellItems[k];
+        if(idx<na)fn(idx);
+      }
     }
   }
 }
 
+function burst(bx,by){
+  const BR=R*2.3,BR2=BR*BR;
+  forEachCellInBox(bx-BR,by-BR,bx+BR,by+BR,function(i){
+    const i2=i*2;
+    const dx=home[i2]+disp[i2]-bx,dy=home[i2+1]+disp[i2+1]-by,d2=dx*dx+dy*dy;
+    if(d2<BR2&&d2>1){
+      const d=Math.sqrt(d2),s=(1-d/BR)*1900+350;
+      vel[i2]+=dx/d*s;vel[i2+1]+=dy/d*s;
+      activate(i);
+    }
+  });
+}
+
 const TIERS=[[1,1],[0.72,0.82],[0.5,0.66]];
 let na=N,tier=0,emaDt=16.7,cool=0,up=0;
-function setTier(t){tier=t;na=Math.floor(N*TIERS[t][0]);rs=TIERS[t][1];layout(true);}
+function setTier(t){
+  tier=t;na=Math.floor(N*TIERS[t][0]);rs=TIERS[t][1];
+  if(!cw||!ch)return;
+  canvas.width=Math.max(1,Math.round(cw*dpr*rs));
+  canvas.height=Math.max(1,Math.round(ch*dpr*rs));
+  gl.viewport(0,0,canvas.width,canvas.height);
+}
 
 const FORCE=2700,SWIRL=0.65,DAMP=5.2,VMAX=2400,VMAX2=VMAX*VMAX,WOBB=RM?0:1.25;
 const SWIPE=15,DRAG=110;
-let last=performance.now(),t0=0,introT0=-1;
-window.__dots={n:N,info:function(){return{fps:Math.round(1000/emaDt),tier:tier,active:na,res:rs};}};
+let last=performance.now(),t0=0,introT0=-1,rafId=0;
+window.__dots={n:N,info:function(){return{fps:Math.round(1000/emaDt),tier:tier,active:na,res:rs,displaced:activeCount};}};
 
-let _tabHidden=document.hidden;document.addEventListener('visibilitychange',()=>{_tabHidden=document.hidden;});
+let _tabHidden=document.hidden;
+document.addEventListener('visibilitychange',()=>{_tabHidden=document.hidden;if(_tabHidden)stopLoop();else startLoop();});
+
+function drawFrame(it,tSec){
+  const al=0.9*Math.min(1,INTRO_DUR>0?it/650:1);
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform2f(uRes,canvas.width,canvas.height);
+  gl.uniform1f(uSc,dpr*rs);
+  gl.uniform1f(uAl,al);
+  gl.uniform1f(uTime,tSec);
+  gl.uniform1f(uWobb,WOBB);
+  gl.uniform1f(uIntro,introDone?-1.0:it);
+  gl.uniform1f(uIntroDur,INTRO_DUR);
+  gl.uniform1f(uStag,STAG);
+  if(dispDirty){
+    gl.bindBuffer(gl.ARRAY_BUFFER,dispBuf);
+    gl.bufferSubData(gl.ARRAY_BUFFER,0,disp.subarray(0,na*2));
+    dispDirty=false;
+  }
+  gl.drawArrays(gl.POINTS,0,na);
+}
+
+function stopLoop(){
+  if(rafId){cancelAnimationFrame(rafId);rafId=0;}
+}
+function startLoop(){
+  if(rafId||!vis||_tabHidden||contextLost)return;
+  last=performance.now();
+  rafId=requestAnimationFrame(frame);
+}
 
 function frame(now){
-  if(_tabHidden){requestAnimationFrame(frame);return;}
-  requestAnimationFrame(frame);
-  if(!vis||contextLost){last=now;return;}
+  rafId=0;
+  if(!vis||_tabHidden||contextLost)return;
   let dtms=now-last;last=now;
   if(dtms>50)dtms=50;if(dtms<=0)dtms=1;
   const dt=dtms/1000;
@@ -206,75 +313,89 @@ function frame(now){
   const it=now-introT0,tSec=(now-t0)/1000;
 
   if(!introDone){
-    let done=true;
-    for(let i=0;i<na;i++){
-      const i2=i*2;
-      const dl=phA[i]*0.00048828*STAG;
-      let l=(it-dl)/INTRO_DUR;
-      if(l<1)done=false;
-      if(l<0)l=0;else if(l>1)l=1;
-      const e=1-Math.pow(1-l,3);
-      pos[i2]=start[i2]+(hx[i]-start[i2])*e;
-      pos[i2+1]=start[i2+1]+(hy[i]-start[i2+1])*e;
-      vel[i2]=0;vel[i2+1]=0;
-    }
-    if(done)introDone=true;
+    if(it>=INTRO_DUR+STAG){introDone=true;showHint();}
   }else{
     showHint();
-    const tb=tSec*300;
-    const sx=mx-pmx,sy=my-pmy,L2s=sx*sx+sy*sy,L=Math.sqrt(L2s);
-    const sxL=L>0.5?sx/L:0,syL=L>0.5?sy/L:0;
-    const g=Math.min(1,Math.max(0,(L*1000/dtms-400)/800));
-    const imp=Math.min(L,60)*SWIPE*g;
-    for(let i=0;i<na;i++){
-      const i2=i*2;
-      let x=pos[i2],y=pos[i2+1],vx=vel[i2],vy=vel[i2+1];
-      let ux,uy,dn2;
-      if(L2s>0.25){
-        let t=((x-pmx)*sx+(y-pmy)*sy)/L2s;
-        t=t<0?0:(t>1?1:t);
-        ux=x-(pmx+sx*t);uy=y-(pmy+sy*t);dn2=ux*ux+uy*uy;
-        if(dn2<0.25){ux=-sy;uy=sx;dn2=4;}
-      }else{
-        ux=x-mx;uy=y-my;dn2=ux*ux+uy*uy;
+    const pointerIn=mx>-1e4;
+    let sx=0,sy=0,L2s=0,L=0,sxL=0,syL=0,g=0,imp=0;
+    if(pointerIn){
+      sx=mx-pmx;sy=my-pmy;L2s=sx*sx+sy*sy;L=Math.sqrt(L2s);
+      sxL=L>0.5?sx/L:0;syL=L>0.5?sy/L:0;
+      g=Math.min(1,Math.max(0,(L*1000/dtms-400)/800));
+      imp=Math.min(L,60)*SWIPE*g;
+      const minPx=Math.min(pmx,mx)-R,maxPx=Math.max(pmx,mx)+R;
+      const minPy=Math.min(pmy,my)-R,maxPy=Math.max(pmy,my)+R;
+      forEachCellInBox(minPx,minPy,maxPx,maxPy,function(i){
+        if(isActive[i])return;
+        const i2=i*2,hx0=home[i2],hy0=home[i2+1];
+        let ux,uy,dn2;
+        if(L2s>0.25){
+          let t=((hx0-pmx)*sx+(hy0-pmy)*sy)/L2s;
+          t=t<0?0:(t>1?1:t);
+          ux=hx0-(pmx+sx*t);uy=hy0-(pmy+sy*t);dn2=ux*ux+uy*uy;
+        }else{
+          ux=hx0-mx;uy=hy0-my;dn2=ux*ux+uy*uy;
+        }
+        if(dn2<R2)activate(i);
+      });
+    }
+    if(activeCount>0){
+      const dm=Math.exp(-DAMP*dt);
+      for(let k=activeCount-1;k>=0;k--){
+        const i=activeList[k],i2=i*2;
+        let dx=disp[i2],dy=disp[i2+1],vx=vel[i2],vy=vel[i2+1];
+        let dn2=1e9;
+        if(pointerIn){
+          const x=home[i2]+dx,y=home[i2+1]+dy;
+          let ux,uy;
+          if(L2s>0.25){
+            let t=((x-pmx)*sx+(y-pmy)*sy)/L2s;
+            t=t<0?0:(t>1?1:t);
+            ux=x-(pmx+sx*t);uy=y-(pmy+sy*t);dn2=ux*ux+uy*uy;
+            if(dn2<0.25){ux=-sy;uy=sx;dn2=4;}
+          }else{
+            ux=x-mx;uy=y-my;dn2=ux*ux+uy*uy;
+          }
+          if(dn2<R2){
+            const dn=Math.sqrt(dn2);
+            let w=1-dn/R;w*=w;
+            let uxn,uyn;
+            if(dn>0.5){uxn=ux/dn;uyn=uy/dn;}
+            else if(L>0.5){uxn=-syL;uyn=sxL;}
+            else{uxn=1;uyn=0;}
+            const f=w*FORCE*dt+w*imp;
+            const sw=f*SWIRL;
+            vx+=uxn*f-uyn*sw;vy+=uyn*f+uxn*sw;
+            if(g>0){const dr=w*DRAG*g;vx+=sxL*dr;vy+=syL*dr;}
+          }
+        }
+        const spk=kk[i]*dt;
+        vx-=dx*spk;vy-=dy*spk;
+        vx*=dm;vy*=dm;
+        const s2=vx*vx+vy*vy;
+        if(s2>VMAX2){const s=VMAX/Math.sqrt(s2);vx*=s;vy*=s;}
+        dx+=vx*dt;dy+=vy*dt;
+        const ad2=dx*dx+dy*dy;
+        if(ad2>MAXD2){const s=MAXD/Math.sqrt(ad2);dx*=s;dy*=s;}
+        if(ad2<0.25&&s2<16&&dn2>=R2){
+          disp[i2]=0;disp[i2+1]=0;vel[i2]=0;vel[i2+1]=0;
+          isActive[i]=0;
+          activeList[k]=activeList[--activeCount];
+        }else{
+          disp[i2]=dx;disp[i2+1]=dy;vel[i2]=vx;vel[i2+1]=vy;
+        }
       }
-      if(dn2<R2){
-        const dn=Math.sqrt(dn2);
-        let w=1-dn/R;w*=w;
-        let uxn,uyn;
-        if(dn>0.5){uxn=ux/dn;uyn=uy/dn;}
-        else if(L>0.5){uxn=-syL;uyn=sxL;}
-        else{uxn=1;uyn=0;}
-        const f=w*FORCE*dt+w*imp;
-        const sw=f*SWIRL;
-        vx+=uxn*f-uyn*sw;vy+=uyn*f+uxn*sw;
-        if(g>0){const dr=w*DRAG*g;vx+=sxL*dr;vy+=syL*dr;}
-      }
-      const b=tb*spd[i];
-      const wx=SIN[(b+phA[i])&2047]*WOBB;
-      const wy=SIN[(b*1.31+phB[i])&2047]*WOBB;
-      const k=kk[i]*dt;
-      vx+=(hx[i]+wx-x)*k;vy+=(hy[i]+wy-y)*k;
-      const dm=1-DAMP*dt;vx*=dm;vy*=dm;
-      const s2=vx*vx+vy*vy;
-      if(s2>VMAX2){const s=VMAX/Math.sqrt(s2);vx*=s;vy*=s;}
-      x+=vx*dt;y+=vy*dt;
-      const ax=x-hx[i],ay=y-hy[i],ad2=ax*ax+ay*ay;
-      if(ad2>MAXD2){const s=MAXD/Math.sqrt(ad2);x=hx[i]+ax*s;y=hy[i]+ay*s;}
-      pos[i2]=x;pos[i2+1]=y;vel[i2]=vx;vel[i2+1]=vy;
+      dispDirty=true;
     }
   }
   pmx=mx;pmy=my;
 
-  const al=0.9*Math.min(1,it/650);
-  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.uniform2f(uRes,canvas.width,canvas.height);
-  gl.uniform1f(uSc,dpr*rs);
-  gl.uniform1f(uAl,al);
-  gl.bindBuffer(gl.ARRAY_BUFFER,posBuf);
-  gl.bufferSubData(gl.ARRAY_BUFFER,0,pos.subarray(0,na*2));
-  gl.drawArrays(gl.POINTS,0,na);
+  drawFrame(it,tSec);
+  if(!RM||activeCount>0||!introDone){
+    rafId=requestAnimationFrame(frame);
+  }
 }
-requestAnimationFrame(frame);
+startLoop();
+},0);
 })();
 
