@@ -70,7 +70,6 @@ jobs:
               "index.html",
               "_headers",
               "catalog_data.js",
-              "product_descriptions.js",
               "product_images.js",
               "product_images.json",
           ]
@@ -79,6 +78,10 @@ jobs:
               if not src.is_file():
                   raise SystemExit(f"Missing required deploy file: {name}")
               shutil.copy2(src, out / name)
+
+          if not Path("descriptions").is_dir():
+              raise SystemExit("Missing required deploy directory: descriptions")
+          shutil.copytree("descriptions", out / "descriptions")
 
           if Path("CNAME").is_file():
               shutil.copy2("CNAME", out / "CNAME")
