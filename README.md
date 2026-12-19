@@ -10,7 +10,7 @@ https://mysterling.in/
 - `catalog_data.js` — compact catalogue records with WebP thumbnail and full-size paths.
 - `product_descriptions.js` — product descriptions loaded on demand.
 - `products/thumbs/` and `products/full/` — catalogue image variants.
-- `assets/brand_logos/`, `assets/chat/` and `assets/img/` — logos, chat effects and homepage imagery.
+- `assets/brand_logos_shelves/`, `assets/chat/` and `assets/img/` — logos, chat effects and homepage imagery.
 
 The current approved catalogue contains 4,936 products. Product share links use unique product IDs; older `?sku=` links remain readable for compatibility.
 
