@@ -3941,11 +3941,17 @@ nav button.btn {
 .bgt-empty b { font-size: 1.15rem; color: var(--tx); }
 .bgt-empty p { color: var(--mu); max-width: 36em; font-size: 0.94rem; }
 .bgt-empty-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px; }
+.bgt-empty-cats-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 8px; width: 100%; max-width: 680px; }
+.bgt-empty-cats-lbl { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mu); }
+.bgt-empty-cats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.bgt-empty-cats .chip { padding: 7px 14px; font-size: 0.82rem; background: rgba(255, 255, 255, 0.92); }
 @media (max-width: 700px) {
   .bgt-wrap { gap: 8px; margin-bottom: 14px; }
   .bgt-dock { width: 100%; padding: 4px; }
   .bgt-pill { top: 4px; bottom: 4px; }
   .bgt-chip { padding: 7px 12px; font-size: 0.78rem; }
+  .bgt-empty { padding: 28px 16px; border-radius: 20px; }
+  .bgt-empty-cats .chip { padding: 6px 12px; font-size: 0.78rem; }
 }
 
 /* =====================================================================
@@ -6893,7 +6899,100 @@ function resolveDesc(id,sku,model,d){
 }
 const descToText=desc=>Array.isArray(desc)?desc.join(' '):String(desc||'');
 const makeSearchText=p=>(p.n+' '+p.sku+' '+(p.b||'')+' '+(p.c||'')+' '+descToText(p.description)).toLowerCase();
-const IH=RAW.split('\n').map(l=>{const[id,sku,tu,u,n,c]=l.split('|'),item={id,u,tu,n,c,b:'Sterling Prime In-House',description:resolveDesc(id,sku,sku,null),pr:'',ih:1,sku};item._s=makeSearchText(item);return item});const findIH=n=>{const id='inhouse_'+String(n).padStart(4,'0');return IH.find(x=>x.id===id)||IH[(Math.max(1,n)-1)%IH.length]};
+const makeSearchWords=s=>{const m=String(s||'').match(/[a-z0-9]{2,}/g);return m?[...new Set(m)]:[]};
+const SEARCH_SYNONYMS={
+  flask:['bottle','tumbler','sipper','thermos'],
+  bottle:['flask','tumbler','sipper','thermos'],
+  tumbler:['flask','bottle','sipper','mug'],
+  sipper:['flask','bottle','tumbler'],
+  thermos:['flask','bottle','tumbler','sipper'],
+  mug:['cup','tumbler'],
+  cup:['mug','tumbler'],
+  notebook:['diary','planner','journal'],
+  diary:['notebook','planner','journal'],
+  diaries:['notebook','diary','planner','journal'],
+  planner:['notebook','diary','journal'],
+  journal:['notebook','diary','planner'],
+  backpack:['bag','rucksack','laptop bag'],
+  bag:['backpack','duffel','tote','luggage'],
+  rucksack:['backpack','bag'],
+  luggage:['trolley','duffel','bag'],
+  trolley:['luggage','duffel'],
+  duffel:['luggage','trolley','bag'],
+  powerbank:['power bank','charger'],
+  charger:['powerbank','power bank'],
+  earbuds:['earphones','headphones','audio'],
+  earphones:['earbuds','headphones','audio'],
+  headphones:['earbuds','earphones','audio'],
+  smartwatch:['watch','wearable'],
+  trophy:['award','medal','memento'],
+  award:['trophy','medal','memento'],
+  hamper:['combo','kit','gift set'],
+  combo:['hamper','kit','gift set'],
+  kit:['hamper','combo','gift set'],
+  perfume:['fragrance','attar'],
+  fragrance:['perfume','attar'],
+  organizer:['organiser','stand'],
+  organiser:['organizer','stand'],
+  wallet:['cardholder','pouch'],
+  cardholder:['wallet','pouch']
+};
+function getTokenSynonyms(t){
+  if(SEARCH_SYNONYMS[t])return SEARCH_SYNONYMS[t];
+  if(t.length>=5&&t.endsWith('s')){const sg=t.slice(0,-1);if(SEARCH_SYNONYMS[sg])return SEARCH_SYNONYMS[sg]}
+  return null;
+}
+const _edPrev2=new Int32Array(128),_edPrev=new Int32Array(128),_edCurr=new Int32Array(128);
+function withinEditDistance(a,b,maxDist){
+  const la=a.length,lb=b.length;
+  if(Math.abs(la-lb)>maxDist||lb>=128)return false;
+  if(a===b)return true;
+  let prev2=_edPrev2,prev=_edPrev,curr=_edCurr;
+  for(let j=0;j<=lb;j++)prev[j]=j;
+  for(let i=1;i<=la;i++){
+    curr[0]=i;
+    let rowMin=i;
+    const ca=a.charCodeAt(i-1);
+    const caPrev=i>1?a.charCodeAt(i-2):0;
+    for(let j=1;j<=lb;j++){
+      const cb=b.charCodeAt(j-1);
+      let v=prev[j-1]+(ca===cb?0:1);
+      const ins=curr[j-1]+1,del=prev[j]+1;
+      if(ins<v)v=ins;
+      if(del<v)v=del;
+      if(i>1&&j>1&&ca===b.charCodeAt(j-2)&&caPrev===cb){
+        const tr=prev2[j-2]+1;
+        if(tr<v)v=tr;
+      }
+      curr[j]=v;
+      if(v<rowMin)rowMin=v;
+    }
+    if(rowMin>maxDist)return false;
+    const tmp=prev2;prev2=prev;prev=curr;curr=tmp;
+  }
+  return prev[lb]<=maxDist;
+}
+function matchesToken(p,t,cache){
+  const s=p._s||(p._s=makeSearchText(p));
+  if(s.includes(t))return true;
+  const syns=getTokenSynonyms(t);
+  if(syns&&syns.some(syn=>s.includes(syn)))return true;
+  if(t.length<4)return false;
+  const maxDist=t.length<=7?1:2;
+  const words=p._w||(p._w=makeSearchWords(s));
+  for(let i=0;i<words.length;i++){
+    const w=words[i];
+    if(Math.abs(w.length-t.length)>maxDist)continue;
+    let ok=cache?cache.get(w):undefined;
+    if(ok===undefined){
+      ok=withinEditDistance(t,w,maxDist);
+      if(cache)cache.set(w,ok);
+    }
+    if(ok)return true;
+  }
+  return false;
+}
+const IH=RAW.split('\n').map(l=>{const[id,sku,tu,u,n,c]=l.split('|'),item={id,u,tu,n,c,b:'Sterling Prime In-House',description:resolveDesc(id,sku,sku,null),pr:'',ih:1,sku};item._s=makeSearchText(item);item._w=makeSearchWords(item._s);return item});const findIH=n=>{const id='inhouse_'+String(n).padStart(4,'0');return IH.find(x=>x.id===id)||IH[(Math.max(1,n)-1)%IH.length]};
 const BR=[["sterling-prime","Sterling Prime",["Sterling Prime In-House"]],["portronics","Portronics",["Portronics"]],["salido","Salido",["Salido"]],["wonderchef","Wonderchef",["Wonderchef"]],["borosil-larah","Borosil / Larah",["Borosil","Larah"]],["lifelong","Lifelong",["Lifelong"]],["pebble","Pebble",["Pebble"]],["mona-b","Mona B",["Mona B"]],["bajaj","Bajaj",["Bajaj"]],["noise","Noise",["Noise"]],["boat","boAt",["boAt"]],["agaro","Agaro",["Agaro"]],["jbl-harman","JBL / Harman",["JBL"]],["ekattar","EkAttar",["EkAttar"]],["fabelle","Fabelle",["Fabelle"]],["boult","Boult",["Boult"]],["cross","Cross",["Cross"]],["barbox","BarBox",["BarBox"]],["tuffware","Tuffware",["Tuffware"]],["remaxx","Remaxx",["Remaxx"]],["adidas","Adidas",["Adidas"]],["milton","Milton",["Milton"]],["urban-tribe","Urban Tribe",["Urban Tribe"]],["wildcraft","Wildcraft",["Wildcraft"]],["loyka","Loyka",["Loyka"]],["mokobara","Mokobara",["Mokobara"]],["wow-skin-science","WOW Skin Science",["WOW Skin Science"]],["prestige","Prestige",["Prestige"]],["rosemoore","Rosemoore",["Rosemoore"]],["flyberry","Flyberry",["Flyberry"]],["carlton-london","Carlton London",["Carlton London"]],["nasher-miles","Nasher Miles",["Nasher Miles"]],["rare-rabbit","Rare Rabbit",["Rare Rabbit"]],["cantabil","Cantabil",["Cantabil"]],["kenneth-cole","Kenneth Cole",["Kenneth Cole"]],["hammer","Hammer",["Hammer"]],["nautica","Nautica",["Nautica"]],["jack-and-jones","Jack & Jones",["Jack & Jones"]],["bugatti","Bugatti",["Bugatti"]],["lamy","Lamy",["Lamy"]],["mivi","MIVI",["MIVI"]],["puma","Puma",["Puma"]],["lenovo","Lenovo",["Lenovo"]],["ferrero-rocher","Ferrero Rocher",["Ferrero Rocher"]],["swiss-military","Swiss Military",["Swiss Military"]],["artis","Artis",["Artis"]],["pigeon","Pigeon",["Pigeon"]],["philips","Philips",["Philips"]],["mypaperclip","myPAPERCLIP",["myPAPERCLIP"]],["assembly","Assembly",["Assembly"]],["mcaffeine","mCaffeine",["mCaffeine"]],["smoor","Smoor",["Smoor"]],["amazon","Amazon",["Amazon"]],["waterman","Waterman",["Waterman"]],["cello","Cello",["Cello"]],["snitch","Snitch",["Snitch"]],["morphy-richards","Morphy Richards",["Morphy Richards"]],["delsey-paris","Delsey Paris",["Delsey Paris"]],["skechers","Skechers",["Skechers"]],["xech","Xech",["Xech"]],["kent","Kent",["Kent"]],["artiart","Artiart",["Artiart"]],["reebok","Reebok",["Reebok"]],["fur-jaden","Fur Jaden",["Fur Jaden"]],["van-heusen","Van Heusen",["Van Heusen"]],["hawkins","Hawkins",["Hawkins"]],["marshall","Marshall",["Marshall"]],["us-polo-assn","U.S. Polo Assn.",["U.S. Polo Assn."]],["zebronics","Zebronics",["Zebronics"]],["monte-carlo","Monte Carlo",["Monte Carlo"]],["beardo","Beardo",["Beardo"]],["qubo","Qubo",["Qubo"]],["wenger","Wenger",["Wenger"]],["instax","Instax",["Instax"]],["eureka-forbes","Eureka Forbes",["Eureka Forbes"]],["decathlon","Decathlon",["Decathlon"]],["the-man-company","The Man Company",["The Man Company"]],["parker","Parker",["Parker"]],["satya-paul","Satya Paul",["Satya Paul"]],["titan","Titan",["Titan"]],["google","Google",["Google"]],["park-avenue","Park Avenue",["Park Avenue"]],["siyarams","Siyaram's",["Siyaram's"]],["wacaco","Wacaco",["Wacaco"]],["sheaffer","Sheaffer",["Sheaffer"]],["kimirica","Kimirica",["Kimirica"]],["nirlep","Nirlep",["Nirlep"]]];
 const $=s=>document.querySelector(s),grid=$('#grid'),dlg=$('#dlg'),esc=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=n=>n.toLocaleString('en-IN');
 const INITIAL_PRODUCTS=24,MOBILE_INITIAL_PRODUCTS=12,PRODUCTS_PER_CLICK=24,MOBILE_PRODUCTS_PER_CLICK=12;let _descLoading=false;
@@ -6925,14 +7024,31 @@ const SL=window.SP_SHELF_LOGOS||{},DL=window.SP_DARK_LOGO_PLATES||new Set(),bran
 $('#brails').innerHTML=brandItems.length?`<div class="catalogue-marquee-track">${marqueeSet(brandItems.join(''))}${marqueeSet(brandItems.join(''),true)}</div>`:'';
 mark();mq();requestAnimationFrame(speedMarquees)}
 function mark(){document.querySelectorAll('#chips .chip').forEach(c=>{const selected=!br&&c.dataset.c===cat;c.classList.toggle('on',selected);c.setAttribute('aria-pressed',String(selected))});document.querySelectorAll('#brails .chip').forEach(c=>{const selected=!cat&&c.dataset.b===br;c.classList.toggle('on',selected);c.setAttribute('aria-pressed',String(selected))});document.querySelectorAll('#budgetBar .bgt-chip').forEach(c=>{const selected=c.dataset.pr===prb;c.classList.toggle('on',selected);c.setAttribute('aria-pressed',String(selected))});requestAnimationFrame(syncBudgetPill)}
-function flt(){const bn=br&&BR.find(b=>b[0]==br)[2],cn=cat===''?'':CATS[cat],tokens=qs?qs.split(/\s+/).filter(Boolean):[];return P.filter(p=>(!cn||p.c===cn)&&(!bn||bn.includes(p.b))&&matchBudget(p,prb)&&(!tokens.length||tokens.every(t=>(p._s||makeSearchText(p)).includes(t))))}
+function flt(){const bn=br&&BR.find(b=>b[0]==br)[2],cn=cat===''?'':CATS[cat],tokens=qs?qs.split(/\s+/).filter(Boolean):[],caches=tokens.map(t=>t.length>=4?new Map():null);return P.filter(p=>(!cn||p.c===cn)&&(!bn||bn.includes(p.b))&&matchBudget(p,prb)&&(!tokens.length||tokens.every((t,i)=>matchesToken(p,t,caches[i]))))}
 const card=(p,i)=>`<div class="card${p.ih?' ih':''}" data-i="${i}"><button type="button" class="card-open"><span class="card-media"><span class="card-skeleton" aria-hidden="true"></span><img loading="${i<4?"eager":"lazy"}" decoding="async" fetchpriority="${i<2?"high":"auto"}" src="${p.tu||p.u}" alt="${esc(p.n)}"></span><div class="m"><b>${esc(p.n)}</b><small>${p.b&&String(p.b).toLowerCase()!=='null'?esc(p.b):''}${p.pr&&String(p.pr).toLowerCase()!=='null'?' · '+esc(p.pr):''}</small></div></button>${slBtn(p)}</div>`;
-function draw(reset=true){if(reset){Lc=flt();shown=getInitialLimit();drawn=0;grid.replaceChildren();const filtered=!!(br||cat!==''||qs||prb);$('#cnt').textContent=prb?'Filtered by budget':(filtered?fmt(Lc.length)+' products':'8000+ products');$('#cnt').classList.toggle('is-filtered',filtered);if(!Lc.length){const bLbl=BUDGET_LABEL[prb]||'this budget';grid.innerHTML=prb?`<div class="bgt-empty"><b>Custom-quote options available for ${esc(bLbl)}</b><p>Many of our bulk-tiered items are priced dynamically by quantity. Share your brief for curated options in ${esc(bLbl)}, or view all budgets.</p><div class="bgt-empty-acts"><button type="button" class="btn" onclick="window.openSterlingContact&&window.openSterlingContact({budget:'${esc(bLbl)}',notes:'Looking for corporate gift options in the ${esc(bLbl)} slab.'})">Get ${esc(bLbl)} options →</button><button type="button" class="btn alt" onclick="prb='';mark();draw();syncUrl(false)">Show all budgets</button></div></div>`:'<p class="sub">No products match.</p>'}}
+const POPULAR_EMPTY_CATS=['Festive & Corporate Gift Hampers','Executive Combo Gift Sets','Employee Onboarding Kits','Bottles, Sippers & Flasks','Diaries, Notebooks & Planners','Backpacks & Laptop Bags'];
+function updateCountLabel(){const cnt=$('#cnt');if(!cnt)return;const filtered=!!(br||cat!==''||qs||prb);const base=prb?'Filtered by budget':(filtered?fmt(Lc.length)+' products':'8000+ products');const note=(_descLoading&&qs)?' · Indexing specs…':'';cnt.textContent=base+note;cnt.classList.toggle('is-filtered',filtered)}
+function renderEmptyState(){
+  if(prb){
+    const bLbl=BUDGET_LABEL[prb]||'this budget';
+    return `<div class="bgt-empty"><b>Custom-quote options available for ${esc(bLbl)}</b><p>Many of our bulk-tiered items are priced dynamically by quantity. Share your brief for curated options in ${esc(bLbl)}, or view all budgets.</p><div class="bgt-empty-acts"><button type="button" class="btn" onclick="window.openSterlingContact&&window.openSterlingContact({budget:'${esc(bLbl)}',notes:'Looking for corporate gift options in the ${esc(bLbl)} slab.'})">Get ${esc(bLbl)} options →</button><button type="button" class="btn alt" onclick="prb='';mark();draw();syncUrl(false)">Show all budgets</button></div></div>`;
+  }
+  const rawQ=($('#q')&&$('#q').value.trim())||qs;
+  const heading=rawQ?`No products found for “${esc(rawQ)}”`:'No products match your current filters';
+  const copy=_descLoading&&qs?'Still indexing full product specifications — results will refresh automatically, or you can clear filters and request custom sourcing.':(rawQ?'Try clearing filters, exploring a popular category below, or tell us what you need and our sourcing team will find it for you.':'Try clearing filters, exploring a popular category below, or share a custom sourcing brief with our team.');
+  const popCats=POPULAR_EMPTY_CATS.map(name=>({name,idx:CATS.indexOf(name)})).filter(x=>x.idx>-1);
+  const catList=popCats.length?popCats:CATS.slice(0,6).map((name,idx)=>({name,idx}));
+  const catChips=catList.length?`<div class="bgt-empty-cats-wrap"><span class="bgt-empty-cats-lbl">Popular categories</span><div class="bgt-empty-cats">${catList.map(c=>`<button type="button" class="chip" data-empty-action="cat" data-empty-cat="${c.idx}">${esc(c.name)}</button>`).join('')}</div></div>`:'';
+  return `<div class="bgt-empty"><b>${heading}</b><p>${copy}</p><div class="bgt-empty-acts"><button type="button" class="btn" data-empty-action="source">Custom Sourcing Request →</button><button type="button" class="btn alt" data-empty-action="clear">Clear filters</button></div>${catChips}</div>`;
+}
+function draw(reset=true){if(reset){Lc=flt();shown=getInitialLimit();drawn=0;grid.replaceChildren();updateCountLabel();if(!Lc.length){grid.innerHTML=renderEmptyState()}}
 grid.insertAdjacentHTML('beforeend',Lc.slice(drawn,shown).map((p,k)=>card(p,drawn+k)).join(''));drawn=Math.min(shown,Lc.length);watchProductCards();const remaining=Lc.length-drawn;$('#more').style.display=remaining>0?'block':'none';$('#more').textContent=remaining>0?'View '+Math.min(getStepLimit(),remaining)+' more products':'All products loaded'}
 function pick(e){const b=e.target.closest('.chip');if(!b||!e.currentTarget.contains(b))return;if('b' in b.dataset){br=br===b.dataset.b?'':b.dataset.b;cat=''}else{cat=cat===b.dataset.c?'':b.dataset.c;br='';qs='';$('#q').value=''}mark();draw();pauseMarquee(b.closest('.catalogue-marquee'))}
 $('#chips').onclick=$('#brails').onclick=pick;
 (()=>{const bBar=$('#budgetBar');if(!bBar)return;bBar.addEventListener('click',e=>{const c=e.target.closest('.bgt-chip');if(!c)return;const val=c.dataset.pr||'';prb=(prb===val&&val!=='')?'':val;mark();draw();syncUrl(false);if(window._spqnTone)window._spqnTone('tick',3)});addEventListener('resize',()=>requestAnimationFrame(syncBudgetPill),{passive:true});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(syncBudgetPill);refreshBudgetCounts()})();
-let _searchT;$('#q').oninput=e=>{clearTimeout(_searchT);const v=e.target.value.trim().toLowerCase();_searchT=setTimeout(()=>{qs=v;draw()},120)};
+let _searchT;
+$('#q').addEventListener('focus',()=>ensureDescriptions());
+$('#q').oninput=e=>{ensureDescriptions();clearTimeout(_searchT);const v=e.target.value.trim().toLowerCase();_searchT=setTimeout(()=>{qs=v;draw()},120)};
 ['#brails','#chips'].forEach(selector=>{const parent=$(selector);parent.addEventListener('touchstart',e=>pauseMarquee(e.target.closest('.catalogue-marquee')||parent),{passive:true});parent.addEventListener('pointerdown',e=>pauseMarquee(e.target.closest('.catalogue-marquee')||parent))});
 let marqueeResizeTimer;addEventListener('resize',()=>{clearTimeout(marqueeResizeTimer);marqueeResizeTimer=setTimeout(speedMarquees,140)},{passive:true});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(speedMarquees);
 $('#more').onclick=()=>loadNextProducts();
@@ -7226,7 +7342,7 @@ const message=[
 const url='https://wa.me/919054935136?text='+encodeURIComponent(message);
 window.open(url,'_blank','noopener,noreferrer');sampleDialog.close();e.currentTarget.reset();
 };
-grid.onclick=e=>{const a=e.target.closest('.sl-add');if(a){slToggle(a,Lc[+a.closest('.card').dataset.i]);return}const c=e.target.closest('.card');if(c)openP(Lc[+c.dataset.i])};
+grid.onclick=e=>{const act=e.target.closest('[data-empty-action]');if(act){const kind=act.dataset.emptyAction;if(kind==='clear'){qs='';cat='';br='';prb='';const qEl=$('#q');if(qEl)qEl.value='';mark();draw();syncUrl(false)}else if(kind==='source'){const rawQ=($('#q')&&$('#q').value.trim())||qs;const note=rawQ?`Custom sourcing request for: "${rawQ}"`:'Looking for custom corporate gifting options.';if(window.openSterlingContact)window.openSterlingContact({notes:note})}else if(kind==='cat'){const ci=act.dataset.emptyCat;if(ci!==undefined&&ci!==''){cat=ci;br='';qs='';prb='';const qEl=$('#q');if(qEl)qEl.value='';mark();draw();syncUrl(false)}}return}const a=e.target.closest('.sl-add');if(a){slToggle(a,Lc[+a.closest('.card').dataset.i]);return}const c=e.target.closest('.card');if(c)openP(Lc[+c.dataset.i])};
 const step=d=>{const A=Lc.includes(curP)?Lc:P,i=A.indexOf(curP);if(!A.length)return;openP(A[(i+d+A.length)%A.length],d)};
 $('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
 addEventListener('keydown',e=>{if(dlg.open&&!sampleDialog.open&&e.key=='ArrowLeft'){e.preventDefault();step(-1)}if(dlg.open&&!sampleDialog.open&&e.key=='ArrowRight'){e.preventDefault();step(1)}});
@@ -7313,10 +7429,15 @@ function syncUrl(pushModal){
 function ensureDescriptions(){
   if(window.PRODUCT_DESCRIPTIONS_BY_ID||_descLoading)return;
   _descLoading=true;
+  if(qs)updateCountLabel();
   loadScriptWithFallback('product_descriptions.js?v=20261201',()=>{
     _descLoading=false;
-    P.forEach(p=>{const nd=resolveDesc(p.id,p.sku,p.sku,null);if(nd){p.description=nd;p._s=makeSearchText(p);}});
+    P.forEach(p=>{const nd=resolveDesc(p.id,p.sku,p.sku,null);if(nd){p.description=nd;p._s=makeSearchText(p);p._w=makeSearchWords(p._s);}});
+    if(qs)draw();
     if(dlg.open&&curP){const updated=P.find(x=>x.sku===curP.sku||x.id===curP.id);if(updated)fillP(updated);}
+  },()=>{
+    _descLoading=false;
+    if(qs)updateCountLabel();
   });
 }
 dlg.addEventListener('close',()=>{syncUrl(false);});
@@ -7329,7 +7450,7 @@ addEventListener('popstate',()=>{
 function applyUrlParams(){
   try{
     const sp=new URLSearchParams(location.search);
-    if(sp.get('q')){qs=sp.get('q').trim().toLowerCase();$('#q').value=sp.get('q');}
+    if(sp.get('q')){qs=sp.get('q').trim().toLowerCase();$('#q').value=sp.get('q');ensureDescriptions();}
     if(sp.get('brand'))br=sp.get('brand');
     if(sp.get('cat')){const ci=CATS.findIndex(c=>c.toLowerCase()===sp.get('cat').toLowerCase());if(ci>-1)cat=String(ci);}
     if(sp.get('budget'))prb=sp.get('budget');
@@ -7362,6 +7483,7 @@ function hydrateCatalog(data){
         imgs:Array.isArray(d.imgs)&&d.imgs.length?d.imgs:undefined
       };
       item._s=makeSearchText(item);
+      item._w=makeSearchWords(item._s);
       return item;
     });
     chips();
@@ -7374,11 +7496,11 @@ function hydrateCatalog(data){
     }
   }catch(e){}
 }
-function loadScriptWithFallback(file,onReady){
+function loadScriptWithFallback(file,onReady,onFail){
   const urls=[file,...REMOTE_BASES.map(b=>b+file)];
   let idx=0;
   const next=()=>{
-    if(idx>=urls.length)return;
+    if(idx>=urls.length){if(onFail)onFail();return;}
     const s=document.createElement('script');
     s.src=urls[idx++];
     s.onload=()=>onReady&&onReady();
@@ -7391,10 +7513,10 @@ loadScriptWithFallback('catalog_data.js?v=20261201',()=>{if(window.CATALOG_DATA)
 if(REMOTE_BASES.length){
   const refreshAll=()=>{
     if(window.CATALOG_DATA){hydrateCatalog(window.CATALOG_DATA);return}
-    IH.forEach(p=>{p.description=resolveDesc(p.id,p.sku,p.sku,null);p._s=makeSearchText(p)});
+    IH.forEach(p=>{p.description=resolveDesc(p.id,p.sku,p.sku,null);p._s=makeSearchText(p);p._w=makeSearchWords(p._s)});
     if(dlg.open&&curP)fillP(curP);
   };
-  /* descriptions lazy-loaded on modal open; WebP paths merged in catalog_data.js */
+  /* descriptions lazy-loaded on search/modal open; WebP paths merged in catalog_data.js */
 }
 /* creative layer */
 addEventListener('DOMContentLoaded',()=>{const T=window.THREE,rm=matchMedia('(prefers-reduced-motion:reduce)').matches,isMob=innerWidth<=768||matchMedia('(pointer:coarse)').matches;
