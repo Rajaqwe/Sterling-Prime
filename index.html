@@ -2669,6 +2669,78 @@ dialog#dgImgDlg .dg-full-close svg {
 #craft .craft-mat .sp-blue-tick svg{width:14px;height:14px}
 @media(max-width:640px){#craft .craft-client-list{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;width:100%}}
 
+/* ===== Logo Preview Studio Controls & Proof Approval Guarantee ===== */
+#craft .craft-sim.is-dragover{border-color:#ffe66d;box-shadow:0 0 0 3px rgba(255,230,109,.45),0 28px 54px -22px rgba(6,2,22,.78)}
+#craft .craft-logo-surface{position:relative;overflow:hidden;width:min(280px,100%);height:92px;padding:8px 14px}
+#craft .craft-logo-surface[data-contrast="light"]{background:#ffffff !important;border-color:rgba(255,255,255,.7) !important}
+#craft .craft-logo-surface[data-contrast="dark"]{background:#120d26 !important;border-color:rgba(255,255,255,.28) !important}
+#craft .craft-logo-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+#craft .craft-logo-surface img#craftLogoImg{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;transition:filter .35s ease,transform .22s ease}
+#craft .craft-controls{margin-top:12px;padding:12px 14px;border-radius:18px;background:rgba(16,10,44,.52);border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;gap:10px}
+#craft .craft-ctrl-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#craft .craft-upload-wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+#craft .craft-upload-btn,#craft .craft-mini-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.1);color:#fff;font:700 .76rem/1 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .18s ease}
+#craft .craft-upload-btn{background:linear-gradient(135deg,rgba(255,61,154,.36),rgba(139,77,255,.42));border-color:rgba(255,230,109,.55)}
+#craft .craft-upload-btn:hover,#craft .craft-mini-btn:hover{background:rgba(255,255,255,.2);border-color:#ffe66d;transform:translateY(-1px)}
+#craft .craft-upload-btn:focus-visible,#craft .craft-mini-btn:focus-visible,#craft .craft-seg button:focus-visible{outline:2px solid #ffe66d;outline-offset:2px}
+#craft .craft-upload-btn svg,#craft .craft-mini-btn svg{width:14px;height:14px;flex:none}
+#craft .craft-file-pill{display:inline-flex;align-items:center;gap:6px;max-width:210px;padding:5px 10px;border-radius:999px;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.38);color:#e0f2fe;font:600 .72rem/1.1 'Plus Jakarta Sans',system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#craft .craft-ctrl-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#craft .craft-ctrl-grid{display:grid;grid-template-columns:minmax(130px,1.2fr) auto auto;align-items:center;gap:10px 12px}
+#craft .craft-ctrl-field{display:flex;align-items:center;gap:8px;min-width:0}
+#craft .craft-ctrl-field label,#craft .craft-ctrl-lbl{font:700 .68rem/1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#cfc6f2;white-space:nowrap}
+#craft .craft-ctrl-field input[type="range"]{flex:1;min-width:72px;accent-color:#ff5db1;cursor:pointer}
+#craft .craft-scale-val{font:700 .72rem/1 'Plus Jakarta Sans',system-ui,sans-serif;color:#ffe66d;min-width:34px;text-align:right}
+#craft .craft-seg{display:inline-flex;padding:2px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);gap:2px}
+#craft .craft-seg button{border:0;background:transparent;color:rgba(220,213,247,.82);padding:5px 9px;border-radius:999px;font:700 .69rem/1 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease}
+#craft .craft-seg button[aria-pressed="true"]{background:#fff;color:#1b1438}
+#craft .craft-upload-msg{font:600 .76rem/1.4 'Plus Jakarta Sans',system-ui,sans-serif;padding:8px 11px;border-radius:12px;color:#e0f2fe;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.32)}
+#craft .craft-upload-msg.is-error{color:#ffe4e6;background:rgba(244,63,94,.2);border-color:rgba(251,113,133,.52)}
+#craft .craft-upload-msg a{color:#ffe66d;text-decoration:underline;font-weight:700}
+#craft .craft-proof-banner{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(61,220,132,.14),rgba(56,189,248,.12));border:1px solid rgba(134,239,172,.38);color:#ecfdf5}
+#craft .craft-proof-banner svg{width:18px;height:18px;flex:none;color:#86efac;margin-top:1px}
+#craft .craft-proof-banner strong{display:block;font:800 .8rem/1.25 'Bricolage Grotesque',system-ui,sans-serif;color:#fff}
+#craft .craft-proof-banner span{display:block;margin-top:2px;font:500 .74rem/1.38 'Plus Jakarta Sans',system-ui,sans-serif;color:#d1fae5}
+@media(max-width:740px){#craft .craft-ctrl-grid{grid-template-columns:1fr;gap:8px}}
+
+/* ===== Product Dialog (#dlg) Logo Overlay & Proof Approval Guarantee ===== */
+dialog#dlg .dg .dg-stage.is-logo-mode{cursor:default}
+dialog#dlg .dg .dg-logo-overlay{position:absolute;inset:0;z-index:5;pointer-events:auto;touch-action:none;overflow:hidden}
+dialog#dlg .dg .dg-logo-overlay[hidden]{display:none}
+dialog#dlg .dg .dg-logo-stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;max-width:72%;min-width:44px;padding:6px 8px;border-radius:10px;border:1.5px dashed rgba(139,77,255,.78);background:rgba(255,255,255,.14);box-shadow:0 8px 22px -8px rgba(27,20,56,.42);cursor:grab;user-select:none;touch-action:none;display:flex;align-items:center;justify-content:center}
+dialog#dlg .dg .dg-logo-stamp:active{cursor:grabbing;border-color:#ff3d9a}
+dialog#dlg .dg .dg-logo-stamp:focus-visible{outline:2px solid #ff3d9a;outline-offset:2px}
+dialog#dlg .dg .dg-logo-stamp img{width:100%;height:auto;max-height:140px;object-fit:contain;display:block;pointer-events:none;transition:filter .25s ease}
+dialog#dlg .dg .dg-logo-stamp[data-finish="laser"] img{filter:grayscale(1) contrast(1.3) brightness(.9)}
+dialog#dlg .dg .dg-logo-stamp[data-finish="uvdtf"] img{filter:saturate(1.24) contrast(1.08) drop-shadow(0 2px 4px rgba(27,20,56,.26))}
+dialog#dlg .dg .dg-logo-stamp[data-finish="screen"] img{filter:contrast(1.18) saturate(1.05)}
+dialog#dlg .dg .dg-logo-stamp[data-finish="foil"] img{filter:sepia(.9) saturate(1.85) hue-rotate(-6deg) contrast(1.15) brightness(1.02) drop-shadow(0 2px 5px rgba(202,138,4,.45))}
+dialog#dlg .dg .dg-logo-stamp[data-finish="rigidbox"] img{filter:contrast(1.12) drop-shadow(0 3px 6px rgba(16,10,44,.38))}
+dialog#dlg .dg .dg-logo-hint{position:absolute;top:10px;right:10px;padding:4px 9px;border-radius:999px;background:rgba(27,20,56,.78);color:#fff;font:700 .66rem/1 'Plus Jakarta Sans',system-ui,sans-serif;pointer-events:none;backdrop-filter:blur(6px)}
+dialog#dlg .dg .dg-logo-bar{position:absolute;left:10px;right:10px;bottom:10px;z-index:8;padding:8px 10px;border-radius:14px;background:rgba(20,13,48,.88);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;box-shadow:0 14px 32px -12px rgba(10,6,28,.65)}
+dialog#dlg .dg .dg-logo-bar[hidden]{display:none}
+dialog#dlg .dg .dg-logo-bar select{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:4px 9px;font:700 .7rem/1.2 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+dialog#dlg .dg .dg-logo-bar select option{color:#1b1438;background:#fff}
+dialog#dlg .dg .dg-logo-bar input[type="range"]{width:76px;accent-color:#ff5db1;cursor:pointer}
+dialog#dlg .dg .dg-logo-bar .dg-lb-btn{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:5px 9px;font:700 .7rem/1 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+dialog#dlg .dg .dg-logo-bar .dg-lb-btn:hover{background:rgba(255,255,255,.24);border-color:#ffe66d}
+dialog#dlg .dg .dg-logo-bar .dg-lb-btn.is-primary{background:linear-gradient(135deg,#ff3d9a,#8b4dff);border-color:transparent}
+dialog#dlg .dg .dg-logo-msg{width:100%;font:600 .68rem/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:#ffe66d}
+dialog#dlg .dg .dg-logo-msg.is-error{color:#fda4af}
+dialog#dlg .dg .dg-proof-banner{display:flex;align-items:flex-start;gap:8px;padding:8px 11px;border-radius:12px;background:linear-gradient(135deg,rgba(16,185,129,.10),rgba(139,77,255,.08));border:1px solid rgba(16,185,129,.34);color:var(--tx)}
+dialog#dlg .dg .dg-proof-banner svg{width:16px;height:16px;flex:none;color:#059669;margin-top:1px}
+dialog#dlg .dg .dg-proof-banner strong{display:block;font:800 .74rem/1.2 'Bricolage Grotesque',system-ui,sans-serif;color:var(--tx)}
+dialog#dlg .dg .dg-proof-banner span{display:block;margin-top:2px;font:600 .68rem/1.32 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--mu)}
+dialog#dlg .dg .dg-studio-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,.8vw,10px)}
+dialog#dlg .dg .dg-act.is-active{background:linear-gradient(135deg,rgba(139,77,255,.16),rgba(255,61,154,.14));border-color:var(--vi);color:var(--vi);box-shadow:0 6px 16px -8px rgba(139,77,255,.45)}
+@media (orientation: portrait), (max-width: 680px) {
+  dialog#dlg .dg .dg-proof-banner{padding:6px 8px;gap:6px}
+  dialog#dlg .dg .dg-proof-banner strong{font-size:.68rem}
+  dialog#dlg .dg .dg-proof-banner span{font-size:.62rem}
+  dialog#dlg .dg .dg-logo-bar{padding:6px 8px;gap:5px;bottom:6px;left:6px;right:6px}
+  dialog#dlg .dg .dg-logo-bar input[type="range"]{width:58px}
+}
+
 /* Visually-preserving UX helpers (shortlist quantity stepper + keyboard skip link) */
 .skip-link{position:absolute;left:-9999px;top:8px;z-index:999;background:#1b1438;color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;font-size:.9rem}
 .skip-link:focus{left:16px}
@@ -6039,10 +6111,59 @@ nav button.btn {
             <div class="craft-scan" aria-hidden="true"></div>
             <span class="craft-sim-tag" id="craftSimTag">Fiber Laser · Permanent Etch</span>
             <div class="craft-specimen">
-              <div class="craft-logo-surface"><img id="craftLogoImg" alt="Client logo finish preview"></div>
-              <span class="craft-mark-sub" id="craftMarkSub">USV PRIVATE LIMITED · PRECISION MICRON-ETCHED FINISH</span>
+              <div class="craft-logo-surface" id="craftLogoSurface" data-contrast="auto">
+                <canvas id="craftLogoCanvas" class="craft-logo-canvas" width="420" height="148" aria-hidden="true"></canvas>
+                <img id="craftLogoImg" src="assets/img/sterling-logo.png" alt="Sterling Prime default specimen logo">
+              </div>
+              <span class="craft-mark-sub" id="craftMarkSub">STERLING PRIME · PRECISION MICRON-ETCHED FINISH</span>
             </div>
             <span class="craft-sim-hint">Move cursor to inspect sheen</span>
+          </div>
+
+          <div class="craft-controls" id="craftControls" aria-label="Logo preview studio controls">
+            <div class="craft-ctrl-top">
+              <div class="craft-upload-wrap">
+                <input type="file" id="craftLogoInput" accept=".png,.svg,.jpg,.jpeg,.webp,image/png,image/svg+xml,image/jpeg,image/webp" hidden aria-label="Upload your company logo (PNG, SVG, JPG, or WebP up to 10 MB)">
+                <button type="button" class="craft-upload-btn" id="craftUploadBtn" aria-label="Upload your company logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span>Upload Your Logo</span>
+                </button>
+                <span class="craft-file-pill" id="craftFileBadge" title="Active specimen logo">Specimen: Sterling Prime</span>
+              </div>
+              <div class="craft-ctrl-actions">
+                <button type="button" class="craft-mini-btn" id="craftDownloadBtn" aria-label="Download finish preview PNG">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Download PNG</span>
+                </button>
+                <button type="button" class="craft-mini-btn" id="craftResetBtn" aria-label="Reset logo preview settings">Reset</button>
+              </div>
+            </div>
+
+            <div class="craft-ctrl-grid">
+              <div class="craft-ctrl-field">
+                <label for="craftScale">Size</label>
+                <input type="range" id="craftScale" min="50" max="150" value="100" step="5" aria-label="Logo scale percentage" aria-valuetext="100%">
+                <span class="craft-scale-val" id="craftScaleVal">100%</span>
+              </div>
+              <div class="craft-ctrl-field">
+                <span class="craft-ctrl-lbl">Align</span>
+                <div class="craft-seg" id="craftAlignGroup" role="group" aria-label="Horizontal logo alignment">
+                  <button type="button" data-align="left" aria-pressed="false">Left</button>
+                  <button type="button" data-align="center" aria-pressed="true">Center</button>
+                  <button type="button" data-align="right" aria-pressed="false">Right</button>
+                </div>
+              </div>
+              <div class="craft-ctrl-field">
+                <span class="craft-ctrl-lbl">Surface</span>
+                <div class="craft-seg" id="craftContrastGroup" role="group" aria-label="Background contrast toggle">
+                  <button type="button" data-contrast="auto" aria-pressed="true">Auto</button>
+                  <button type="button" data-contrast="light" aria-pressed="false">Light</button>
+                  <button type="button" data-contrast="dark" aria-pressed="false">Dark</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="craft-upload-msg" id="craftUploadMsg" role="status" aria-live="polite" hidden></div>
           </div>
         </div>
 
@@ -6072,9 +6193,17 @@ nav button.btn {
             <div class="craft-spec"><small>MOQ &amp; Turnaround</small><b id="craftMoq">30+ units · 10–12 days</b></div>
           </div>
 
+          <div class="craft-proof-banner" id="craftProofBanner" role="note" aria-label="Proof approval guarantee">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            <div>
+              <strong>100% Proof Approval Guarantee · Free Human-Reviewed Proof in 24–48 hrs</strong>
+              <span>No order enters production without your written sign-off. Upload PNG, SVG, JPG, or WebP locally in your browser—your artwork is never stored on third-party servers.</span>
+            </div>
+          </div>
+
           <div class="craft-foot">
             <button type="button" class="btn craft-cta-btn" id="craftReqBtn">Request Laser Engraving Mock-up →</button>
-            <span class="craft-note">Free digital mock-up before production</span>
+            <span class="craft-note">Processed privately in-browser · 24–48 hr human proof</span>
           </div>
         </div>
       </div>
@@ -6292,11 +6421,32 @@ nav button.btn {
     <div class="dg-stage" id="dgStage">
       <div class="dg-media" id="dgMedia">
         <img id="di" alt="" decoding="async">
+        <div class="dg-logo-overlay" id="dgLogoOverlay" hidden>
+          <span class="dg-logo-hint">Drag logo to position</span>
+          <div class="dg-logo-stamp" id="dgLogoStamp" data-finish="laser" tabindex="0" role="application" aria-label="Logo preview overlay. Drag or use arrow keys to position.">
+            <img id="dgLogoImg" src="assets/img/sterling-logo.png" alt="Logo preview overlay" draggable="false">
+          </div>
+        </div>
         <div class="dg-fallback" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
           <span>Image preview unavailable</span>
         </div>
         <div class="dg-thumbs" id="dgThumbs" hidden role="tablist" aria-label="Product gallery"></div>
+      </div>
+      <div class="dg-logo-bar" id="dgLogoBar" hidden role="region" aria-label="Product logo preview controls">
+        <select id="dgLogoFinish" aria-label="Branding finish">
+          <option value="laser">Laser Engraving</option>
+          <option value="uvdtf">UV DTF Print</option>
+          <option value="screen">Screen Printing</option>
+          <option value="foil">Foil Stamping</option>
+          <option value="rigidbox">Rigid Box</option>
+        </select>
+        <input type="range" id="dgLogoScale" min="14" max="68" value="34" step="2" aria-label="Overlay logo size" aria-valuetext="34%">
+        <input type="file" id="dgLogoInput" accept=".png,.svg,.jpg,.jpeg,.webp,image/png,image/svg+xml,image/jpeg,image/webp" hidden aria-label="Upload logo for product preview">
+        <button type="button" class="dg-lb-btn" id="dgLogoUploadBtn" aria-label="Upload logo image">Upload</button>
+        <button type="button" class="dg-lb-btn" id="dgLogoResetBtn" aria-label="Reset logo position and size">Reset</button>
+        <button type="button" class="dg-lb-btn is-primary" id="dgLogoDownloadBtn" aria-label="Download composite PNG preview">Download PNG</button>
+        <div class="dg-logo-msg" id="dgLogoMsg" role="status" aria-live="polite" hidden></div>
       </div>
       <span class="dg-img-badge" id="dgImgBadge" hidden></span>
       <button class="dg-nav dg-prev" id="pv" type="button" aria-label="Previous product">
@@ -6336,11 +6486,28 @@ nav button.btn {
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17" r="1.5"/><circle cx="17" cy="17" r="1.5"/></svg>10–12 days pan-India</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>GST invoice</span>
       </div>
+      <div class="dg-proof-banner" id="dgProofBanner" role="note" aria-label="Proof approval guarantee">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <div>
+          <strong>Free human-reviewed digital proof in 24–48 hrs</strong>
+          <span>No order enters production without your approval.</span>
+        </div>
+      </div>
       <div class="dg-actions">
         <a class="btn dg-wa" id="de" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1112 20a8 8 0 01-3.8-.9z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1-1.5-2-1-1 .7a4 4 0 01-1.7-1.7l.7-1-1-2z"/></svg>
           <span>Enquire on WhatsApp</span>
         </a>
+        <div class="dg-studio-actions">
+          <button class="dg-act" id="dgLogoToggle" type="button" aria-pressed="false" title="Preview your logo on this product">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Preview Logo</span>
+          </button>
+          <button class="dg-act" id="dgProofReqBtn" type="button" title="Request free 24–48 hr proof and quote">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span>Request Proof</span>
+          </button>
+        </div>
         <div class="dg-sub-actions">
           <button class="dg-act sample-trigger" id="getSample" type="button" title="Request a sample">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
@@ -7031,12 +7198,12 @@ function syncModalLayout(){
     const cpCs=dgCopy?getComputedStyle(dgCopy):null;
     const cpGap=cpCs?(parseFloat(cpCs.rowGap||cpCs.gap)||8):8;
     const bg=dgInfo.querySelector('.dg-badges'),ti=dgInfo.querySelector('#dn');
-    const hl=dgInfo.querySelector('.dg-highlights'),ac=dgInfo.querySelector('.dg-actions');
+    const hl=dgInfo.querySelector('.dg-highlights'),pb=dgInfo.querySelector('#dgProofBanner'),ac=dgInfo.querySelector('.dg-actions');
     const hasDesc=pdBox&&!pdBox.hidden;
     const pdHeadEl=$('#pdHead');
     const descChrome=hasDesc?((pdHeadEl?pdHeadEl.offsetHeight:18)+86):0;
     const topH=(bg?bg.offsetHeight:0)+(ti?ti.offsetHeight:0)+(bg&&ti?cpGap:0)+(hasDesc?cpGap+descChrome:0);
-    const botH=(hl?hl.offsetHeight:0)+(ac?ac.offsetHeight:0)+(hl&&ac?gap:0);
+    const botH=(hl?hl.offsetHeight:0)+(pb?pb.offsetHeight+gap:0)+(ac?ac.offsetHeight:0)+(hl&&ac?gap:0);
     minFunctionalH=Math.ceil(padY+topH+botH+gap+6);
   }
   H=Math.max(Math.min(maxH,minFunctionalH),Math.min(maxH,H));
@@ -7235,7 +7402,7 @@ if(!('closedBy' in HTMLDialogElement.prototype))dlg.onclick=e=>{if(e.target==dlg
   if(!dgShell)return;
   let sx=0,sy=0,dx=0,swiping=false,locked=false;
   dgShell.addEventListener('touchstart',e=>{
-    if(e.touches.length!==1||e.target.closest('button,a,input,textarea,.dg-info'))return;
+    if(e.touches.length!==1||e.target.closest('button,a,input,select,textarea,.dg-info,#dgLogoOverlay,#dgLogoBar')||(dgStage&&dgStage.classList.contains('is-logo-mode')))return;
     sx=e.touches[0].clientX;sy=e.touches[0].clientY;dx=0;swiping=true;locked=false;
   },{passive:true});
   dgShell.addEventListener('touchmove',e=>{
@@ -7279,8 +7446,9 @@ if(!('closedBy' in HTMLDialogElement.prototype))dlg.onclick=e=>{if(e.target==dlg
   },{passive:true});
   dgStage.addEventListener('click',e=>{
     if(tapMoved){tapMoved=false;return}
+    if(dgStage.classList.contains('is-logo-mode'))return;
     if(!(innerWidth<=680||innerHeight>innerWidth))return;
-    if(e.target.closest('button,.dg-thumbs'))return;
+    if(e.target.closest('button,.dg-thumbs,#dgLogoOverlay,#dgLogoBar'))return;
     if(dgMedia&&dgMedia.classList.contains('is-broken'))return;
     const src=dgImg.currentSrc||dgImg.src;
     if(!src)return;
@@ -8687,9 +8855,21 @@ tzT=setTimeout(showTz,1200);
     cErr.classList.remove('show');
     cForm.querySelectorAll('.is-err').forEach(el => el.classList.remove('is-err'));
     if (prefill && typeof prefill === 'object') {
-      if (prefill.notes) {
-        const nEl = document.getElementById('spcNotes');
-        if (nEl) nEl.value = prefill.notes;
+      const nEl = document.getElementById('spcNotes');
+      if (nEl) {
+        const parts = [];
+        if (prefill.productName || prefill.sku) {
+          parts.push(`Product: ${prefill.productName || 'Catalogue Item'}${prefill.sku ? ` (SKU: ${prefill.sku})` : ''}`);
+        }
+        if (prefill.finish) parts.push(`Branding Finish: ${prefill.finish}`);
+        if (prefill.logoFilename) parts.push(`Logo File: ${prefill.logoFilename}`);
+        if (prefill.notes) {
+          const base = String(prefill.notes).trim();
+          const missing = parts.filter(p => !base.toLowerCase().includes(p.split(':')[1].trim().toLowerCase()));
+          nEl.value = missing.length ? `${base}\n${missing.join(' | ')}` : base;
+        } else if (parts.length) {
+          nEl.value = `${parts.join(' | ')}. Please share a free 24–48 hr human-reviewed digital proof and bulk pricing.`;
+        }
       }
       ['occasion', 'quantity', 'budget'].forEach(k => {
         if (!prefill[k]) return;
@@ -8917,27 +9097,264 @@ tzT=setTimeout(showTz,1200);
   const spBlueTickSvg = (delay) =>
     `<span class="sp-blue-tick" aria-hidden="true" style="--td:${delay}s"><svg viewBox="0 0 24 24"><path d="M4.5 12.8l5.1 5.1L19.8 6.8"/></svg></span>`;
 
-  const craftClients = [];
+  const craftClients = [
+    {
+      name: 'Sterling Prime',
+      src: 'assets/img/sterling-logo.png',
+      alt: 'Sterling Prime default specimen logo'
+    }
+  ];
+
+  const MAX_LOGO_BYTES = 10 * 1024 * 1024;
+  const ALLOWED_LOGO_TYPES = new Set(['image/png', 'image/svg+xml', 'image/jpeg', 'image/webp']);
+  const ALLOWED_LOGO_EXTS = /\.(png|svg|jpe?g|webp)$/i;
 
   let activeCraftKey = 'laser';
   let activeCraftClient = 0;
   let craftHover = false;
   let craftAutoTimer = null;
 
-  const craftTabs      = document.getElementById('craftTabs');
-  const craftStageEl   = document.getElementById('craftStage');
-  const craftSim       = document.getElementById('craftSim');
-  const craftSimTag    = document.getElementById('craftSimTag');
-  const craftLogoImg   = document.getElementById('craftLogoImg');
-  const craftSub       = document.getElementById('craftMarkSub');
-  const craftClientBar = document.getElementById('craftClientBar');
-  const craftTitle     = document.getElementById('craftTitle');
-  const craftDesc      = document.getElementById('craftDesc');
-  const craftMats      = document.getElementById('craftMats');
-  const craftIdeal     = document.getElementById('craftIdeal');
-  const craftDur       = document.getElementById('craftDur');
-  const craftMoq       = document.getElementById('craftMoq');
-  const craftReqBtn    = document.getElementById('craftReqBtn');
+  // Shared in-memory logo studio state (never written to localStorage or uploaded)
+  const logoStudio = {
+    isCustom: false,
+    name: craftClients[0].name,
+    filename: 'sterling-logo.png',
+    src: craftClients[0].src,
+    img: null,
+    scale: 100,
+    align: 'center',
+    contrast: 'auto',
+    listeners: []
+  };
+  window._spLogoStudio = logoStudio;
+
+  const craftTabs          = document.getElementById('craftTabs');
+  const craftStageEl       = document.getElementById('craftStage');
+  const craftSim           = document.getElementById('craftSim');
+  const craftSimTag        = document.getElementById('craftSimTag');
+  const craftLogoSurface   = document.getElementById('craftLogoSurface');
+  const craftLogoCanvas    = document.getElementById('craftLogoCanvas');
+  const craftLogoImg       = document.getElementById('craftLogoImg');
+  const craftSub           = document.getElementById('craftMarkSub');
+  const craftClientBar     = document.getElementById('craftClientBar');
+  const craftTitle         = document.getElementById('craftTitle');
+  const craftDesc          = document.getElementById('craftDesc');
+  const craftMats          = document.getElementById('craftMats');
+  const craftIdeal         = document.getElementById('craftIdeal');
+  const craftDur           = document.getElementById('craftDur');
+  const craftMoq           = document.getElementById('craftMoq');
+  const craftReqBtn        = document.getElementById('craftReqBtn');
+  const craftLogoInput     = document.getElementById('craftLogoInput');
+  const craftUploadBtn     = document.getElementById('craftUploadBtn');
+  const craftFileBadge     = document.getElementById('craftFileBadge');
+  const craftScaleInput    = document.getElementById('craftScale');
+  const craftScaleVal      = document.getElementById('craftScaleVal');
+  const craftAlignGroup    = document.getElementById('craftAlignGroup');
+  const craftContrastGroup = document.getElementById('craftContrastGroup');
+  const craftResetBtn      = document.getElementById('craftResetBtn');
+  const craftDownloadBtn   = document.getElementById('craftDownloadBtn');
+  const craftUploadMsg     = document.getElementById('craftUploadMsg');
+
+  function showStudioMsg(el, html, isError) {
+    if (!el) return;
+    if (!html) {
+      el.hidden = true;
+      el.classList.remove('is-error');
+      el.innerHTML = '';
+      return;
+    }
+    el.hidden = false;
+    el.classList.toggle('is-error', !!isError);
+    el.setAttribute('role', isError ? 'alert' : 'status');
+    el.innerHTML = html;
+  }
+
+  function sanitizeAndLoadLogoFile(file, onSuccess, onError) {
+    if (!file) return;
+    const typeOk = file.type ? ALLOWED_LOGO_TYPES.has(file.type.toLowerCase()) : ALLOWED_LOGO_EXTS.test(file.name || '');
+    const extOk = ALLOWED_LOGO_EXTS.test(file.name || '');
+    if (!typeOk || (!file.type && !extOk) || (file.type && !ALLOWED_LOGO_TYPES.has(file.type.toLowerCase()))) {
+      onError('Unsupported file format. Please upload a PNG, SVG, JPG, or WebP logo up to 10 MB, or <a href="mailto:info@mysterling.in?subject=Vector%20Logo%20for%20Human%20Proof">email vector files (AI/EPS/PDF)</a> for a free 24–48 hr human proof.');
+      return;
+    }
+    if (file.size > MAX_LOGO_BYTES) {
+      const mb = (file.size / (1024 * 1024)).toFixed(1);
+      onError(`File is ${mb} MB (max 10 MB). Please upload a PNG, SVG, JPG, or WebP under 10 MB, or <a href="mailto:info@mysterling.in?subject=Large%20Logo%20File%20for%20Human%20Proof">email your artwork</a> for a free human proof.`);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => {
+      onError('Could not read that file in your browser. Please try another PNG, SVG, JPG, or WebP logo.');
+    };
+    reader.onload = () => {
+      const rawDataUrl = String(reader.result || '');
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const nw = img.naturalWidth || img.width || 480;
+          const nh = img.naturalHeight || img.height || 240;
+          const maxDim = 960;
+          const ratio = Math.min(1, maxDim / Math.max(nw, nh));
+          const cw = Math.max(1, Math.round(nw * ratio));
+          const ch = Math.max(1, Math.round(nh * ratio));
+          const sanitizeCanvas = document.createElement('canvas');
+          sanitizeCanvas.width = cw;
+          sanitizeCanvas.height = ch;
+          const sctx = sanitizeCanvas.getContext('2d');
+          sctx.clearRect(0, 0, cw, ch);
+          sctx.drawImage(img, 0, 0, cw, ch);
+          // Rasterize into a clean PNG data URL so raw SVG markup is never injected into the DOM
+          const safePngUrl = sanitizeCanvas.toDataURL('image/png');
+          const safeImg = new Image();
+          safeImg.onload = () => {
+            const cleanName = (file.name || 'custom-logo.png').replace(/[<>]/g, '');
+            logoStudio.isCustom = true;
+            logoStudio.filename = cleanName;
+            logoStudio.name = cleanName.replace(/\.[^.]+$/, '') || 'Custom Logo';
+            logoStudio.src = safePngUrl;
+            logoStudio.img = safeImg;
+            logoStudio.listeners.forEach(fn => { try { fn(); } catch (_) {} });
+            onSuccess(cleanName);
+          };
+          safeImg.onerror = () => onError('Unable to process logo image. Please try a PNG, SVG, JPG, or WebP file.');
+          safeImg.src = safePngUrl;
+        } catch (_) {
+          onError('Unable to sanitize that image file. Please try another PNG, SVG, JPG, or WebP logo.');
+        }
+      };
+      img.onerror = () => {
+        onError('That file could not be decoded as an image. Accepted formats: PNG, SVG, JPG, WebP up to 10 MB.');
+      };
+      img.src = rawDataUrl;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function loadDefaultSpecimenImage(cb) {
+    const def = craftClients[0];
+    const im = new Image();
+    im.onload = () => {
+      if (!logoStudio.isCustom) {
+        logoStudio.img = im;
+        if (cb) cb();
+      }
+    };
+    im.src = def.src;
+  }
+
+  function applyCanvasFinishFilter(ctx, finishKey) {
+    if (finishKey === 'laser') ctx.filter = 'grayscale(1) contrast(1.32) brightness(0.92)';
+    else if (finishKey === 'uvdtf') ctx.filter = 'saturate(1.25) contrast(1.08) drop-shadow(0 3px 4px rgba(27,20,56,0.22))';
+    else if (finishKey === 'screen') ctx.filter = 'contrast(1.18) saturate(1.06)';
+    else if (finishKey === 'foil') ctx.filter = 'sepia(0.88) saturate(1.8) contrast(1.16) brightness(0.96)';
+    else if (finishKey === 'rigidbox') ctx.filter = 'contrast(1.12) drop-shadow(0 4px 6px rgba(16,10,44,0.34))';
+    else ctx.filter = 'none';
+  }
+
+  function drawFinishCanvas(canvas, img, finishKey, opts) {
+    if (!canvas || !img) return false;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return false;
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.save();
+    ctx.clearRect(0, 0, w, h);
+
+    if (opts && opts.withBackdrop) {
+      let bg = '#ffffff';
+      if (opts.contrast === 'dark') bg = '#120d26';
+      else if (opts.contrast === 'light') bg = '#ffffff';
+      else if (finishKey === 'laser') {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#e2e8f0');
+        g.addColorStop(1, '#cbd5e1');
+        bg = g;
+      } else if (finishKey === 'foil') {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#fff9db');
+        g.addColorStop(0.5, '#fde68a');
+        g.addColorStop(1, '#f59e0b');
+        bg = g;
+      }
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    const scalePct = Math.max(50, Math.min(150, (opts && opts.scale) || 100)) / 100;
+    const padX = Math.round(w * 0.08);
+    const padY = Math.round(h * 0.12);
+    const maxW = (w - padX * 2) * scalePct;
+    const maxH = (h - padY * 2) * scalePct;
+    const nw = img.naturalWidth || img.width || 200;
+    const nh = img.naturalHeight || img.height || 100;
+    const fit = Math.min(maxW / nw, maxH / nh);
+    const dw = Math.max(1, nw * fit);
+    const dh = Math.max(1, nh * fit);
+
+    let dx = (w - dw) / 2;
+    if (opts && opts.align === 'left') dx = padX;
+    else if (opts && opts.align === 'right') dx = w - padX - dw;
+    const dy = (h - dh) / 2;
+
+    applyCanvasFinishFilter(ctx, finishKey);
+    ctx.drawImage(img, dx, dy, dw, dh);
+    ctx.filter = 'none';
+
+    if (finishKey === 'foil') {
+      ctx.globalCompositeOperation = 'source-atop';
+      const fg = ctx.createLinearGradient(dx, dy, dx + dw, dy + dh);
+      fg.addColorStop(0, 'rgba(184,134,11,0.38)');
+      fg.addColorStop(0.45, 'rgba(255,243,176,0.48)');
+      fg.addColorStop(1, 'rgba(202,138,4,0.42)');
+      ctx.fillStyle = fg;
+      ctx.fillRect(dx, dy, dw, dh);
+      ctx.globalCompositeOperation = 'source-over';
+    } else if (finishKey === 'uvdtf') {
+      const gloss = ctx.createLinearGradient(dx, dy, dx, dy + dh * 0.55);
+      gloss.addColorStop(0, 'rgba(255,255,255,0.22)');
+      gloss.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = gloss;
+      ctx.fillRect(dx, dy, dw, dh * 0.55);
+    }
+
+    ctx.restore();
+    return true;
+  }
+
+  function renderCraftPreview() {
+    if (craftLogoSurface) {
+      craftLogoSurface.dataset.contrast = logoStudio.contrast;
+      craftLogoSurface.style.justifyContent =
+        logoStudio.align === 'left' ? 'flex-start' :
+        logoStudio.align === 'right' ? 'flex-end' : 'center';
+    }
+    if (craftFileBadge) {
+      craftFileBadge.textContent = logoStudio.isCustom ? `Logo: ${logoStudio.filename}` : `Specimen: ${logoStudio.name}`;
+      craftFileBadge.title = logoStudio.isCustom ? logoStudio.filename : logoStudio.name;
+    }
+    if (craftLogoCanvas && logoStudio.img && logoStudio.img.complete && (logoStudio.img.naturalWidth || logoStudio.img.width)) {
+      drawFinishCanvas(craftLogoCanvas, logoStudio.img, activeCraftKey, {
+        scale: logoStudio.scale,
+        align: logoStudio.align,
+        contrast: logoStudio.contrast,
+        withBackdrop: false
+      });
+      if (craftLogoImg) {
+        try {
+          craftLogoImg.src = craftLogoCanvas.toDataURL('image/png');
+          craftLogoImg.style.transform = '';
+        } catch (_) {
+          craftLogoImg.src = logoStudio.src;
+          craftLogoImg.style.transform = `scale(${(logoStudio.scale / 100).toFixed(2)})`;
+        }
+        craftLogoImg.alt = `${logoStudio.name} ${CRAFTS[activeCraftKey]?.title || ''} finish preview`.trim();
+      }
+    } else if (craftLogoImg && logoStudio.src) {
+      craftLogoImg.src = logoStudio.src;
+      craftLogoImg.alt = `${logoStudio.name} finish preview`;
+      craftLogoImg.style.transform = `scale(${(logoStudio.scale / 100).toFixed(2)})`;
+    }
+  }
 
   if (craftClientBar && craftClients.length) {
     craftClientBar.innerHTML = craftClients.map((cl, i) =>
@@ -8956,7 +9373,7 @@ tzT=setTimeout(showTz,1200);
     const data = CRAFTS[key];
     if (!data || !craftSim) return;
     activeCraftKey = key;
-    const cl = craftClients[activeCraftClient] || { name: 'Sterling Prime', src: '', alt: '' };
+    const activeName = logoStudio.isCustom ? logoStudio.name : (craftClients[activeCraftClient]?.name || 'Sterling Prime');
     if (craftTabs) {
       craftTabs.querySelectorAll('.craft-tab').forEach(btn => {
         const on = btn.dataset.craft === key;
@@ -8981,8 +9398,8 @@ tzT=setTimeout(showTz,1200);
       craftSim.classList.add('is-scanning');
     }
     if (craftSimTag) craftSimTag.textContent = data.tag;
-    if (craftLogoImg && cl.src) { craftLogoImg.src = cl.src; craftLogoImg.alt = cl.name; }
-    if (craftSub) craftSub.textContent = `${cl.name.toUpperCase()} · ${data.sub}`;
+    renderCraftPreview();
+    if (craftSub) craftSub.textContent = `${activeName.toUpperCase()} · ${data.sub}`;
     if (craftTitle) craftTitle.textContent = data.title;
     if (craftDesc) craftDesc.textContent = data.desc;
     if (craftIdeal) craftIdeal.textContent = data.ideal;
@@ -9001,14 +9418,161 @@ tzT=setTimeout(showTz,1200);
 
   function startCraftAuto() {
     if (craftAutoTimer) clearInterval(craftAutoTimer);
-    if (rm || !craftTabs) return;
+    if (rm || !craftTabs || logoStudio.isCustom) return;
     craftAutoTimer = setInterval(() => {
-      if (!craftHover) {
+      if (!craftHover && !logoStudio.isCustom) {
         const nextIdx = (CRAFT_KEYS.indexOf(activeCraftKey) + 1) % CRAFT_KEYS.length;
         selectCraft(CRAFT_KEYS[nextIdx], true);
       }
     }, 4200);
   }
+
+  function handleCraftFile(file) {
+    sanitizeAndLoadLogoFile(
+      file,
+      (cleanName) => {
+        if (craftAutoTimer) { clearInterval(craftAutoTimer); craftAutoTimer = null; }
+        if (craftTabs) craftTabs.classList.add('is-paused');
+        selectCraft(activeCraftKey, true);
+        showStudioMsg(craftUploadMsg, `Loaded <strong>${cleanName}</strong> locally in your browser. Switch finishes above or preview it on any product in our catalogue.`, false);
+      },
+      (errHtml) => {
+        showStudioMsg(craftUploadMsg, errHtml, true);
+      }
+    );
+  }
+
+  if (craftUploadBtn && craftLogoInput) {
+    craftUploadBtn.addEventListener('click', () => craftLogoInput.click());
+    craftLogoInput.addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (f) handleCraftFile(f);
+      e.target.value = '';
+    });
+  }
+
+  if (craftSim) {
+    ['dragenter', 'dragover'].forEach(ev => {
+      craftSim.addEventListener(ev, e => {
+        e.preventDefault();
+        craftSim.classList.add('is-dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach(ev => {
+      craftSim.addEventListener(ev, e => {
+        e.preventDefault();
+        craftSim.classList.remove('is-dragover');
+      });
+    });
+    craftSim.addEventListener('drop', e => {
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) handleCraftFile(f);
+    });
+  }
+
+  if (craftScaleInput) {
+    craftScaleInput.addEventListener('input', () => {
+      logoStudio.scale = Number(craftScaleInput.value) || 100;
+      craftScaleInput.setAttribute('aria-valuetext', `${logoStudio.scale}%`);
+      if (craftScaleVal) craftScaleVal.textContent = `${logoStudio.scale}%`;
+      renderCraftPreview();
+    });
+  }
+
+  if (craftAlignGroup) {
+    craftAlignGroup.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-align]');
+      if (!btn) return;
+      logoStudio.align = btn.dataset.align;
+      craftAlignGroup.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      renderCraftPreview();
+    });
+  }
+
+  if (craftContrastGroup) {
+    craftContrastGroup.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-contrast]');
+      if (!btn) return;
+      logoStudio.contrast = btn.dataset.contrast;
+      craftContrastGroup.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      renderCraftPreview();
+    });
+  }
+
+  if (craftResetBtn) {
+    craftResetBtn.addEventListener('click', () => {
+      logoStudio.isCustom = false;
+      logoStudio.name = craftClients[0].name;
+      logoStudio.filename = 'sterling-logo.png';
+      logoStudio.src = craftClients[0].src;
+      logoStudio.scale = 100;
+      logoStudio.align = 'center';
+      logoStudio.contrast = 'auto';
+      if (craftScaleInput) {
+        craftScaleInput.value = '100';
+        craftScaleInput.setAttribute('aria-valuetext', '100%');
+      }
+      if (craftScaleVal) craftScaleVal.textContent = '100%';
+      if (craftAlignGroup) {
+        craftAlignGroup.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.align === 'center')));
+      }
+      if (craftContrastGroup) {
+        craftContrastGroup.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.contrast === 'auto')));
+      }
+      if (craftTabs) craftTabs.classList.remove('is-paused');
+      showStudioMsg(craftUploadMsg, '', false);
+      loadDefaultSpecimenImage(() => selectCraft(activeCraftKey, false));
+      logoStudio.listeners.forEach(fn => { try { fn(); } catch (_) {} });
+      selectCraft(activeCraftKey, false);
+      startCraftAuto();
+    });
+  }
+
+  if (craftDownloadBtn) {
+    craftDownloadBtn.addEventListener('click', () => {
+      if (!logoStudio.img || !logoStudio.img.complete) return;
+      try {
+        const exp = document.createElement('canvas');
+        exp.width = 760;
+        exp.height = 360;
+        const ctx = exp.getContext('2d');
+        const bgGrad = ctx.createLinearGradient(0, 0, exp.width, exp.height);
+        bgGrad.addColorStop(0, '#130c34');
+        bgGrad.addColorStop(1, '#2b165e');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, exp.width, exp.height);
+
+        const plaque = document.createElement('canvas');
+        plaque.width = 520;
+        plaque.height = 184;
+        drawFinishCanvas(plaque, logoStudio.img, activeCraftKey, {
+          scale: logoStudio.scale,
+          align: logoStudio.align,
+          contrast: logoStudio.contrast,
+          withBackdrop: true
+        });
+        ctx.drawImage(plaque, 120, 62);
+
+        const data = CRAFTS[activeCraftKey] || CRAFTS.laser;
+        ctx.fillStyle = '#ffe66d';
+        ctx.font = '700 18px "Plus Jakarta Sans", system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${logoStudio.name.toUpperCase()} · ${data.title.toUpperCase()}`, exp.width / 2, 286);
+        ctx.fillStyle = 'rgba(255,255,255,0.78)';
+        ctx.font = '500 14px "Plus Jakarta Sans", system-ui, sans-serif';
+        ctx.fillText('Sterling Prime Preview · Free human-reviewed proof in 24–48 hrs before production', exp.width / 2, 318);
+
+        const a = document.createElement('a');
+        a.download = `sterling-${activeCraftKey}-preview.png`;
+        a.href = exp.toDataURL('image/png');
+        a.click();
+      } catch (_) {
+        showStudioMsg(craftUploadMsg, 'Upload your own logo file to download a PNG snapshot directly from your browser.', false);
+      }
+    });
+  }
+
+  loadDefaultSpecimenImage(() => renderCraftPreview());
 
   if (craftTabs) {
     craftTabs.addEventListener('click', e => {
@@ -9022,7 +9586,7 @@ tzT=setTimeout(showTz,1200);
     });
     [craftTabs, craftStageEl].filter(Boolean).forEach(el => {
       el.addEventListener('pointerenter', () => { craftHover = true; craftTabs.classList.add('is-paused'); });
-      el.addEventListener('pointerleave', () => { craftHover = false; craftTabs.classList.remove('is-paused'); });
+      el.addEventListener('pointerleave', () => { craftHover = false; if (!logoStudio.isCustom) craftTabs.classList.remove('is-paused'); });
     });
     selectCraft('laser', false);
     startCraftAuto();
@@ -9051,10 +9615,248 @@ tzT=setTimeout(showTz,1200);
       const data = CRAFTS[activeCraftKey] || CRAFTS.laser;
       openContactModal({
         occasion: 'Custom Merchandise',
-        notes: `Interested in ${data.title} (${data.ideal}). Please share branding mock-up and bulk pricing.`
+        finish: data.title,
+        logoFilename: logoStudio.isCustom ? logoStudio.filename : `${logoStudio.filename} (specimen)`,
+        notes: `Interested in ${data.title} (${data.ideal}). Logo file: ${logoStudio.isCustom ? logoStudio.filename : `${logoStudio.filename} (specimen)`}. Please share a free 24–48 hr human-reviewed digital proof and bulk pricing.`
       });
     });
   }
+
+  // =====================================================================
+  // PRODUCT DETAIL DIALOG (#dlg) SHARED LOGO PREVIEW OVERLAY
+  // =====================================================================
+  (function initDialogLogoOverlay() {
+    const dlgEl         = document.getElementById('dlg');
+    const stageEl       = document.getElementById('dgStage');
+    const prodImg       = document.getElementById('di');
+    const overlayEl     = document.getElementById('dgLogoOverlay');
+    const stampEl       = document.getElementById('dgLogoStamp');
+    const stampImg      = document.getElementById('dgLogoImg');
+    const barEl         = document.getElementById('dgLogoBar');
+    const toggleBtn     = document.getElementById('dgLogoToggle');
+    const proofReqBtn   = document.getElementById('dgProofReqBtn');
+    const finishSel     = document.getElementById('dgLogoFinish');
+    const scaleInp      = document.getElementById('dgLogoScale');
+    const uploadBtn     = document.getElementById('dgLogoUploadBtn');
+    const uploadInp     = document.getElementById('dgLogoInput');
+    const resetBtn      = document.getElementById('dgLogoResetBtn');
+    const downloadBtn   = document.getElementById('dgLogoDownloadBtn');
+    const msgEl         = document.getElementById('dgLogoMsg');
+    if (!dlgEl || !overlayEl || !stampEl || !stampImg || !toggleBtn) return;
+
+    const dlgState = {
+      active: false,
+      xPct: 50,
+      yPct: 50,
+      widthPct: 34,
+      finish: activeCraftKey || 'laser'
+    };
+
+    function syncStampUI() {
+      stampImg.src = logoStudio.src;
+      stampImg.alt = `${logoStudio.name} preview overlay`;
+      stampEl.dataset.finish = dlgState.finish;
+      stampEl.style.left = `${dlgState.xPct}%`;
+      stampEl.style.top = `${dlgState.yPct}%`;
+      stampEl.style.width = `${dlgState.widthPct}%`;
+      if (finishSel) finishSel.value = dlgState.finish;
+      if (scaleInp) {
+        scaleInp.value = String(dlgState.widthPct);
+        scaleInp.setAttribute('aria-valuetext', `${dlgState.widthPct}%`);
+      }
+    }
+
+    function setOverlayActive(on) {
+      dlgState.active = !!on;
+      if (on) {
+        dlgState.finish = activeCraftKey || dlgState.finish;
+        syncStampUI();
+      }
+      overlayEl.hidden = !dlgState.active;
+      if (barEl) barEl.hidden = !dlgState.active;
+      if (stageEl) stageEl.classList.toggle('is-logo-mode', dlgState.active);
+      toggleBtn.setAttribute('aria-pressed', String(dlgState.active));
+      toggleBtn.classList.toggle('is-active', dlgState.active);
+      const lbl = toggleBtn.querySelector('span');
+      if (lbl) lbl.textContent = dlgState.active ? 'Hide Logo' : 'Preview Logo';
+      showStudioMsg(msgEl, '', false);
+    }
+
+    logoStudio.listeners.push(() => {
+      syncStampUI();
+      if (craftSub && CRAFTS[activeCraftKey]) {
+        craftSub.textContent = `${logoStudio.name.toUpperCase()} · ${CRAFTS[activeCraftKey].sub}`;
+      }
+      renderCraftPreview();
+    });
+
+    toggleBtn.addEventListener('click', () => setOverlayActive(!dlgState.active));
+
+    if (finishSel) {
+      finishSel.addEventListener('change', () => {
+        dlgState.finish = finishSel.value;
+        stampEl.dataset.finish = dlgState.finish;
+      });
+    }
+
+    if (scaleInp) {
+      scaleInp.addEventListener('input', () => {
+        dlgState.widthPct = Number(scaleInp.value) || 34;
+        stampEl.style.width = `${dlgState.widthPct}%`;
+        scaleInp.setAttribute('aria-valuetext', `${dlgState.widthPct}%`);
+      });
+    }
+
+    if (uploadBtn && uploadInp) {
+      uploadBtn.addEventListener('click', () => uploadInp.click());
+      uploadInp.addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        sanitizeAndLoadLogoFile(
+          f,
+          (cleanName) => {
+            syncStampUI();
+            showStudioMsg(msgEl, `Loaded ${cleanName} locally.`, false);
+          },
+          (errHtml) => showStudioMsg(msgEl, errHtml, true)
+        );
+        e.target.value = '';
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        dlgState.xPct = 50;
+        dlgState.yPct = 50;
+        dlgState.widthPct = 34;
+        syncStampUI();
+        showStudioMsg(msgEl, '', false);
+      });
+    }
+
+    // Pointer-based dragging over #di with bounds clamping
+    let dragging = false;
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
+    stampEl.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      dragging = true;
+      stampEl.setPointerCapture(e.pointerId);
+      const ovRect = overlayEl.getBoundingClientRect();
+      const cx = ovRect.left + (dlgState.xPct / 100) * ovRect.width;
+      const cy = ovRect.top + (dlgState.yPct / 100) * ovRect.height;
+      dragOffsetX = e.clientX - cx;
+      dragOffsetY = e.clientY - cy;
+    });
+    stampEl.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      e.preventDefault();
+      const ovRect = overlayEl.getBoundingClientRect();
+      if (!ovRect.width || !ovRect.height) return;
+      const nx = ((e.clientX - dragOffsetX - ovRect.left) / ovRect.width) * 100;
+      const ny = ((e.clientY - dragOffsetY - ovRect.top) / ovRect.height) * 100;
+      dlgState.xPct = Math.max(10, Math.min(90, nx));
+      dlgState.yPct = Math.max(12, Math.min(82, ny));
+      stampEl.style.left = `${dlgState.xPct.toFixed(1)}%`;
+      stampEl.style.top = `${dlgState.yPct.toFixed(1)}%`;
+    });
+    const stopDrag = e => {
+      if (!dragging) return;
+      dragging = false;
+      try { stampEl.releasePointerCapture(e.pointerId); } catch (_) {}
+    };
+    stampEl.addEventListener('pointerup', stopDrag);
+    stampEl.addEventListener('pointercancel', stopDrag);
+
+    // Keyboard arrow repositioning for accessibility
+    stampEl.addEventListener('keydown', e => {
+      const stepPct = e.shiftKey ? 5 : 2;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); dlgState.xPct = Math.max(10, dlgState.xPct - stepPct); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); dlgState.xPct = Math.min(90, dlgState.xPct + stepPct); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); dlgState.yPct = Math.max(12, dlgState.yPct - stepPct); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); dlgState.yPct = Math.min(82, dlgState.yPct + stepPct); }
+      else return;
+      syncStampUI();
+    });
+
+    // Composite PNG snapshot export
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', () => {
+        if (!prodImg || !prodImg.complete || !(prodImg.naturalWidth > 0)) {
+          showStudioMsg(msgEl, 'Wait for the product image to finish loading before downloading.', true);
+          return;
+        }
+        const logoImg = logoStudio.img && logoStudio.img.complete ? logoStudio.img : stampImg;
+        if (!logoImg || !(logoImg.naturalWidth || logoImg.width)) {
+          showStudioMsg(msgEl, 'Logo image is still loading. Please try again in a moment.', true);
+          return;
+        }
+        try {
+          const cw = Math.min(1200, Math.max(640, prodImg.naturalWidth));
+          const ch = Math.round(cw * (prodImg.naturalHeight / prodImg.naturalWidth));
+          const footerH = 44;
+          const comp = document.createElement('canvas');
+          comp.width = cw;
+          comp.height = ch + footerH;
+          const ctx = comp.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, comp.width, comp.height);
+          ctx.drawImage(prodImg, 0, 0, cw, ch);
+
+          // Map overlay coordinates cleanly onto the product image
+          const logoW = cw * (dlgState.widthPct / 100);
+          const lRatio = (logoImg.naturalHeight || logoImg.height || 100) / (logoImg.naturalWidth || logoImg.width || 200);
+          const logoH = logoW * lRatio;
+          const lx = cw * (dlgState.xPct / 100) - logoW / 2;
+          const ly = ch * (dlgState.yPct / 100) - logoH / 2;
+          ctx.save();
+          applyCanvasFinishFilter(ctx, dlgState.finish);
+          ctx.drawImage(logoImg, lx, ly, logoW, logoH);
+          ctx.restore();
+
+          // Proof footer strip
+          ctx.fillStyle = '#1b1438';
+          ctx.fillRect(0, ch, cw, footerH);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '600 15px "Plus Jakarta Sans", system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          const fTitle = (CRAFTS[dlgState.finish] || CRAFTS.laser).title;
+          const skuText = (document.getElementById('ds')?.textContent || '').trim();
+          ctx.fillText(`Sterling Prime Preview · ${fTitle}${skuText ? ' · ' + skuText : ''} · Free 24–48 hr human proof before production`, cw / 2, ch + 27);
+
+          const url = comp.toDataURL('image/png');
+          const safeSku = (skuText.split('·')[0] || 'product').trim().replace(/[^a-zA-Z0-9_-]+/g, '-').toLowerCase();
+          const a = document.createElement('a');
+          a.download = `sterling-preview-${safeSku}.png`;
+          a.href = url;
+          a.click();
+          showStudioMsg(msgEl, 'Composite PNG preview downloaded.', false);
+        } catch (_) {
+          showStudioMsg(msgEl, 'Snapshot export requires same-origin hosting. Request a free 24–48 hr human proof below.', true);
+        }
+      });
+    }
+
+    if (proofReqBtn) {
+      proofReqBtn.addEventListener('click', () => {
+        const prodName = (document.getElementById('dn')?.textContent || '').trim();
+        const skuRaw = (document.getElementById('ds')?.textContent || '').trim();
+        const sku = skuRaw.split('·')[0].trim();
+        const finishTitle = (CRAFTS[dlgState.finish] || CRAFTS[activeCraftKey] || CRAFTS.laser).title;
+        if (dlgEl.open) dlgEl.close();
+        openContactModal({
+          occasion: 'Custom Merchandise',
+          productName: prodName,
+          sku: sku,
+          finish: finishTitle,
+          logoFilename: logoStudio.isCustom ? logoStudio.filename : `${logoStudio.filename} (specimen)`
+        });
+      });
+    }
+
+    dlgEl.addEventListener('close', () => setOverlayActive(false));
+  })();
 
   // =====================================================================
   // B2B PROCUREMENT FAQ ACCORDION (#faq)
