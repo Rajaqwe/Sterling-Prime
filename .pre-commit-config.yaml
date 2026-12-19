@@ -1,0 +1,46 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+        exclude: ^raw images/
+      - id: end-of-file-fixer
+        exclude: >-
+          (?x)^(
+            raw\ images/|
+            assets/brand_logos.*/.*\.svg$|
+            audit/.*\.csv$|
+            index-backup-before-restore-2026-11-24\.html$|
+            index-v2-final-inline\.html$|
+            catalog_data\.js$|
+            product_descriptions\.js$|
+            product_images\.js$|
+            product_images\.json$
+          )
+      - id: trailing-whitespace
+        exclude: >-
+          (?x)^(
+            raw\ images/|
+            assets/brand_logos.*/.*\.svg$|
+            audit/.*\.csv$|
+            index-backup-before-restore-2026-11-24\.html$|
+            index-v2-final-inline\.html$|
+            catalog_data\.js$|
+            product_descriptions\.js$|
+            product_images\.js$|
+            product_images\.json$
+          )
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
+        types_or: [python, pyi]
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
