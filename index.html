@@ -1759,6 +1759,46 @@ dialog#dlg .dg > .dg-stage {
   background: #f6f2ff;
   user-select: none;
   touch-action: pan-y;
+  cursor: zoom-in;
+}
+dialog#dlg .dg > .dg-stage.is-broken {
+  cursor: default;
+}
+dialog#dlg .dg .dg-zoom-hint {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(27, 20, 56, .68);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  pointer-events: none;
+  opacity: .84;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+dialog#dlg .dg .dg-zoom-hint svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+dialog#dlg .dg > .dg-stage:hover .dg-zoom-hint {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+dialog#dlg .dg > .dg-stage.has-gallery .dg-zoom-hint {
+  bottom: 62px;
+}
+dialog#dlg .dg > .dg-stage.is-broken .dg-zoom-hint {
+  display: none;
 }
 dialog#dlg .dg .dg-media {
   position: relative;
@@ -1943,7 +1983,7 @@ dialog#dlg .dg > .dg-info {
   display: flex;
   flex-direction: column;
   gap: clamp(10px, 1.5vh, 18px);
-  padding: clamp(18px, 2.2vw, 34px);
+  padding: clamp(18px, 2.2vw, 34px) clamp(18px, 2.2vw, 34px) 0;
   background: var(--s);
   min-width: 0;
   min-height: 0;
@@ -1960,7 +2000,7 @@ dialog#dlg .dg .dg-copy {
   flex-direction: column;
   align-items: stretch;
   gap: clamp(8px, 1.1vh, 14px);
-  margin-top: auto;
+  margin-top: 0;
   min-width: 0;
   will-change: transform, opacity;
 }
@@ -2091,15 +2131,14 @@ dialog#dlg .dg .pd-list strong {
   font-weight: 700;
 }
 
-/* Keep modal strictly matched to image height on desktop & landscape viewports; cap overflowing descriptions inside it */
+/* Keep modal scannable on desktop & landscape viewports; cap overflowing descriptions while allowing smooth scroll */
 @media (orientation: landscape) and (min-width: 681px) {
   dialog#dlg .dg > .dg-info:not(.is-desc-expanded) {
-    overflow: hidden;
+    overflow-y: auto;
   }
   dialog#dlg .dg > .dg-info:not(.is-desc-expanded) .dg-copy {
-    flex: 0 1 auto;
+    flex: 0 0 auto;
     min-height: 0;
-    overflow: hidden;
   }
   dialog#dlg .dg > .dg-info:not(.is-desc-expanded) .dg-badges,
   dialog#dlg .dg > .dg-info:not(.is-desc-expanded) h3#dn,
@@ -2107,12 +2146,13 @@ dialog#dlg .dg .pd-list strong {
     flex: 0 0 auto;
   }
   dialog#dlg .dg > .dg-info:not(.is-desc-expanded) .product-description {
-    flex: 0 1 auto;
+    flex: 0 0 auto;
     min-height: 0;
     overflow: hidden;
   }
   dialog#dlg .dg > .dg-info:not(.is-desc-expanded) .product-detail {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
+    max-height: 5.4em;
     min-height: 0;
     overflow-y: auto;
     scrollbar-width: thin;
@@ -2124,13 +2164,14 @@ dialog#dlg .dg .pd-list strong {
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 18px), transparent 100%);
     mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 18px), transparent 100%);
   }
+  dialog#dlg .dg > .dg-info:not(.is-desc-expanded) .dg-b2b,
   dialog#dlg .dg > .dg-info:not(.is-desc-expanded) .dg-highlights,
   dialog#dlg .dg > .dg-info:not(.is-desc-expanded) .dg-actions {
     flex: 0 0 auto;
   }
   dialog#dlg .dg.is-compact-modal > .dg-info {
     padding: clamp(12px, 1.5vw, 20px) clamp(14px, 1.8vw, 24px);
-    gap: 7px;
+    gap: 8px;
   }
   dialog#dlg .dg.is-compact-modal .dg-copy {
     gap: 6px;
@@ -2186,6 +2227,298 @@ dialog#dlg .dg .pd-clip-btn:hover {
   border-color: var(--vi);
 }
 
+/* Interactive B2B Bulk Pricing, MOQ, 18% GST & Branding Calculator */
+dialog#dlg .dg .dg-b2b {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: clamp(10px, 1.15vh, 14px) clamp(11px, 1.15vw, 15px);
+  border: 1px solid #dfd2fb;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #faf7ff 0%, #ffffff 100%);
+}
+dialog#dlg .dg .b2b-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+dialog#dlg .dg .b2b-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #3b1378;
+  font-size: clamp(.7rem, .78vw, .84rem);
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+dialog#dlg .dg .b2b-moq-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #ede3ff;
+  color: #4c1d95;
+  font-size: clamp(.68rem, .74vw, .8rem);
+  font-weight: 800;
+}
+dialog#dlg .dg .b2b-slabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(66px, 1fr));
+  gap: 5px;
+}
+dialog#dlg .dg .b2b-slab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  border: 1.5px solid #e3d7fb;
+  background: #fff;
+  color: var(--tx);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color .16s ease, background .16s ease, transform .14s ease, box-shadow .16s ease;
+}
+dialog#dlg .dg .b2b-slab-btn:hover {
+  border-color: var(--vi);
+  background: #f8f3ff;
+}
+dialog#dlg .dg .b2b-slab-btn.is-active {
+  border-color: var(--vi);
+  background: linear-gradient(135deg, #f1e6ff, #fff0f7);
+  box-shadow: 0 4px 12px -6px rgba(107, 24, 216, .45);
+}
+dialog#dlg .dg .b2b-slab-qty {
+  font-size: clamp(.68rem, .74vw, .78rem);
+  font-weight: 800;
+  color: #4c1d95;
+  line-height: 1.15;
+}
+dialog#dlg .dg .b2b-slab-rate {
+  font-size: clamp(.72rem, .8vw, .84rem);
+  font-weight: 800;
+  color: var(--tx);
+  line-height: 1.15;
+}
+dialog#dlg .dg .b2b-slab-disc {
+  font-size: .62rem;
+  font-weight: 800;
+  color: #059669;
+  line-height: 1.1;
+}
+dialog#dlg .dg .b2b-qty-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+dialog#dlg .dg .b2b-qty-label {
+  font-size: clamp(.72rem, .8vw, .84rem);
+  font-weight: 700;
+  color: var(--tx);
+}
+dialog#dlg .dg .b2b-qty-ctrl {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid #d7c7fa;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+dialog#dlg .dg .b2b-qty-step {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: #f6f0ff;
+  color: #4c1d95;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background .15s ease;
+}
+dialog#dlg .dg .b2b-qty-step:hover {
+  background: #e9dbff;
+}
+dialog#dlg .dg .b2b-qty-input {
+  width: 72px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font: 800 clamp(.78rem, .86vw, .9rem) 'Bricolage Grotesque', system-ui, sans-serif;
+  color: var(--tx);
+  outline: none;
+  -moz-appearance: textfield;
+}
+dialog#dlg .dg .b2b-qty-input::-webkit-inner-spin-button,
+dialog#dlg .dg .b2b-qty-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+dialog#dlg .dg .b2b-moq-note {
+  margin: -2px 0 0;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  font-size: clamp(.68rem, .74vw, .78rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+dialog#dlg .dg .b2b-moq-note[hidden] {
+  display: none;
+}
+dialog#dlg .dg .b2b-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px solid #e7dcff;
+}
+dialog#dlg .dg .b2b-unit-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #e5dafd;
+}
+dialog#dlg .dg .b2b-unit-main {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+dialog#dlg .dg .b2b-unit-now {
+  font-size: clamp(1rem, 1.25vw, 1.3rem);
+  font-weight: 800;
+  color: #35106f;
+  line-height: 1.1;
+}
+dialog#dlg .dg .b2b-unit-now small {
+  font-size: .72em;
+  font-weight: 700;
+  color: var(--mu);
+}
+dialog#dlg .dg .b2b-unit-base {
+  font-size: clamp(.74rem, .82vw, .86rem);
+  font-weight: 700;
+  color: #8b82a3;
+  text-decoration: line-through;
+}
+dialog#dlg .dg .b2b-save-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: clamp(.66rem, .74vw, .78rem);
+  font-weight: 800;
+}
+dialog#dlg .dg .b2b-rows {
+  display: grid;
+  gap: 3px;
+}
+dialog#dlg .dg .b2b-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: clamp(.73rem, .8vw, .85rem);
+  color: var(--mu);
+  font-weight: 600;
+}
+dialog#dlg .dg .b2b-row strong {
+  color: var(--tx);
+  font-weight: 700;
+}
+dialog#dlg .dg .b2b-row.b2b-grand {
+  margin-top: 3px;
+  padding-top: 5px;
+  border-top: 1px solid #ede5ff;
+  color: var(--tx);
+  font-weight: 800;
+  font-size: clamp(.8rem, .9vw, .96rem);
+}
+dialog#dlg .dg .b2b-row.b2b-grand strong {
+  color: #4c1d95;
+  font-weight: 800;
+}
+dialog#dlg .dg .b2b-quote-note {
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px dashed #cdb8fa;
+  color: var(--mu);
+  font-size: clamp(.74rem, .82vw, .86rem);
+  line-height: 1.45;
+}
+dialog#dlg .dg .b2b-quote-note strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #3b1378;
+  font-size: clamp(.78rem, .86vw, .92rem);
+}
+dialog#dlg .dg .b2b-branding {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+dialog#dlg .dg .b2b-brand-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: clamp(.69rem, .76vw, .8rem);
+  font-weight: 800;
+  color: #4c1d95;
+}
+dialog#dlg .dg .b2b-brand-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+dialog#dlg .dg .b2b-brand-btn {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1.5px solid #dfd2fb;
+  background: #fff;
+  color: var(--tx);
+  font: 700 clamp(.68rem, .74vw, .78rem) 'Bricolage Grotesque', system-ui, sans-serif;
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease, color .16s ease;
+}
+dialog#dlg .dg .b2b-brand-btn:hover {
+  border-color: var(--vi);
+  background: #f8f3ff;
+}
+dialog#dlg .dg .b2b-brand-btn.is-active,
+dialog#dlg .dg .b2b-brand-btn.is-active:hover {
+  border-color: var(--vi);
+  background: #4c1d95;
+  color: #fff;
+}
+dialog#dlg .dg .b2b-disclaimer {
+  margin: 0;
+  color: #7c7296;
+  font-size: clamp(.64rem, .7vw, .74rem);
+  line-height: 1.35;
+}
+
 /* Order highlights horizontal micro-strip */
 dialog#dlg .dg .dg-highlights {
   display: flex;
@@ -2193,7 +2526,7 @@ dialog#dlg .dg .dg-highlights {
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-start;
-  gap: 6px clamp(10px, 1.1vw, 16px);
+  gap: 5px clamp(8px, 1vw, 14px);
   padding: 2px 0;
 }
 dialog#dlg .dg .dg-highlights span {
@@ -2201,7 +2534,7 @@ dialog#dlg .dg .dg-highlights span {
   align-items: center;
   gap: 5px;
   color: var(--mu);
-  font-size: clamp(.72rem, .78vw, .92rem);
+  font-size: clamp(.7rem, .76vw, .88rem);
   font-weight: 700;
 }
 dialog#dlg .dg .dg-highlights svg {
@@ -2211,22 +2544,28 @@ dialog#dlg .dg .dg-highlights svg {
   flex: none;
 }
 
-/* Compact Icon-Rich Action Cluster */
+/* Compact Icon-Rich Action Cluster — pinned cleanly at bottom when scrolling */
 dialog#dlg .dg .dg-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
   display: grid;
-  gap: clamp(7px, 1vh, 11px);
-  margin-top: 2px;
-  margin-bottom: auto;
+  gap: clamp(6px, .9vh, 10px);
+  margin-top: auto;
+  margin-bottom: 0;
+  padding: 10px 0 clamp(14px, 1.8vw, 24px);
+  border-top: 1px solid #f0e8ff;
+  background: var(--s);
 }
 dialog#dlg .dg .btn.dg-wa {
   width: 100%;
-  min-height: clamp(40px, 4.6vh, 54px);
-  padding: clamp(8px, 1vh, 13px) clamp(14px, 1.4vw, 22px);
+  min-height: clamp(38px, 4.4vh, 50px);
+  padding: clamp(7px, .9vh, 12px) clamp(14px, 1.4vw, 22px);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-size: clamp(.84rem, .95vw, 1.14rem);
+  font-size: clamp(.82rem, .92vw, 1.08rem);
   border-radius: 99px;
 }
 dialog#dlg .dg .btn.dg-wa svg {
@@ -2236,28 +2575,29 @@ dialog#dlg .dg .btn.dg-wa svg {
 }
 dialog#dlg .dg .dg-sub-actions {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(6px, .8vw, 11px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(5px, .65vw, 9px);
 }
 dialog#dlg .dg .dg-act {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: clamp(36px, 4.3vh, 50px);  padding: clamp(6px, .8vh, 10px) clamp(6px, .8vw, 12px);
-  border-radius: 14px;
+  gap: 5px;
+  min-height: clamp(34px, 4vh, 46px);
+  padding: clamp(5px, .7vh, 9px) clamp(4px, .6vw, 9px);
+  border-radius: 12px;
   border: 1.5px solid color-mix(in srgb, var(--mu) 28%, transparent);
   background: var(--bg);
   color: var(--tx);
-  font: 700 clamp(.74rem, .84vw, 1rem) 'Bricolage Grotesque', system-ui, sans-serif;
+  font: 700 clamp(.7rem, .78vw, .9rem) 'Bricolage Grotesque', system-ui, sans-serif;
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
   transition: transform .2s ease, border-color .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
 }
 dialog#dlg .dg .dg-act svg {
-  width: 1.1em;
-  height: 1.1em;
+  width: 1.05em;
+  height: 1.05em;
   flex: none;
 }
 dialog#dlg .dg .dg-act:hover {
@@ -2268,7 +2608,7 @@ dialog#dlg .dg .dg-act:hover {
   box-shadow: 0 8px 18px -12px rgba(139, 77, 255, .6);
 }
 dialog#dlg .dg .dg-act.sample-trigger {
-  min-height: clamp(36px, 4.3vh, 50px);
+  min-height: clamp(34px, 4vh, 46px);
   border: 1.5px solid #8b4dff;
   background: linear-gradient(120deg, #f5edff, #fff);
   color: #4c1d95;
@@ -2283,6 +2623,11 @@ dialog#dlg .dg #slPop[aria-pressed="true"] {
   background: linear-gradient(120deg, #ffe9f4, #f3ecff);
   border-color: var(--pk);
   color: var(--pk);
+}
+dialog#dlg .dg #copyLink.is-copied {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #047857;
 }
 
 /* ===== HIGH ZOOM (>=175% / short landscape <=580px) & MOBILE LANDSCAPE ===== */
@@ -2363,10 +2708,10 @@ dialog#dlg .dg #slPop[aria-pressed="true"] {
 /* ===== PORTRAIT VIEW (Mobile Portrait & Narrow Windows) ===== */
 @media (orientation: portrait), (max-width: 680px) {
   dialog#dlg {
-    width: min(88vw, 390px) !important;
-    max-width: 88vw;
+    width: min(92vw, 410px) !important;
+    max-width: 92vw;
     height: fit-content !important;
-    max-height: 78dvh;
+    max-height: 88dvh;
     overflow: hidden;
     border-radius: 20px;
   }
@@ -2379,20 +2724,26 @@ dialog#dlg .dg #slPop[aria-pressed="true"] {
     flex-direction: column;
     flex: 0 1 auto;
     min-height: 0;
-    max-height: 78dvh;
+    max-height: 88dvh;
     height: auto;
     overflow: hidden;
   }
   dialog#dlg .dg > .dg-stage {
     flex: 0 0 auto;
     width: 100%;
-    height: clamp(135px, 24dvh, 210px);
-    max-height: 26dvh;
+    height: clamp(130px, 22dvh, 200px);
+    max-height: 24dvh;
     cursor: zoom-in;
   }
+  dialog#dlg .dg .dg-zoom-hint {
+    bottom: 8px;
+    right: 8px;
+    padding: 3px 8px;
+    font-size: 10px;
+  }
   dialog#dlg .dg .dg-stage.has-gallery {
-    height: clamp(155px, 27dvh, 230px);
-    max-height: 29dvh;
+    height: clamp(150px, 25dvh, 220px);
+    max-height: 27dvh;
   }
   dialog#dlg .dg .dg-stage.has-gallery .dg-media {
     padding-bottom: 44px;
@@ -2413,21 +2764,20 @@ dialog#dlg .dg #slPop[aria-pressed="true"] {
   dialog#dlg .dg .dg-prev { left: 6px; }
   dialog#dlg .dg .dg-next { right: 6px; }
   dialog#dlg .dg > .dg-info {
-    flex: 0 1 auto;
+    flex: 1 1 auto;
     display: flex;
     flex-direction: column;
     min-height: 0;
-    overflow: hidden;
+    overflow-y: auto;
     max-height: none;
-    padding: 9px 12px calc(11px + env(safe-area-inset-bottom, 0px));
-    gap: 6px;
+    padding: 9px 12px 0;
+    gap: 7px;
   }
   dialog#dlg .dg .dg-copy {
-    flex: 0 1 auto;
+    flex: 0 0 auto;
     display: flex;
     flex-direction: column;
     min-height: 0;
-    overflow: hidden;
     margin-top: 0;
     gap: 5px;
   }
@@ -2446,10 +2796,10 @@ dialog#dlg .dg #slPop[aria-pressed="true"] {
     line-height: 1.18;
   }
   dialog#dlg .dg .product-description {
-    flex: 0 1 auto;
+    flex: 0 0 auto;
     display: flex;
     flex-direction: column;
-    min-height: 44px;
+    min-height: 36px;
     overflow: hidden;
     padding: 6px 9px;
     gap: 3px;
@@ -2460,7 +2810,8 @@ dialog#dlg .dg #slPop[aria-pressed="true"] {
     font-size: .62rem;
   }
   dialog#dlg .dg .product-detail {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
+    max-height: 4.5em;
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -2471,6 +2822,17 @@ dialog#dlg .dg #slPop[aria-pressed="true"] {
     padding-right: 4px;
     font-size: clamp(.74rem, 2.9vw, .82rem);
     line-height: 1.4;
+  }
+  dialog#dlg .dg .dg-b2b {
+    padding: 8px 10px;
+    gap: 7px;
+  }
+  dialog#dlg .dg .b2b-slabs {
+    grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+    gap: 4px;
+  }
+  dialog#dlg .dg .b2b-slab-btn {
+    padding: 5px 3px;
   }
   dialog#dlg .dg .product-description.is-clipped:not(.is-at-bottom) .product-detail {
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 16px), transparent 100%);
@@ -2486,9 +2848,14 @@ dialog#dlg .dg #slPop[aria-pressed="true"] {
   }
   dialog#dlg .dg .dg-actions {
     flex: 0 0 auto;
+    position: sticky;
+    bottom: 0;
     display: grid;
     gap: 5px;
     margin-bottom: 0;
+    padding: 8px 0 calc(10px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid #f0e8ff;
+    background: var(--s);
   }
   dialog#dlg .dg .btn.dg-wa {
     min-height: 36px;
@@ -2496,13 +2863,14 @@ dialog#dlg .dg #slPop[aria-pressed="true"] {
     font-size: .82rem;
   }
   dialog#dlg .dg .dg-sub-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 5px;
   }
   dialog#dlg .dg .dg-act,
   dialog#dlg .dg .dg-act.sample-trigger {
     min-height: 32px;
-    padding: 4px 5px;
-    font-size: .71rem;
+    padding: 4px 6px;
+    font-size: .72rem;
     gap: 4px;
     border-radius: 10px;
   }
@@ -6299,6 +6667,10 @@ nav button.btn {
         <div class="dg-thumbs" id="dgThumbs" hidden role="tablist" aria-label="Product gallery"></div>
       </div>
       <span class="dg-img-badge" id="dgImgBadge" hidden></span>
+      <span class="dg-zoom-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+        Zoom
+      </span>
       <button class="dg-nav dg-prev" id="pv" type="button" aria-label="Previous product">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
@@ -6331,11 +6703,8 @@ nav button.btn {
           </div>
         </div>
       </div>
-      <div class="dg-highlights" aria-label="Order highlights">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 16.8l-5.8 3 1.1-6.4L2.6 8.8l6.5-.9z"/></svg>Logo branding</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17" r="1.5"/><circle cx="17" cy="17" r="1.5"/></svg>10–12 days pan-India</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>GST invoice</span>
-      </div>
+      <div class="dg-b2b" id="dgB2b" aria-label="Bulk pricing and MOQ calculator"></div>
+      <div class="dg-highlights" id="dgHighlights" aria-label="Order highlights"></div>
       <div class="dg-actions">
         <a class="btn dg-wa" id="de" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1112 20a8 8 0 01-3.8-.9z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1-1.5-2-1-1 .7a4 4 0 01-1.7-1.7l.7-1-1-2z"/></svg>
@@ -6354,6 +6723,10 @@ nav button.btn {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
             <span>Email</span>
           </a>
+          <button class="dg-act" id="copyLink" type="button" title="Copy shareable product link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+            <span class="copy-lbl">Copy Link</span>
+          </button>
         </div>
       </div>
     </div>
@@ -7014,16 +7387,16 @@ function syncModalLayout(){
     syncDescClip();
     return;
   }
-  const maxW=Math.min(vw*0.92,Math.max(660,Math.min(vw*0.80,1960)));
-  const maxH=Math.min(vh*0.88,1120);
-  let infoW=Math.max(340,Math.min(vw*0.34,680));
-  if(infoW>maxW*0.50)infoW=Math.round(maxW*0.46);
+  const maxW=Math.min(vw*0.92,Math.max(760,Math.min(vw*0.84,1960)));
+  const maxH=Math.min(vh*0.90,1120);
+  let infoW=Math.max(400,Math.min(vw*0.40,680));
+  if(infoW>maxW*0.54)infoW=Math.round(maxW*0.52);
   const availStageW=Math.max(240,maxW-infoW);
-  /* Match modal height cleanly to the rendered image height so zero empty bands appear above or below */
+  /* Match modal height cleanly to the rendered image height while keeping B2B calculator & actions accessible */
   let stageW=Math.min(availStageW,(maxH-extraStageH)*rawAr);
   let H=stageW/rawAr+extraStageH;
   dgShell.classList.toggle('is-compact-modal',H<520);
-  let minFunctionalH=260;
+  let minFunctionalH=420;
   if(dgInfo){
     const cs=getComputedStyle(dgInfo);
     const padY=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0);
@@ -7031,13 +7404,15 @@ function syncModalLayout(){
     const cpCs=dgCopy?getComputedStyle(dgCopy):null;
     const cpGap=cpCs?(parseFloat(cpCs.rowGap||cpCs.gap)||8):8;
     const bg=dgInfo.querySelector('.dg-badges'),ti=dgInfo.querySelector('#dn');
+    const b2b=dgInfo.querySelector('#dgB2b');
     const hl=dgInfo.querySelector('.dg-highlights'),ac=dgInfo.querySelector('.dg-actions');
     const hasDesc=pdBox&&!pdBox.hidden;
     const pdHeadEl=$('#pdHead');
     const descChrome=hasDesc?((pdHeadEl?pdHeadEl.offsetHeight:18)+86):0;
     const topH=(bg?bg.offsetHeight:0)+(ti?ti.offsetHeight:0)+(bg&&ti?cpGap:0)+(hasDesc?cpGap+descChrome:0);
+    const midH=b2b?b2b.offsetHeight+gap:0;
     const botH=(hl?hl.offsetHeight:0)+(ac?ac.offsetHeight:0)+(hl&&ac?gap:0);
-    minFunctionalH=Math.ceil(padY+topH+botH+gap+6);
+    minFunctionalH=Math.ceil(padY+topH+midH+botH+gap+6);
   }
   H=Math.max(Math.min(maxH,minFunctionalH),Math.min(maxH,H));
   stageW=Math.min(availStageW,Math.max(220,(H-extraStageH)*rawAr));
@@ -7053,6 +7428,7 @@ function showDgSlide(p,gal,idx){
   const fullUrl=gal[safeIdx];
   const thumbUrl=fullUrl.replace('products/full/','products/thumbs/');
   dgMedia.classList.remove('is-broken');
+  if(dgStage)dgStage.classList.remove('is-broken');
   withRemoteFallback(dgImg,fullUrl,safeIdx===0?p.tu:thumbUrl);
   dgImg.src=dgImg._fbSrcs[0]||fullUrl;
   dgImg.alt=p.n+(gal.length>1?` (${safeIdx+1} of ${gal.length})`:'');
@@ -7076,6 +7452,7 @@ function bindDgImg(p){
   const gal=(Array.isArray(p.imgs)&&p.imgs.length)?p.imgs:[p.u||p.tu].filter(Boolean);
   dgImg.onload=()=>{
     dgMedia.classList.remove('is-broken');
+    if(dgStage)dgStage.classList.remove('is-broken');
     if(dgImg.naturalWidth>0&&dgImg.naturalHeight>0){
       dgImgAr=dgImg.naturalWidth/dgImg.naturalHeight;
       if(dgStage)dgStage.classList.toggle('is-portrait-img',dgImgAr<0.92);
@@ -7091,6 +7468,7 @@ function bindDgImg(p){
     }
     dgImgAr=0.82;
     dgMedia.classList.add('is-broken');
+    if(dgStage)dgStage.classList.add('is-broken');
     requestAnimationFrame(syncModalLayout);
   };
   if(dgStage)dgStage.classList.toggle('has-gallery',gal.length>1);
@@ -7153,8 +7531,359 @@ function formatDescHTML(desc){
   }).join('')+'</ul>';
 }
 addEventListener('resize',()=>{if(dlg.open)requestAnimationFrame(syncModalLayout)},{passive:true});
+/* ===== B2B Bulk Pricing, MOQ, 18% GST & Branding Rules ===== */
+const B2B_GST_RATE=0.18;
+const B2B_SLABS_10=[{min:10,disc:0},{min:25,disc:5},{min:50,disc:9},{min:100,disc:14},{min:250,disc:18}];
+const B2B_SLABS_25=[{min:25,disc:0},{min:50,disc:5},{min:100,disc:10},{min:250,disc:15},{min:500,disc:20}];
+const B2B_SLABS_50=[{min:50,disc:0},{min:100,disc:6},{min:250,disc:12},{min:500,disc:16},{min:1000,disc:22}];
+const B2B_SLABS_100=[{min:100,disc:0},{min:250,disc:8},{min:500,disc:14},{min:1000,disc:20},{min:2500,disc:25}];
+const B2B_DEFAULT_RULE={moq:25,slabs:B2B_SLABS_25,branding:['Logo Printing','Laser Engraving','Custom Packaging'],dispatch:'10–12 business days'};
+const B2B_CATEGORY_RULES={
+  'Festive & Corporate Gift Hampers':{moq:25,slabs:B2B_SLABS_25,branding:['Custom Box Sleeve','Ribbon Branding','Logo Card Insert','Foil Stamping'],dispatch:'7–10 business days'},
+  'Dry Fruits, Chocolates & Gourmet Foods':{moq:25,slabs:B2B_SLABS_25,branding:['Custom Box Sleeve','Logo Sticker Seal','Greeting Card Insert'],dispatch:'5–8 business days'},
+  'Executive Combo Gift Sets':{moq:25,slabs:B2B_SLABS_25,branding:['Laser Engraving','UV Printing','Debossing','Box Foil Stamping'],dispatch:'7–10 business days'},
+  'Employee Onboarding Kits':{moq:25,slabs:B2B_SLABS_25,branding:['Laser Engraving','Screen Print','Embroidery','Custom Kit Box'],dispatch:'7–12 business days'},
+  'Gift Hampers Packaging & Baskets':{moq:50,slabs:B2B_SLABS_50,branding:['Foil Stamping','Screen Print','Custom Sleeve','Ribbon Print'],dispatch:'7–10 business days'},
+  'Smartwatches & Fitness Wearables':{moq:10,slabs:B2B_SLABS_10,branding:['Custom Box Sleeve','Strap Pad Print','Laser Engraving'],dispatch:'7–10 business days'},
+  'Smart Tech & Computer Accessories':{moq:25,slabs:B2B_SLABS_25,branding:['UV Printing','Laser Engraving','Pad Printing'],dispatch:'7–10 business days'},
+  'Audio & Bluetooth Speakers':{moq:15,slabs:[{min:15,disc:0},{min:50,disc:6},{min:100,disc:11},{min:250,disc:15},{min:500,disc:19}],branding:['UV Printing','Laser Engraving','Custom Sleeve'],dispatch:'7–10 business days'},
+  'Power & Charging Gadgets':{moq:25,slabs:B2B_SLABS_25,branding:['UV Printing','Laser Engraving','Pad Printing'],dispatch:'7–10 business days'},
+  'Home & Desk Lighting':{moq:25,slabs:B2B_SLABS_25,branding:['Laser Engraving','Pad Printing','Custom Box Sleeve'],dispatch:'10–12 business days'},
+  'Eco-Friendly Bamboo, Cork & Sustainable Gifts':{moq:50,slabs:B2B_SLABS_50,branding:['Laser Engraving','Screen Print','UV Printing'],dispatch:'7–10 business days'},
+  'Bottles, Sippers & Flasks':{moq:25,slabs:B2B_SLABS_25,branding:['Laser Engraving','UV 360° Print','Screen Print'],dispatch:'7–10 business days'},
+  'Mugs, Cups & Glassware':{moq:50,slabs:B2B_SLABS_50,branding:['Sublimation Print','Laser Etching','Screen Print','UV Printing'],dispatch:'7–10 business days'},
+  'Electrical Home & Kitchen Appliances':{moq:10,slabs:B2B_SLABS_10,branding:['Custom Box Sleeve','Pad Printing','Logo Sticker'],dispatch:'10–12 business days'},
+  'Cookware & Kitchen Tools':{moq:20,slabs:[{min:20,disc:0},{min:50,disc:6},{min:100,disc:11},{min:250,disc:15}],branding:['Laser Engraving','Custom Box Sleeve'],dispatch:'10–12 business days'},
+  'Dining Sets & Lunch Boxes':{moq:25,slabs:B2B_SLABS_25,branding:['Laser Engraving','Screen Print','UV Printing'],dispatch:'8–12 business days'},
+  'Diaries, Notebooks & Planners':{moq:50,slabs:B2B_SLABS_50,branding:['Blind Debossing','Foil Stamping','UV Printing','Metal Plate Engraving'],dispatch:'7–10 business days'},
+  'Pens & Luxury Writing':{moq:50,slabs:B2B_SLABS_50,branding:['Laser Engraving','Pad Printing','Box Foil Stamping'],dispatch:'5–8 business days'},
+  'Desk Organizers & Stands':{moq:25,slabs:B2B_SLABS_25,branding:['Laser Engraving','UV Printing','Screen Print'],dispatch:'7–10 business days'},
+  'Keychains, Lanyards & Giveaways':{moq:100,slabs:B2B_SLABS_100,branding:['Laser Engraving','Epoxy Dome Print','Sublimation','Screen Print'],dispatch:'5–7 business days'},
+  'Backpacks & Laptop Bags':{moq:25,slabs:B2B_SLABS_25,branding:['Embroidery','Metal Logo Plate','Screen Print','Heat Transfer'],dispatch:'10–12 business days'},
+  'Luggage, Trolleys & Duffels':{moq:10,slabs:B2B_SLABS_10,branding:['Metal Logo Plate','Embroidery','Luggage Tag Branding'],dispatch:'10–14 business days'},
+  'Wallets, Cardholders & Pouches':{moq:50,slabs:B2B_SLABS_50,branding:['Blind Debossing','Foil Stamping','Metal Badge Engraving'],dispatch:'7–10 business days'},
+  'Car & Travel Accessories':{moq:25,slabs:B2B_SLABS_25,branding:['Pad Printing','Laser Engraving','UV Printing'],dispatch:'8–12 business days'},
+  'Umbrellas & Outdoor':{moq:50,slabs:B2B_SLABS_50,branding:['Screen Print','Heat Transfer','Custom Sleeve Print'],dispatch:'8–12 business days'},
+  'Home Decor, Frames & Planters':{moq:25,slabs:B2B_SLABS_25,branding:['Laser Engraving','UV Printing','Custom Box Sleeve'],dispatch:'10–12 business days'},
+  'Candles & Aroma Diffusers':{moq:50,slabs:B2B_SLABS_50,branding:['Custom Jar Label','Box Foil Stamping','Screen Print'],dispatch:'7–10 business days'},
+  'Perfumes, Grooming & Personal Care':{moq:25,slabs:B2B_SLABS_25,branding:['Custom Box Sleeve','Ribbon Branding','Bottle Label'],dispatch:'7–10 business days'},
+  'Wellness & Massagers':{moq:15,slabs:[{min:15,disc:0},{min:50,disc:6},{min:100,disc:11},{min:250,disc:15}],branding:['Pad Printing','Custom Box Sleeve','Laser Engraving'],dispatch:'10–12 business days'},
+  'Corporate Apparel & Wearables':{moq:50,slabs:B2B_SLABS_50,branding:['Embroidery','Screen Print','DTF Transfer'],dispatch:'10–14 business days'},
+  'Clocks, Watches & Timepieces':{moq:25,slabs:B2B_SLABS_25,branding:['Dial Printing','Laser Engraving','Box Foil Stamping'],dispatch:'10–12 business days'},
+  'Trophies, Awards & Medals':{moq:25,slabs:B2B_SLABS_25,branding:['Laser Engraving','UV Color Print','Metal Plate Etching'],dispatch:'7–10 business days'},
+  'Divine Idols & Pooja Gifts':{moq:25,slabs:B2B_SLABS_25,branding:['Base Metal Plate','Custom Box Foil','Greeting Card Insert'],dispatch:'7–10 business days'},
+  'Silver, Brass & Copper Artifacts':{moq:25,slabs:B2B_SLABS_25,branding:['Laser Engraving','Box Foil Stamping','Metal Nameplate'],dispatch:'10–12 business days'},
+  'Barware & Cocktail Sets':{moq:20,slabs:[{min:20,disc:0},{min:50,disc:6},{min:100,disc:12},{min:250,disc:16}],branding:['Laser Engraving','Etching','Box Foil Stamping'],dispatch:'10–12 business days'},
+  'Healthcare & Medical Communication':{moq:50,slabs:B2B_SLABS_50,branding:['UV Printing','Screen Print','Custom Sleeve'],dispatch:'7–10 business days'}
+};
+const B2B_RULES_LC=Object.fromEntries(Object.entries(B2B_CATEGORY_RULES).map(([k,v])=>[k.toLowerCase(),v]));
+let curB2b=null,_copyTimer=null;
+
+function resolveB2BRules(p){
+  const catKey=String((p&&p.c)||'').trim();
+  const baseRule=B2B_CATEGORY_RULES[catKey]||B2B_RULES_LC[catKey.toLowerCase()]||B2B_DEFAULT_RULE;
+  const rawMoq=p&&Number(p.moq);
+  const moq=(Number.isFinite(rawMoq)&&rawMoq>=1)?Math.round(rawMoq):baseRule.moq;
+  let slabs=baseRule.slabs.map(s=>({min:s.min,disc:s.disc}));
+  const rawSlabs=p&&(p.bulkTiers||p.bulk_tiers||p.slabs||p.tiers);
+  if(Array.isArray(rawSlabs)&&rawSlabs.length){
+    const parsed=rawSlabs.map(s=>({
+      min:Math.max(1,Math.round(Number(s.min??s.qty??s.minQty??moq)||moq)),
+      disc:Number.isFinite(Number(s.disc??s.discount))?Math.max(0,Math.min(80,Number(s.disc??s.discount))):null,
+      price:Number.isFinite(Number(s.price))&&Number(s.price)>0?Number(s.price):null
+    })).sort((a,b)=>a.min-b.min);
+    if(parsed.length)slabs=parsed;
+  }else if(moq!==baseRule.moq){
+    slabs=slabs.filter(s=>s.min>moq);
+    slabs.unshift({min:moq,disc:0});
+  }
+  const effectiveMoq=Math.min(moq,slabs[0]?slabs[0].min:moq);
+  const rawBrand=p&&(p.branding||p.brandingMethods||p.branding_methods);
+  let branding=baseRule.branding.slice();
+  if(Array.isArray(rawBrand)&&rawBrand.length){
+    branding=rawBrand.map(x=>String(x||'').trim()).filter(Boolean);
+  }else if(typeof rawBrand==='string'&&rawBrand.trim()){
+    branding=rawBrand.split(/[,|]+/).map(x=>x.trim()).filter(Boolean);
+  }
+  if(!branding.length)branding=B2B_DEFAULT_RULE.branding.slice();
+  const rawDispatch=p&&(p.dispatch||p.dispatchTimeline||p.dispatch_timeline);
+  const dispatch=(typeof rawDispatch==='string'&&rawDispatch.trim())?rawDispatch.trim():baseRule.dispatch;
+  return {
+    moq:effectiveMoq,
+    slabs,
+    branding,
+    dispatch,
+    hasCustomRule:!!(p&&(p.moq||rawSlabs||rawBrand||rawDispatch))
+  };
+}
+
+function calcB2BPricing(basePrice,qty,rules){
+  const safeQty=Math.max(rules.moq,Math.round(Number(qty)||rules.moq));
+  let activeSlab=rules.slabs[0]||{min:rules.moq,disc:0};
+  for(const s of rules.slabs){if(safeQty>=s.min)activeSlab=s;}
+  const isPriced=typeof basePrice==='number'&&Number.isFinite(basePrice)&&basePrice>0;
+  if(!isPriced){
+    return {isPriced:false,moq:rules.moq,qty:safeQty,activeSlab,basePrice:null,unitRate:null,discPct:0,savings:0,subtotal:null,gst:null,grandTotal:null};
+  }
+  let unitRate;
+  let discPct=0;
+  if(activeSlab.price!=null&&activeSlab.price>0){
+    unitRate=Math.round(activeSlab.price);
+    discPct=basePrice>unitRate?Math.round((1-unitRate/basePrice)*100):0;
+  }else{
+    discPct=Math.max(0,Number(activeSlab.disc)||0);
+    unitRate=Math.max(1,Math.round(basePrice*(1-discPct/100)));
+  }
+  const subtotal=unitRate*safeQty;
+  const baseSubtotal=Math.round(basePrice)*safeQty;
+  const savings=Math.max(0,baseSubtotal-subtotal);
+  const gst=Math.round(subtotal*B2B_GST_RATE);
+  const grandTotal=subtotal+gst;
+  return {isPriced:true,moq:rules.moq,qty:safeQty,activeSlab,basePrice:Math.round(basePrice),unitRate,discPct,savings,subtotal,gst,grandTotal};
+}
+
+function getProductShareUrl(p){
+  try{
+    const u=new URL(location.href);
+    if(p&&p.id)u.searchParams.set('product',p.id);
+    u.searchParams.delete('sku');
+    return u.toString();
+  }catch(e){
+    const id=p&&p.id?encodeURIComponent(p.id):'';
+    return id?`${location.origin||''}${location.pathname||''}?product=${id}`:location.href;
+  }
+}
+
+function updateEnquiryLinks(){
+  const p=curP,st=curB2b;
+  if(!p||!st)return;
+  const brandPart=(p.b&&String(p.b).toLowerCase()!=='null')?` | Brand: ${p.b}`:'';
+  const brandingChoice=st.branding||'Logo Branding';
+  let waMsg,mailSub,mailBody;
+  if(st.isPriced){
+    const rateNote=st.discPct>0?`₹${fmt(st.unitRate)}/unit (${st.discPct}% bulk slab savings)`:`₹${fmt(st.unitRate)}/unit`;
+    waMsg=`Hi Sterling Prime, I would like a B2B quote for '${p.n}' (SKU: ${p.sku}${brandPart} | Category: ${p.c}).\nQuantity: ${fmt(st.qty)} units (MOQ: ${st.moq})\nPreferred Branding: ${brandingChoice}\nIndicative Rate: ${rateNote}\nEst. Subtotal: ₹${fmt(st.subtotal)} + 18% GST (₹${fmt(st.gst)}) = ₹${fmt(st.grandTotal)}\nPlease confirm final quote with customization setup and dispatch timeline.`;
+    mailSub=`B2B Quote Enquiry: ${p.n} (${p.sku}) – ${fmt(st.qty)} units`;
+    mailBody=`Hi Sterling Prime,\n\nI would like a B2B quote for the following item:\n\nProduct: ${p.n}\nSKU: ${p.sku}${brandPart}\nCategory: ${p.c}\nQuantity: ${fmt(st.qty)} units (MOQ: ${st.moq})\nPreferred Branding: ${brandingChoice}\nIndicative Unit Rate: ${rateNote}\nEstimated Subtotal: ₹${fmt(st.subtotal)}\n18% GST: ₹${fmt(st.gst)}\nEstimated Grand Total (incl. 18% GST): ₹${fmt(st.grandTotal)}\n\nPlease share the final quote including custom print setup and dispatch timeline.\n`;
+  }else{
+    waMsg=`Hi Sterling Prime, I would like a custom B2B quote for '${p.n}' (SKU: ${p.sku}${brandPart} | Category: ${p.c}).\nTarget Quantity: ${fmt(st.qty)} units (MOQ: ${st.moq})\nPreferred Branding: ${brandingChoice}\nExpected Dispatch: ${st.dispatch}\nPlease share tiered B2B pricing with 18% GST breakup and branding options.`;
+    mailSub=`Custom B2B Quote Enquiry: ${p.n} (${p.sku}) – ${fmt(st.qty)} units`;
+    mailBody=`Hi Sterling Prime,\n\nI would like a custom B2B quote for:\n\nProduct: ${p.n}\nSKU: ${p.sku}${brandPart}\nCategory: ${p.c}\nTarget Quantity: ${fmt(st.qty)} units (MOQ: ${st.moq})\nPreferred Branding: ${brandingChoice}\nDispatch Timeline: ${st.dispatch}\n\nPlease share bulk B2B pricing, customization setup details, and GST invoice quote.\n`;
+  }
+  $('#de').href='https://wa.me/919054935136?text='+encodeURIComponent(waMsg);
+  $('#dm').href='mailto:info@mysterling.in?subject='+encodeURIComponent(mailSub)+'&body='+encodeURIComponent(mailBody);
+  $('#sampleProduct').textContent=`${p.n}${p.sku?' · SKU: '+p.sku:''} · ${fmt(st.qty)} units · ${brandingChoice}`;
+}
+
+function renderDynamicHighlights(rules){
+  const hl=$('#dgHighlights');
+  if(!hl||!rules)return;
+  const brandPreview=rules.branding.slice(0,2).join(' / ')+(rules.branding.length>2?` +${rules.branding.length-2}`:'');
+  hl.innerHTML=
+    `<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>MOQ: ${fmt(rules.moq)} units</span>`+
+    `<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 16.8l-5.8 3 1.1-6.4L2.6 8.8l6.5-.9z"/></svg>${esc(brandPreview)}</span>`+
+    `<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17" r="1.5"/><circle cx="17" cy="17" r="1.5"/></svg>${esc(rules.dispatch)}</span>`+
+    `<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>18% GST invoice</span>`;
+}
+
+function renderB2BWidget(p,preserveState){
+  const host=$('#dgB2b');
+  if(!host||!p)return;
+  const rules=resolveB2BRules(p);
+  const basePrice=parsePriceVal(p.pr);
+  const isPriced=basePrice!==null&&basePrice>0;
+  const prevQty=(preserveState&&curB2b&&curB2b.productId===p.id)?curB2b.qty:rules.moq;
+  const prevBrand=(preserveState&&curB2b&&curB2b.productId===p.id&&curB2b.branding)?curB2b.branding:rules.branding[0];
+  const calc=calcB2BPricing(basePrice,prevQty,rules);
+  curB2b={...calc,productId:p.id,branding:prevBrand,dispatch:rules.dispatch,rules};
+
+  const slabButtons=rules.slabs.map((s,idx)=>{
+    const isActive=calc.activeSlab&&calc.activeSlab.min===s.min;
+    if(isPriced){
+      const slabRate=s.price!=null?Math.round(s.price):Math.max(1,Math.round(basePrice*(1-(s.disc||0)/100)));
+      const slabDisc=s.price!=null?(basePrice>slabRate?Math.round((1-slabRate/basePrice)*100):0):(s.disc||0);
+      return `<button type="button" class="b2b-slab-btn${isActive?' is-active':''}" data-min="${s.min}" aria-pressed="${isActive?'true':'false'}">`+
+        `<span class="b2b-slab-qty">${fmt(s.min)}+</span>`+
+        `<span class="b2b-slab-rate">₹${fmt(slabRate)}</span>`+
+        `<span class="b2b-slab-disc">${slabDisc>0?`Save ${slabDisc}%`:'Base'}</span>`+
+      `</button>`;
+    }
+    return `<button type="button" class="b2b-slab-btn${isActive?' is-active':''}" data-min="${s.min}" aria-pressed="${isActive?'true':'false'}">`+
+      `<span class="b2b-slab-qty">${fmt(s.min)}+ units</span>`+
+      `<span class="b2b-slab-disc">${idx===0?'MOQ':'Bulk Tier'}</span>`+
+    `</button>`;
+  }).join('');
+
+  const brandOptions=[...rules.branding,'No Branding / Blank'];
+  const brandButtons=brandOptions.map(m=>{
+    const on=m===prevBrand;
+    return `<button type="button" class="b2b-brand-btn${on?' is-active':''}" data-brand="${esc(m)}" aria-pressed="${on?'true':'false'}">${esc(m)}</button>`;
+  }).join('');
+
+  host.innerHTML=
+    `<div class="b2b-head">`+
+      `<span class="b2b-title">${isPriced?'Bulk Pricing & 18% GST':'B2B Custom Quote & MOQ'}</span>`+
+      `<span class="b2b-moq-pill">MOQ: ${fmt(rules.moq)} units</span>`+
+    `</div>`+
+    `<div class="b2b-slabs" role="group" aria-label="Bulk quantity slabs">${slabButtons}</div>`+
+    `<div class="b2b-qty-row">`+
+      `<label class="b2b-qty-label" for="b2bQty">${isPriced?'Order Quantity':'Target Quantity'}</label>`+
+      `<div class="b2b-qty-ctrl">`+
+        `<button type="button" class="b2b-qty-step" id="b2bMinus" aria-label="Decrease quantity">−</button>`+
+        `<input type="number" class="b2b-qty-input" id="b2bQty" min="${rules.moq}" step="1" inputmode="numeric" value="${calc.qty}" aria-label="Order quantity">`+
+        `<button type="button" class="b2b-qty-step" id="b2bPlus" aria-label="Increase quantity">+</button>`+
+      `</div>`+
+    `</div>`+
+    `<p class="b2b-moq-note" id="b2bMoqNote" role="status" hidden></p>`+
+    (isPriced
+      ? `<div class="b2b-summary" id="b2bSummary">`+
+          `<div class="b2b-unit-bar">`+
+            `<span class="b2b-unit-main">`+
+              `<span class="b2b-unit-now" id="b2bUnitNow">₹${fmt(calc.unitRate)} <small>/ unit</small></span>`+
+              `<span class="b2b-unit-base" id="b2bUnitBase"${calc.discPct>0?'':' hidden'}>₹${fmt(calc.basePrice)}</span>`+
+            `</span>`+
+            `<span class="b2b-save-pill" id="b2bSavePill">${calc.discPct>0?`Save ${calc.discPct}% · ₹${fmt(calc.savings)}`:'Base B2B rate'}</span>`+
+          `</div>`+
+          `<div class="b2b-rows">`+
+            `<div class="b2b-row"><span id="b2bSubLbl">Subtotal (${fmt(calc.qty)} × ₹${fmt(calc.unitRate)})</span><strong id="b2bSubVal">₹${fmt(calc.subtotal)}</strong></div>`+
+            `<div class="b2b-row"><span>GST (18%)</span><strong id="b2bGstVal">₹${fmt(calc.gst)}</strong></div>`+
+            `<div class="b2b-row b2b-grand"><span>Grand Total (incl. 18% GST)</span><strong id="b2bGrandVal">₹${fmt(calc.grandTotal)}</strong></div>`+
+          `</div>`+
+        `</div>`
+      : `<div class="b2b-quote-note" id="b2bQuoteNote">`+
+          `<strong>Custom B2B Quote · Price on Request</strong>`+
+          `Select your target quantity and branding method below — our team shares tiered unit pricing with 18% GST breakup and dispatch timeline (${esc(rules.dispatch)}).`+
+        `</div>`
+    )+
+    `<div class="b2b-branding">`+
+      `<div class="b2b-brand-head"><span>Preferred Branding</span><span id="b2bBrandChosen">${esc(prevBrand)}</span></div>`+
+      `<div class="b2b-brand-pills" role="group" aria-label="Branding methods">${brandButtons}</div>`+
+    `</div>`+
+    `<p class="b2b-disclaimer">${isPriced?(rules.hasCustomRule?'Indicative SKU slabs shown. Final quote confirms custom print setup & delivery charges.':'Indicative category-default B2B slabs. Final quote confirms custom print setup & delivery charges.'):'Indicative category MOQ & dispatch timeline. Final quote confirms bulk unit rate & print setup.'}</p>`;
+
+  const qtyInput=$('#b2bQty'),moqNote=$('#b2bMoqNote');
+  const applyQty=(rawVal,snapInput)=>{
+    const parsed=parseInt(String(rawVal||'').trim(),10);
+    const belowMoq=!Number.isFinite(parsed)||parsed<rules.moq;
+    const effectiveQty=belowMoq?rules.moq:Math.min(100000,parsed);
+    if(moqNote){
+      if(belowMoq){
+        moqNote.textContent=`Minimum order quantity is ${fmt(rules.moq)} units — ${isPriced?'pricing':'quote'} calculated for ${fmt(rules.moq)} units.`;
+        moqNote.hidden=false;
+      }else{
+        moqNote.hidden=true;
+      }
+    }
+    if(snapInput&&qtyInput)qtyInput.value=String(effectiveQty);
+    const nextCalc=calcB2BPricing(basePrice,effectiveQty,rules);
+    curB2b={...nextCalc,productId:p.id,branding:curB2b?curB2b.branding:prevBrand,dispatch:rules.dispatch,rules};
+    host.querySelectorAll('.b2b-slab-btn').forEach(btn=>{
+      const on=nextCalc.activeSlab&&Number(btn.dataset.min)===nextCalc.activeSlab.min;
+      btn.classList.toggle('is-active',on);
+      btn.setAttribute('aria-pressed',String(on));
+    });
+    if(isPriced){
+      const un=$('#b2bUnitNow'),ub=$('#b2bUnitBase'),sp=$('#b2bSavePill');
+      const sl=$('#b2bSubLbl'),sv=$('#b2bSubVal'),gv=$('#b2bGstVal'),gr=$('#b2bGrandVal');
+      if(un)un.innerHTML=`₹${fmt(nextCalc.unitRate)} <small>/ unit</small>`;
+      if(ub){ub.textContent=`₹${fmt(nextCalc.basePrice)}`;ub.hidden=!(nextCalc.discPct>0);}
+      if(sp)sp.textContent=nextCalc.discPct>0?`Save ${nextCalc.discPct}% · ₹${fmt(nextCalc.savings)}`:'Base B2B rate';
+      if(sl)sl.textContent=`Subtotal (${fmt(nextCalc.qty)} × ₹${fmt(nextCalc.unitRate)})`;
+      if(sv)sv.textContent=`₹${fmt(nextCalc.subtotal)}`;
+      if(gv)gv.textContent=`₹${fmt(nextCalc.gst)}`;
+      if(gr)gr.textContent=`₹${fmt(nextCalc.grandTotal)}`;
+    }
+    updateEnquiryLinks();
+  };
+
+  host.querySelectorAll('.b2b-slab-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const m=Number(btn.dataset.min)||rules.moq;
+      applyQty(m,true);
+    });
+  });
+  const stepAmt=()=>rules.moq>=50?25:(rules.moq>=25?25:5);
+  const minusBtn=$('#b2bMinus'),plusBtn=$('#b2bPlus');
+  if(minusBtn)minusBtn.addEventListener('click',()=>{
+    const cur=parseInt(qtyInput.value,10)||rules.moq;
+    applyQty(Math.max(rules.moq,cur-stepAmt()),true);
+  });
+  if(plusBtn)plusBtn.addEventListener('click',()=>{
+    const cur=parseInt(qtyInput.value,10)||rules.moq;
+    applyQty(Math.max(rules.moq,cur+stepAmt()),true);
+  });
+  if(qtyInput){
+    qtyInput.addEventListener('input',()=>applyQty(qtyInput.value,false));
+    qtyInput.addEventListener('blur',()=>applyQty(qtyInput.value,true));
+    qtyInput.addEventListener('change',()=>applyQty(qtyInput.value,true));
+  }
+  host.querySelectorAll('.b2b-brand-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const chosen=btn.dataset.brand||rules.branding[0];
+      if(curB2b)curB2b.branding=chosen;
+      host.querySelectorAll('.b2b-brand-btn').forEach(b=>{
+        const on=b===btn;
+        b.classList.toggle('is-active',on);
+        b.setAttribute('aria-pressed',String(on));
+      });
+      const lbl=$('#b2bBrandChosen');
+      if(lbl)lbl.textContent=chosen;
+      updateEnquiryLinks();
+    });
+  });
+
+  renderDynamicHighlights(rules);
+  updateEnquiryLinks();
+}
+
+function resetCopyLinkBtn(){
+  clearTimeout(_copyTimer);
+  const btn=$('#copyLink');
+  if(!btn)return;
+  btn.classList.remove('is-copied');
+  const lbl=btn.querySelector('.copy-lbl');
+  if(lbl)lbl.textContent='Copy Link';
+}
+(()=>{
+  const btn=$('#copyLink');
+  if(!btn)return;
+  const fallbackCopy=text=>{
+    const ta=document.createElement('textarea');
+    ta.value=text;
+    ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:-9999px;left:-9999px;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0,text.length);
+    let ok=false;
+    try{ok=document.execCommand('copy');}catch(e){ok=false;}
+    ta.remove();
+    return ok;
+  };
+  const showCopied=()=>{
+    clearTimeout(_copyTimer);
+    btn.classList.add('is-copied');
+    const lbl=btn.querySelector('.copy-lbl');
+    if(lbl)lbl.textContent='Copied!';
+    _copyTimer=setTimeout(resetCopyLinkBtn,2200);
+  };
+  btn.addEventListener('click',async()=>{
+    if(!curP)return;
+    syncUrl(false);
+    const url=getProductShareUrl(curP);
+    let copied=false;
+    if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+      try{await navigator.clipboard.writeText(url);copied=true;}catch(e){copied=false;}
+    }
+    if(!copied)copied=fallbackCopy(url);
+    showCopied();
+  });
+})();
+
 function fillP(p){
+  const sameProduct=!!(curP&&p&&curP.id===p.id);
   curP=p;slDlg(p);
+  resetCopyLinkBtn();
   bindDgImg(p);
   $('#dn').textContent=p.n;
   $('#ds').textContent=p.sku+(p.b&&String(p.b).toLowerCase()!=='null'?' · '+p.b:'');
@@ -7164,12 +7893,9 @@ function fillP(p){
   pdBox.hidden=!descHtml;
   if(pdBox)pdBox.classList.remove('is-clipped','is-at-bottom');
   if(pdEl)pdEl.scrollTop=0;
-  if(dgInfo){dgInfo.classList.remove('is-desc-expanded');dgInfo.scrollTop=0;}
+  if(dgInfo){dgInfo.classList.remove('is-desc-expanded');if(!sameProduct)dgInfo.scrollTop=0;}
   const clipMsg=$('#pdClipMsg');if(clipMsg)clipMsg.hidden=true;
-  $('#sampleProduct').textContent=p.n+(p.sku?' · SKU: '+p.sku:'');
-  const brandPart=(p.b&&String(p.b).toLowerCase()!=='null')?` | Brand: ${p.b}`:'';
-  $('#de').href='https://wa.me/919054935136?text='+encodeURIComponent(`Hi Sterling Prime, I would like to order / get a quote for '${p.n}' (SKU: ${p.sku}${brandPart} | Category: ${p.c}). Please share bulk B2B pricing and customization options.`);
-  $('#dm').href='mailto:info@mysterling.in?subject='+encodeURIComponent('Enquiry: '+p.n+' ('+p.sku+')')+'&body='+encodeURIComponent(`Hi Sterling Prime, I would like a quote for '${p.n}' (SKU: ${p.sku}${brandPart}). Please share bulk B2B pricing and customization options.`);
+  renderB2BWidget(p,sameProduct);
   const A=Lc.includes(p)?Lc:P,idx=A.indexOf(p);
   if(A.length>1&&idx>-1){[A[(idx+1)%A.length],A[(idx-1+A.length)%A.length]].forEach(n=>{if(n&&n.u){const im=new Image();im.src=n.u}})}
   requestAnimationFrame(syncModalLayout);
@@ -7212,24 +7938,37 @@ function openP(p,dir=0){
   };
 }
 const sampleDialog=$('#sampleDlg');
-$('#getSample').onclick=()=>{if(!curP)return;$('#sampleProduct').textContent=curP.n+(curP.sku?' · SKU: '+curP.sku:'');sampleDialog.showModal();$('#sampleName').focus()};
+$('#getSample').onclick=()=>{
+  if(!curP)return;
+  const st=curB2b;
+  const extra=st?` · ${fmt(st.qty)} units · ${st.branding||'Logo Branding'}`:'';
+  $('#sampleProduct').textContent=curP.n+(curP.sku?' · SKU: '+curP.sku:'')+extra;
+  const qtyField=$('#sampleForm input[name="quantity"]');
+  if(qtyField&&st&&st.qty)qtyField.value=String(st.qty);
+  sampleDialog.showModal();
+  $('#sampleName').focus();
+};
 $('#sampleClose').onclick=()=>sampleDialog.close();
 $('#sampleDlg').onclick=e=>{if(e.target===sampleDialog)sampleDialog.close()};
-$('#sampleForm').onsubmit=e=>{e.preventDefault();const values=Object.fromEntries(new FormData(e.currentTarget).entries()),p=curP;if(!p)return;
-const message=[
-'Hi Sterling Prime, I would like to request a sample for this product.',
-'Product: '+p.n,'SKU: '+(p.sku||'N/A'),'Category: '+(p.c||'N/A'),
-'Name: '+values.name,'Company: '+values.company,'Mobile: '+values.mobile,
-'Quantity required: '+values.quantity,'Delivery address: '+values.address,
-'Please confirm sample availability, sample charges and dispatch timeline.'
-].join('\n');
-const url='https://wa.me/919054935136?text='+encodeURIComponent(message);
+$('#sampleForm').onsubmit=e=>{e.preventDefault();const values=Object.fromEntries(new FormData(e.currentTarget).entries()),p=curP,st=curB2b;if(!p)return;
+const lines=[
+  'Hi Sterling Prime, I would like to request a sample for this product.',
+  'Product: '+p.n,'SKU: '+(p.sku||'N/A'),'Category: '+(p.c||'N/A'),
+  'Name: '+values.name,'Company: '+values.company,'Mobile: '+values.mobile,
+  'Quantity required: '+values.quantity
+];
+if(st&&st.branding)lines.push('Preferred branding: '+st.branding);
+if(st&&st.isPriced)lines.push(`Indicative bulk rate: ₹${fmt(st.unitRate)}/unit (Est. total incl. 18% GST for ${fmt(st.qty)} units: ₹${fmt(st.grandTotal)})`);
+else if(st)lines.push(`Category MOQ: ${fmt(st.moq)} units | Dispatch: ${st.dispatch}`);
+lines.push('Delivery address: '+values.address);
+lines.push('Please confirm sample availability, sample charges and dispatch timeline.');
+const url='https://wa.me/919054935136?text='+encodeURIComponent(lines.join('\n'));
 window.open(url,'_blank','noopener,noreferrer');sampleDialog.close();e.currentTarget.reset();
 };
 grid.onclick=e=>{const a=e.target.closest('.sl-add');if(a){slToggle(a,Lc[+a.closest('.card').dataset.i]);return}const c=e.target.closest('.card');if(c)openP(Lc[+c.dataset.i])};
 const step=d=>{const A=Lc.includes(curP)?Lc:P,i=A.indexOf(curP);if(!A.length)return;openP(A[(i+d+A.length)%A.length],d)};
 $('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
-addEventListener('keydown',e=>{if(dlg.open&&!sampleDialog.open&&e.key=='ArrowLeft'){e.preventDefault();step(-1)}if(dlg.open&&!sampleDialog.open&&e.key=='ArrowRight'){e.preventDefault();step(1)}});
+addEventListener('keydown',e=>{const fullDlg=$('#dgImgDlg');const imgOpen=!!(fullDlg&&fullDlg.open);const tag=document.activeElement&&document.activeElement.tagName;if(tag==='INPUT'||tag==='TEXTAREA')return;if(dlg.open&&!sampleDialog.open&&!imgOpen&&e.key=='ArrowLeft'){e.preventDefault();step(-1)}if(dlg.open&&!sampleDialog.open&&!imgOpen&&e.key=='ArrowRight'){e.preventDefault();step(1)}});
 if(!('closedBy' in HTMLDialogElement.prototype))dlg.onclick=e=>{if(e.target==dlg)dlg.close()};dlg.addEventListener('close',()=>{dgToken++;if(dgMediaAnim){dgMediaAnim.cancel();dgMediaAnim=null}if(dgCopyAnim){dgCopyAnim.cancel();dgCopyAnim=null}});
 (()=>{
   if(!dgShell)return;
@@ -7279,7 +8018,6 @@ if(!('closedBy' in HTMLDialogElement.prototype))dlg.onclick=e=>{if(e.target==dlg
   },{passive:true});
   dgStage.addEventListener('click',e=>{
     if(tapMoved){tapMoved=false;return}
-    if(!(innerWidth<=680||innerHeight>innerWidth))return;
     if(e.target.closest('button,.dg-thumbs'))return;
     if(dgMedia&&dgMedia.classList.contains('is-broken'))return;
     const src=dgImg.currentSrc||dgImg.src;
@@ -7359,7 +8097,11 @@ function hydrateCatalog(data){
         pr:ih?'':(d.price||''),
         ih:ih?1:0,
         sku:finalSku,
-        imgs:Array.isArray(d.imgs)&&d.imgs.length?d.imgs:undefined
+        imgs:Array.isArray(d.imgs)&&d.imgs.length?d.imgs:undefined,
+        moq:d.moq,
+        bulkTiers:d.bulkTiers||d.bulk_tiers||d.slabs||d.tiers,
+        branding:d.branding||d.brandingMethods||d.branding_methods,
+        dispatch:d.dispatch||d.dispatchTimeline||d.dispatch_timeline
       };
       item._s=makeSearchText(item);
       return item;
