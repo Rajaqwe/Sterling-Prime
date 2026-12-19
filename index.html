@@ -259,9 +259,9 @@ dialog{max-width:min(clamp(900px,62vw,1400px),94vw)}
 .jn-line i{position:absolute;left:0;top:0;width:100%;height:calc(var(--p,0)*100%);background:var(--g);border-radius:3px}
 .jn-line img{position:absolute;left:50%;top:calc(var(--p,0)*100%);width:46px;translate:-50% -50%;animation:fw .3s ease-in-out infinite alternate;transform-origin:50% 50%;filter:drop-shadow(0 4px 8px #8b4dff66)}
 .jn-s{list-style:none;padding:0;margin:0;display:grid;gap:clamp(26px,4.5vw,64px)}
-.jn-s li{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;opacity:.5;transition:opacity .5s}.jn-s li.on{opacity:1}
+.jn-s li{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;opacity:1}
 .jn-n{grid-column:2;grid-row:1;justify-self:center;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.3rem;background:var(--s);border:3px solid color-mix(in srgb,var(--mu) 30%,transparent);position:relative;z-index:1;transition:.5s}.jn-s li.on .jn-n{background:var(--g);color:#fff;border-color:transparent;transform:scale(1.12)}
-.jn-c{grid-row:1;padding:clamp(18px,2vw,30px);border-radius:24px;background:var(--s);border:1.5px solid color-mix(in srgb,var(--mu) 20%,transparent);box-shadow:0 24px 44px -34px var(--vi)}.jn-c h3{font-size:clamp(1.3rem,1.8vw,2rem);margin-bottom:6px}.jn-c p{color:var(--mu)}
+.jn-c{grid-row:1;padding:clamp(18px,2vw,30px);border-radius:24px;background:var(--s);border:1.5px solid color-mix(in srgb,var(--mu) 20%,transparent);box-shadow:0 24px 44px -34px var(--vi);transition:border-color .4s,box-shadow .4s}.jn-s li.on .jn-c{border-color:color-mix(in srgb,var(--vi) 55%,transparent);box-shadow:0 24px 48px -24px color-mix(in srgb,var(--vi) 52%,transparent),0 0 0 1px color-mix(in srgb,var(--vi) 20%,transparent)}.jn-c h3{font-size:clamp(1.3rem,1.8vw,2rem);margin-bottom:6px}.jn-c p{color:var(--mu)}
 .jn-s li:nth-child(odd) .jn-c{grid-column:1;text-align:right}.jn-s li:nth-child(even) .jn-c{grid-column:3}
 @media(max-width:800px){.jn-line{left:28px}.jn-s li{grid-template-columns:56px 1fr;gap:16px}.jn-n{grid-column:1}.jn-s li .jn-c,.jn-s li:nth-child(odd) .jn-c,.jn-s li:nth-child(even) .jn-c{grid-column:2;text-align:left}.jn-line img{width:36px}}
 /* brief form */
@@ -5965,22 +5965,22 @@ nav button.btn {
 </div><div class="catalogue-marquee" id="brails" aria-label="Brand filters"></div><div class="category-rows" id="chips" aria-label="Category filters"></div>
 <div id="grid" aria-live="polite"></div><button class="btn" id="more" type="button" aria-controls="grid">View 24 more products</button></section>
 <section id="journey" class="jn"><h2 class="rv">Every gift takes flight</h2><p class="sub rv" style="--d:.08s">From a first message to a gift that lands, in four simple steps.</p><div class="jn-w" id="jnw"><div class="jn-line"><i></i><img id="jnb" alt=""></div><ol class="jn-s">
-  <li class="rv">
+  <li>
     <span class="jn-n">1</span>
     <div class="jn-c"><h3>Pick</h3><p>Browse 8000+ products, or tell us your occasion, quantity and budget. You can also chat with Aanya to share your requirement.</p></div>
     <div class="jn-media"><figure class="trust-pic" data-trust-slot="client-collaboration"><img src="assets/img/journey-client-collaboration.webp" alt="Sterling Prime consultant collaborating with corporate HR clients over sample gift boxes" loading="lazy" decoding="async"><figcaption class="trust-cap">Client collaboration in action</figcaption></figure></div>
   </li>
-  <li class="rv">
+  <li>
     <span class="jn-n">2</span>
     <div class="jn-c"><h3>Brand</h3><p>Share your logo and we apply it with the printing or branding that suits each product, then send you a mock-up.</p></div>
     <div class="jn-media"><figure class="trust-pic" data-trust-slot="behind-the-scenes-craft"><img src="assets/img/journey-behind-the-scenes.webp" alt="Print specialist inspecting custom branded corporate notebook and Pantone colour match" loading="lazy" decoding="async"><figcaption class="trust-cap">Behind-the-scenes print &amp; colour check</figcaption></figure></div>
   </li>
-  <li class="rv">
+  <li>
     <span class="jn-n">3</span>
     <div class="jn-c"><h3>Approve</h3><p>Review the mock-up and quotation, ask for changes, and confirm when you are happy.</p></div>
     <div class="jn-media"><figure class="trust-pic" data-trust-slot="03_approve"><img src="assets/img/journey-approve.webp" alt="Client reviewing custom branded corporate gift mock-up and GST quotation for final approval" loading="lazy" decoding="async"><figcaption class="trust-cap">Mock-up &amp; quotation sign-off</figcaption></figure></div>
   </li>
-  <li class="rv">
+  <li>
     <span class="jn-n">4</span>
     <div class="jn-c"><h3>Take flight</h3><p>We produce, pack and deliver pan-India, typically 10–12 days from the date of confirmation.</p></div>
     <div class="jn-media"><figure class="trust-pic" data-trust-slot="real-result-handover"><img src="assets/img/journey-handover.webp" alt="On-site delivery handover of branded corporate gift hampers to smiling client team" loading="lazy" decoding="async"><figcaption class="trust-cap">On-site handover &amp; launch delivery</figcaption></figure></div>
