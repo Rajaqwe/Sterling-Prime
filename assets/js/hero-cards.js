@@ -1,0 +1,4 @@
+(()=>{const hv=document.querySelector('#hv');if(!hv)return;const hydrateHeroCards=()=>{hv.querySelectorAll('.hc').forEach(b=>{const p=typeof findIH==='function'?findIH(+b.dataset.n):null;if(!p)return;const img=b.querySelector('img');if(img){img.onerror=()=>b.classList.add('nf');img.src=p.u;img.alt=p.n}b.title=p.n;b.onclick=()=>openP(p)})};
+if(typeof window.onCatalogReady==='function')window.onCatalogReady(hydrateHeroCards);else hydrateHeroCards();
+addEventListener('pointermove',e=>{hv.style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(2));hv.style.setProperty('--py',(e.clientY/innerHeight-.5).toFixed(2))})})();
+(()=>{if(innerWidth>768&&!matchMedia('(pointer:coarse)').matches){const s=document.createElement('script');s.defer=true;s.src='assets/chat/butterfly-dots.js';document.body.appendChild(s)}})();
