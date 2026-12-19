@@ -7346,11 +7346,10 @@ function hydrateCatalog(data){
     P=data.filter(d=>!REMOVED_PRODUCT_IMAGE_NAMES.has(String(d.image||'').split('/').pop().split(/[?#]/)[0])).map(d=>{
       const ih=d.type=='inhouse',fix=CATEGORY_FIX[d.id];
       if(fix){d.category_name=fix.name;d.category_slug=fix.slug;d.category=fix.slug;}
-      const im=window.PRODUCT_IMAGES_BY_ID&&window.PRODUCT_IMAGES_BY_ID[d.id];
       const finalSku=ih?(d.model||d.sku):(d.sku||d.model);
       const item={
-        u:d.u||(im&&im.original)||d.image||'',
-        tu:d.tu||(im&&(im.thumbnail||im.original))||d.u||d.image||'',
+        u:d.u||d.image||'',
+        tu:d.tu||d.u||d.image||'',
         n:d.name,
         c:fix?fix.name:d.category_name,
         b:d.brand,

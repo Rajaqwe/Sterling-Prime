@@ -71,8 +71,6 @@ jobs:
               "_headers",
               "catalog_data.js",
               "product_descriptions.js",
-              "product_images.js",
-              "product_images.json",
           ]
           for name in required:
               src = Path(name)
@@ -88,7 +86,7 @@ jobs:
 
           # Collect only referenced product images (thumbs & full) so we stay below Cloudflare's 20,000-file limit.
           refs = set()
-          for name in ("index.html", "catalog_data.js", "product_images.js", "product_images.json"):
+          for name in ("index.html", "catalog_data.js"):
               text = Path(name).read_text(encoding="utf-8", errors="ignore")
               for m in re.findall(r"""products/(?:full|thumbs)/[^"'\r\n<>?\\|]+""", text):
                   refs.add(unquote(m).lstrip("./"))
