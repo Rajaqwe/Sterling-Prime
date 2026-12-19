@@ -3355,21 +3355,31 @@ nav button.btn {
    WORLD'S TOP 0.1% BESPOKE CONTACT CONCIERGE MODAL (#spContactModal)
    ===================================================================== */
 #spContactModal {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  animation: none;
+}
+#spContactModal::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#spContactModal[open] {
   position: fixed;
   inset: 0;
   z-index: 105;
   display: grid;
   place-items: center;
   padding: clamp(12px, 2.6vw, 28px);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.36s cubic-bezier(.22,1,.36,1), visibility 0.36s;
-}
-#spContactModal.is-open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
 }
 .spc-backdrop {
   position: absolute;
@@ -3394,13 +3404,19 @@ nav button.btn {
     0 42px 100px -22px rgba(10, 4, 34, 0.68),
     0 0 0 1px rgba(255, 255, 255, 0.82) inset;
   overflow: hidden;
-  transform: perspective(1200px) translate3d(0, 32px, 0) rotateX(6deg) scale(0.94);
-  opacity: 0;
-  transition: transform 0.56s cubic-bezier(.16, 1, .3, 1), opacity 0.38s ease;
-}
-#spContactModal.is-open .spc-card {
   transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
   opacity: 1;
+  transition: transform 0.56s cubic-bezier(.16, 1, .3, 1), opacity 0.38s ease;
+}
+#spContactModal[open] .spc-card {
+  transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  opacity: 1;
+}
+@starting-style {
+  #spContactModal[open] .spc-card {
+    transform: perspective(1200px) translate3d(0, 32px, 0) rotateX(6deg) scale(0.94);
+    opacity: 0;
+  }
 }
 /* Shimmering Luminous Prism Outer Rim */
 .spc-card::before {
@@ -3545,24 +3561,30 @@ nav button.btn {
   gap: 16px;
 }
 .spc-stagger {
-  opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
   transition: opacity 0.45s cubic-bezier(.22,1,.36,1), transform 0.52s cubic-bezier(.22,1,.36,1);
 }
-#spContactModal.is-open .spc-stagger {
+#spContactModal[open] .spc-stagger {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
+@starting-style {
+  #spContactModal[open] .spc-stagger {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
 @supports (animation-delay: calc(sibling-index() * 0.1s)) {
-  #spContactModal.is-open .spc-stagger { transition-delay: calc(0.01s + sibling-index() * 0.05s); }
+  #spContactModal[open] .spc-stagger { transition-delay: calc(0.01s + sibling-index() * 0.05s); }
 }
 @supports not (animation-delay: calc(sibling-index() * 0.1s)) {
-  #spContactModal.is-open .spc-stagger:nth-child(1) { transition-delay: 0.06s; }
-  #spContactModal.is-open .spc-stagger:nth-child(2) { transition-delay: 0.11s; }
-  #spContactModal.is-open .spc-stagger:nth-child(3) { transition-delay: 0.16s; }
-  #spContactModal.is-open .spc-stagger:nth-child(4) { transition-delay: 0.21s; }
-  #spContactModal.is-open .spc-stagger:nth-child(5) { transition-delay: 0.26s; }
-  #spContactModal.is-open .spc-stagger:nth-child(6) { transition-delay: 0.31s; }
+  #spContactModal[open] .spc-stagger:nth-child(1) { transition-delay: 0.06s; }
+  #spContactModal[open] .spc-stagger:nth-child(2) { transition-delay: 0.11s; }
+  #spContactModal[open] .spc-stagger:nth-child(3) { transition-delay: 0.16s; }
+  #spContactModal[open] .spc-stagger:nth-child(4) { transition-delay: 0.21s; }
+  #spContactModal[open] .spc-stagger:nth-child(5) { transition-delay: 0.26s; }
+  #spContactModal[open] .spc-stagger:nth-child(6) { transition-delay: 0.31s; }
 }
 
 /* Input Grid */
@@ -3640,6 +3662,15 @@ nav button.btn {
   border-color: #ef4444;
   box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.14);
   animation: spcShake 0.34s ease;
+}
+.spc-field-err {
+  display: none;
+  color: #b91c1c;
+  font: 600 0.76rem/1.3 'Plus Jakarta Sans', system-ui, sans-serif;
+  padding-left: 2px;
+}
+.spc-field.is-err .spc-field-err {
+  display: block;
 }
 @keyframes spcShake {
   0%, 100% { transform: translateX(0); }
@@ -3792,7 +3823,7 @@ nav button.btn {
 }
 
 @media (max-width: 680px) {
-  #spContactModal {
+  #spContactModal[open] {
     padding: 0;
     align-items: end;
   }
@@ -3800,10 +3831,14 @@ nav button.btn {
     width: 100%;
     max-height: 92dvh;
     border-radius: 26px 26px 0 0;
-    transform: translate3d(0, 60px, 0);
   }
-  #spContactModal.is-open .spc-card {
+  #spContactModal[open] .spc-card {
     transform: translate3d(0, 0, 0);
+  }
+  @starting-style {
+    #spContactModal[open] .spc-card {
+      transform: translate3d(0, 60px, 0);
+    }
   }
   .spc-grid,
   .spc-two-chips {
@@ -7713,7 +7748,7 @@ tzT=setTimeout(showTz,1200);
 </aside>
 
 <!-- Bespoke Contact Concierge Modal -->
-<div id="spContactModal" role="dialog" aria-modal="true" aria-labelledby="spcTitle" aria-hidden="true">
+<dialog id="spContactModal" aria-labelledby="spcTitle">
   <div class="spc-backdrop" id="spcBackdrop"></div>
   <div class="spc-card" id="spcCard">
     <div class="spc-head">
@@ -7737,6 +7772,7 @@ tzT=setTimeout(showTz,1200);
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             <input id="spcName" name="name" type="text" placeholder="Full name" autocomplete="name" required>
           </div>
+          <span class="spc-field-err" id="spcNameErr"></span>
         </div>
         <div class="spc-field" data-f="company">
           <label for="spcCompany">Company / Brand <em>*</em></label>
@@ -7744,6 +7780,7 @@ tzT=setTimeout(showTz,1200);
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M9 13h.01M15 9h.01M15 13h.01"/></svg>
             <input id="spcCompany" name="company" type="text" placeholder="Company name" autocomplete="organization" required>
           </div>
+          <span class="spc-field-err" id="spcCompanyErr"></span>
         </div>
         <div class="spc-field" data-f="phone">
           <label for="spcPhone">Phone / WhatsApp <em>*</em></label>
@@ -7751,6 +7788,7 @@ tzT=setTimeout(showTz,1200);
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
             <input id="spcPhone" name="phone" type="tel" inputmode="tel" placeholder="+91 98XXX XXXXX" autocomplete="tel" required>
           </div>
+          <span class="spc-field-err" id="spcPhoneErr"></span>
         </div>
         <div class="spc-field" data-f="email">
           <label for="spcEmail">Work Email</label>
@@ -7758,40 +7796,41 @@ tzT=setTimeout(showTz,1200);
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
             <input id="spcEmail" name="email" type="email" placeholder="you@company.com" autocomplete="email">
           </div>
+          <span class="spc-field-err" id="spcEmailErr"></span>
         </div>
       </div>
 
       <div class="spc-stagger">
-        <span class="spc-group-lbl">Occasion / Requirement</span>
-        <div class="spc-chips" data-chip-group="occasion">
-          <button type="button" class="spc-chip on" data-val="Festive / Diwali">Festive / Diwali</button>
-          <button type="button" class="spc-chip" data-val="Employee Onboarding">Employee Onboarding</button>
-          <button type="button" class="spc-chip" data-val="Client Appreciation">Client Appreciation</button>
-          <button type="button" class="spc-chip" data-val="Pharma / Healthcare">Pharma / Healthcare</button>
-          <button type="button" class="spc-chip" data-val="Events & Awards">Events &amp; Awards</button>
-          <button type="button" class="spc-chip" data-val="Custom Merchandise">Custom Merchandise</button>
+        <span class="spc-group-lbl" id="spcOccasionLbl">Occasion / Requirement</span>
+        <div class="spc-chips" data-chip-group="occasion" role="group" aria-labelledby="spcOccasionLbl">
+          <button type="button" class="spc-chip on" data-val="Festive / Diwali" aria-pressed="true">Festive / Diwali</button>
+          <button type="button" class="spc-chip" data-val="Employee Onboarding" aria-pressed="false">Employee Onboarding</button>
+          <button type="button" class="spc-chip" data-val="Client Appreciation" aria-pressed="false">Client Appreciation</button>
+          <button type="button" class="spc-chip" data-val="Pharma / Healthcare" aria-pressed="false">Pharma / Healthcare</button>
+          <button type="button" class="spc-chip" data-val="Events & Awards" aria-pressed="false">Events &amp; Awards</button>
+          <button type="button" class="spc-chip" data-val="Custom Merchandise" aria-pressed="false">Custom Merchandise</button>
         </div>
       </div>
 
       <div class="spc-two-chips spc-stagger">
         <div>
-          <span class="spc-group-lbl">Quantity</span>
-          <div class="spc-chips" data-chip-group="quantity">
-            <button type="button" class="spc-chip" data-val="30 – 50">30–50</button>
-            <button type="button" class="spc-chip on" data-val="50 – 100">50–100</button>
-            <button type="button" class="spc-chip" data-val="100 – 250">100–250</button>
-            <button type="button" class="spc-chip" data-val="250 – 500">250–500</button>
-            <button type="button" class="spc-chip" data-val="500+">500+</button>
+          <span class="spc-group-lbl" id="spcQuantityLbl">Quantity</span>
+          <div class="spc-chips" data-chip-group="quantity" role="group" aria-labelledby="spcQuantityLbl">
+            <button type="button" class="spc-chip" data-val="30 – 50" aria-pressed="false">30–50</button>
+            <button type="button" class="spc-chip on" data-val="50 – 100" aria-pressed="true">50–100</button>
+            <button type="button" class="spc-chip" data-val="100 – 250" aria-pressed="false">100–250</button>
+            <button type="button" class="spc-chip" data-val="250 – 500" aria-pressed="false">250–500</button>
+            <button type="button" class="spc-chip" data-val="500+" aria-pressed="false">500+</button>
           </div>
         </div>
         <div>
-          <span class="spc-group-lbl">Budget per Gift</span>
-          <div class="spc-chips" data-chip-group="budget">
-            <button type="button" class="spc-chip" data-val="Under ₹250">Under ₹250</button>
-            <button type="button" class="spc-chip on" data-val="₹250 – ₹500">₹250–₹500</button>
-            <button type="button" class="spc-chip" data-val="₹500 – ₹1,000">₹500–₹1k</button>
-            <button type="button" class="spc-chip" data-val="₹1,000 – ₹2,500">₹1k–₹2.5k</button>
-            <button type="button" class="spc-chip" data-val="₹2,500+">₹2.5k+</button>
+          <span class="spc-group-lbl" id="spcBudgetLbl">Budget per Gift</span>
+          <div class="spc-chips" data-chip-group="budget" role="group" aria-labelledby="spcBudgetLbl">
+            <button type="button" class="spc-chip" data-val="Under ₹250" aria-pressed="false">Under ₹250</button>
+            <button type="button" class="spc-chip on" data-val="₹250 – ₹500" aria-pressed="true">₹250–₹500</button>
+            <button type="button" class="spc-chip" data-val="₹500 – ₹1,000" aria-pressed="false">₹500–₹1k</button>
+            <button type="button" class="spc-chip" data-val="₹1,000 – ₹2,500" aria-pressed="false">₹1k–₹2.5k</button>
+            <button type="button" class="spc-chip" data-val="₹2,500+" aria-pressed="false">₹2.5k+</button>
           </div>
         </div>
       </div>
@@ -7816,7 +7855,7 @@ tzT=setTimeout(showTz,1200);
       </div>
     </form>
   </div>
-</div>
+</dialog>
 
 <script id="sp-quicknav-script">
 (() => {
@@ -8670,11 +8709,63 @@ tzT=setTimeout(showTz,1200);
     budget:   '₹250 – ₹500'
   };
 
+  const FIELD_ERRORS = {
+    spcName:    { errId: 'spcNameErr',    label: 'Your Name' },
+    spcCompany: { errId: 'spcCompanyErr', label: 'Company / Brand' },
+    spcPhone:   { errId: 'spcPhoneErr',   label: 'Phone / WhatsApp' },
+    spcEmail:   { errId: 'spcEmailErr',   label: 'Work Email' }
+  };
+
+  function setFieldError(inputEl, message) {
+    if (!inputEl) return;
+    const meta = FIELD_ERRORS[inputEl.id];
+    inputEl.closest('.spc-field')?.classList.add('is-err');
+    inputEl.setAttribute('aria-invalid', 'true');
+    if (meta) {
+      inputEl.setAttribute('aria-describedby', meta.errId);
+      const errEl = document.getElementById(meta.errId);
+      if (errEl) errEl.textContent = message;
+    }
+  }
+
+  function clearFieldError(inputEl) {
+    if (!inputEl) return;
+    const meta = FIELD_ERRORS[inputEl.id];
+    inputEl.closest('.spc-field')?.classList.remove('is-err');
+    inputEl.removeAttribute('aria-invalid');
+    inputEl.removeAttribute('aria-describedby');
+    if (meta) {
+      const errEl = document.getElementById(meta.errId);
+      if (errEl) errEl.textContent = '';
+    }
+  }
+
+  function clearAllFormErrors() {
+    if (!cForm) return;
+    Object.keys(FIELD_ERRORS).forEach(id => clearFieldError(document.getElementById(id)));
+    cForm.querySelectorAll('.is-err').forEach(el => el.classList.remove('is-err'));
+    if (cErr) {
+      cErr.textContent = '';
+      cErr.classList.remove('show');
+    }
+  }
+
+  function selectChip(group, chip) {
+    if (!group || !chip) return;
+    const key = group.dataset.chipGroup;
+    group.querySelectorAll('.spc-chip').forEach(c => {
+      const active = c === chip;
+      c.classList.toggle('on', active);
+      c.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if (key) chipState[key] = chip.dataset.val || chip.textContent.trim();
+  }
+
   function syncOverlayVisibility() {
     const chatOpen = document.getElementById('box')?.classList.contains('open');
     const drawerOpen = document.getElementById('slDrawer')?.classList.contains('open');
     const dlgOpen = document.getElementById('dlg')?.open || document.getElementById('sampleDlg')?.open;
-    const contactOpen = cModal?.classList.contains('is-open');
+    const contactOpen = !!cModal?.open;
     rail.classList.toggle('is-hidden', !!(chatOpen || drawerOpen || dlgOpen || contactOpen));
   }
 
@@ -8683,9 +8774,10 @@ tzT=setTimeout(showTz,1200);
   function openContactModal(prefill) {
     if (!cModal) return;
     closeNavMenu(false);
-    lastFocus = document.activeElement;
-    cErr.classList.remove('show');
-    cForm.querySelectorAll('.is-err').forEach(el => el.classList.remove('is-err'));
+    if (!cModal.open) {
+      lastFocus = document.activeElement;
+    }
+    clearAllFormErrors();
     if (prefill && typeof prefill === 'object') {
       if (prefill.notes) {
         const nEl = document.getElementById('spcNotes');
@@ -8698,48 +8790,55 @@ tzT=setTimeout(showTz,1200);
         const match = [...grp.querySelectorAll('.spc-chip')].find(
           c => (c.dataset.val || '').toLowerCase() === String(prefill[k]).toLowerCase()
         );
-        if (match) {
-          grp.querySelectorAll('.spc-chip').forEach(c => c.classList.remove('on'));
-          match.classList.add('on');
-          chipState[k] = match.dataset.val || match.textContent.trim();
-        }
+        if (match) selectChip(grp, match);
       });
     }
-    cModal.classList.add('is-open');
-    cModal.setAttribute('aria-hidden', 'false');
+    if (!cModal.open) {
+      cModal.showModal();
+    }
     document.documentElement.classList.add('spc-lock');
     playTone('click', 3);
     syncOverlayVisibility();
-    setTimeout(() => document.getElementById('spcName')?.focus(), 140);
+    document.getElementById('spcName')?.focus();
   }
   window.openSterlingContact = openContactModal;
 
-  function closeContactModal() {
-    if (!cModal || !cModal.classList.contains('is-open')) return;
-    cModal.classList.remove('is-open');
-    cModal.setAttribute('aria-hidden', 'true');
+  function handleContactModalClose() {
     document.documentElement.classList.remove('spc-lock');
     syncOverlayVisibility();
-    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    if (lastFocus && typeof lastFocus.focus === 'function') {
+      const target = lastFocus;
+      lastFocus = null;
+      target.focus();
+    }
+  }
+
+  function closeContactModal() {
+    if (!cModal || !cModal.open) return;
+    cModal.close();
   }
 
   if (navBtn) navBtn.addEventListener('click', openContactModal);
   if (cClose) cClose.addEventListener('click', closeContactModal);
   if (cBackdrop) cBackdrop.addEventListener('click', closeContactModal);
-  addEventListener('keydown', e => {
-    if (e.key === 'Escape' && cModal?.classList.contains('is-open')) closeContactModal();
-  });
+  if (cModal) {
+    cModal.addEventListener('click', e => {
+      if (e.target === cModal) closeContactModal();
+    });
+    cModal.addEventListener('cancel', () => {
+      document.documentElement.classList.remove('spc-lock');
+      syncOverlayVisibility();
+    });
+    cModal.addEventListener('close', handleContactModalClose);
+  }
 
   // Interactive chip selectors
   if (cForm) {
     cForm.querySelectorAll('.spc-chips').forEach(group => {
-      const key = group.dataset.chipGroup;
       group.addEventListener('click', e => {
         const chip = e.target.closest('.spc-chip');
         if (!chip) return;
-        group.querySelectorAll('.spc-chip').forEach(c => c.classList.remove('on'));
-        chip.classList.add('on');
-        chipState[key] = chip.dataset.val || chip.textContent.trim();
+        selectChip(group, chip);
         playTone('tick', 4);
       });
     });
@@ -8747,7 +8846,8 @@ tzT=setTimeout(showTz,1200);
     // Clear field error on typing
     cForm.querySelectorAll('input, textarea').forEach(el => {
       el.addEventListener('input', () => {
-        el.closest('.spc-field')?.classList.remove('is-err');
+        clearFieldError(el);
+        cErr.textContent = '';
         cErr.classList.remove('show');
       });
     });
@@ -8792,30 +8892,40 @@ tzT=setTimeout(showTz,1200);
   if (cForm) {
     cForm.addEventListener('submit', e => {
       e.preventDefault();
-      cForm.querySelectorAll('.is-err').forEach(el => el.classList.remove('is-err'));
-      cErr.classList.remove('show');
+      clearAllFormErrors();
 
       const nameEl    = document.getElementById('spcName');
       const companyEl = document.getElementById('spcCompany');
       const phoneEl   = document.getElementById('spcPhone');
       const emailEl   = document.getElementById('spcEmail');
 
-      const missing = [];
-      if (!nameEl.value.trim()) { nameEl.closest('.spc-field').classList.add('is-err'); missing.push(nameEl); }
-      if (!companyEl.value.trim()) { companyEl.closest('.spc-field').classList.add('is-err'); missing.push(companyEl); }
+      const invalid = [];
+      if (!nameEl.value.trim()) {
+        setFieldError(nameEl, 'Please enter your name.');
+        invalid.push({ el: nameEl, label: FIELD_ERRORS.spcName.label });
+      }
+      if (!companyEl.value.trim()) {
+        setFieldError(companyEl, 'Please enter your company or brand name.');
+        invalid.push({ el: companyEl, label: FIELD_ERRORS.spcCompany.label });
+      }
       const digits = phoneEl.value.replace(/\D/g, '');
-      if (digits.length < 10) { phoneEl.closest('.spc-field').classList.add('is-err'); missing.push(phoneEl); }
+      if (!phoneEl.value.trim()) {
+        setFieldError(phoneEl, 'Please enter your phone or WhatsApp number.');
+        invalid.push({ el: phoneEl, label: FIELD_ERRORS.spcPhone.label });
+      } else if (digits.length < 10) {
+        setFieldError(phoneEl, 'Please enter a valid 10-digit phone / WhatsApp number.');
+        invalid.push({ el: phoneEl, label: FIELD_ERRORS.spcPhone.label });
+      }
       if (emailEl.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailEl.value.trim())) {
-        emailEl.closest('.spc-field').classList.add('is-err');
-        missing.push(emailEl);
+        setFieldError(emailEl, 'Please enter a valid work email address.');
+        invalid.push({ el: emailEl, label: FIELD_ERRORS.spcEmail.label });
       }
 
-      if (missing.length) {
-        cErr.textContent = digits.length < 10 && phoneEl.value.trim()
-          ? 'Please enter a valid 10-digit phone / WhatsApp number.'
-          : 'Please complete the highlighted fields before sending.';
+      if (invalid.length) {
+        const names = invalid.map(item => item.label).join(', ');
+        cErr.textContent = `Please fix the following ${invalid.length === 1 ? 'field' : 'fields'}: ${names}.`;
         cErr.classList.add('show');
-        missing[0].focus();
+        invalid[0].el.focus();
         return;
       }
 
@@ -8835,13 +8945,14 @@ tzT=setTimeout(showTz,1200);
         cSendBtn.classList.remove('is-sent');
         cSendLbl.textContent = 'Send Enquiry on WhatsApp';
         cForm.reset();
+        clearAllFormErrors();
         closeContactModal();
       }, 900);
     });
   }
 
   if ('MutationObserver' in window) {
-    ['box', 'slDrawer', 'dlg', 'sampleDlg'].forEach(id => {
+    ['box', 'slDrawer', 'dlg', 'sampleDlg', 'spContactModal'].forEach(id => {
       const el = document.getElementById(id);
       if (el) new MutationObserver(syncOverlayVisibility).observe(el, { attributes: true, attributeFilter: ['class', 'open'] });
     });
