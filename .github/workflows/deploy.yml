@@ -49,6 +49,11 @@ jobs:
           path.write_text(html, encoding="utf-8")
           PY
 
+      - name: Validate Cloudflare Pages Function
+        run: |
+          test -f functions/api/enquiry.js
+          node --check functions/api/enquiry.js
+
       - name: Prepare Cloudflare Pages output
         shell: bash
         run: |
@@ -66,6 +71,8 @@ jobs:
           out.mkdir()
 
           # Copy the website files.
+          # Note: Keep functions/ at the repository root (do not copy into .cloudflare-pages)
+          # so Wrangler compiles functions/api/enquiry.js as a Cloudflare Pages Function.
           required = [
               "index.html",
               "_headers",

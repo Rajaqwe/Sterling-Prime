@@ -2673,13 +2673,33 @@ dialog#dgImgDlg .dg-full-close svg {
 .skip-link{position:absolute;left:-9999px;top:8px;z-index:999;background:#1b1438;color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;font-size:.9rem}
 .skip-link:focus{left:16px}
 .sl-it small{display:block;margin-top:2px}
-#bf.bf{grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;align-content:center;gap:18px;padding:clamp(24px,2.8vw,38px)}
+#bf.bf{grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;align-content:center;gap:16px;padding:clamp(24px,2.8vw,38px)}
 #bf.bf label{min-width:0}
 #bf.bf input,#bf.bf select{width:100%;min-width:0}
 #bf.bf .btn{margin-top:6px}
-@media(max-width:900px){#bf.bf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1024px){#bf.bf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){#bf.bf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){#bf.bf{grid-template-columns:1fr}}
 @media(max-width:768px){#dust,#cur{display:none!important}}
+/* Serverless RFQ capture confirmation & fallback UI */
+.sp-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.sp-enq-slot{width:100%}
+#bf .sp-enq-slot{grid-column:1/-1}
+.sp-enq-panel{margin-top:12px;padding:14px 16px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--vi) 24%,transparent);background:color-mix(in srgb,var(--bg) 92%,#fff);color:var(--tx);text-align:left;font-size:.88rem;line-height:1.48;box-shadow:0 12px 28px -20px rgba(27,20,56,.35)}
+.sp-enq-panel.is-ok{border-color:#15803d;background:#f0fdf4;color:#14532d}
+.sp-enq-panel.is-err{border-color:#dc2626;background:#fef2f2;color:#7f1d1d}
+.sp-enq-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-weight:800;font-size:.92rem}
+.sp-enq-ref{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:#14532d;color:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;letter-spacing:.03em}
+.sp-enq-msg{margin:0 0 10px;font-size:.84rem;opacity:.94}
+.sp-enq-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sp-enq-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:10px;border:1.5px solid currentColor;background:transparent;color:inherit;font:700 .8rem/1.1 inherit;cursor:pointer;text-decoration:none;transition:opacity .15s,transform .15s}
+.sp-enq-btn:hover{opacity:.86;transform:translateY(-1px)}
+.sp-enq-btn-pri{background:#1b1438;border-color:#1b1438;color:#fff}
+.sp-enq-btn-wa{background:#15803d;border-color:#15803d;color:#fff}
+.sp-enq-panel.sp-enq-compact{margin-top:8px;padding:10px 12px;border-radius:12px;font-size:.8rem}
+.sp-enq-panel.sp-enq-compact .sp-enq-acts{flex-direction:column;align-items:stretch}
+.sp-enq-panel.sp-enq-compact .sp-enq-btn{width:100%;padding:7px 10px;font-size:.78rem}
+.sp-field-err{border-color:#dc2626!important;box-shadow:0 0 0 3px rgba(220,38,38,.14)!important}
 </style>
 
 
@@ -6081,8 +6101,8 @@ nav button.btn {
     </div>
   </div>
 </section>
-<section class="cta brief" id="brief"><h2 class="rv">Plan your gifting in 30 seconds</h2><p class="sub rv" style="--d:.08s;margin-inline:auto">Share the basics and we will reply on WhatsApp with options, mock-ups and a quote.</p>
-<form id="bf" class="bf rv" style="--d:.15s"><label>Company<input name="c" placeholder="Your company name" autocomplete="organization"></label><label>Occasion<select name="o"><option>Festive / Diwali</option><option>Employee onboarding</option><option>Client appreciation</option><option>Awards &amp; recognition</option><option>Events &amp; conferences</option><option>Healthcare / pharma</option><option>Other</option></select></label><label>Quantity<select name="q"><option>30 - 50</option><option>50 - 100</option><option>101 - 250</option><option>251 - 500</option><option>500+</option></select></label><label>Budget per gift<select name="b"><option>Under Rs 250</option><option>Under Rs 500</option><option>Under Rs 1000</option><option>Under Rs 2000</option><option>Under Rs 5000</option></select></label><button class="btn" type="submit">Get my gift plan on WhatsApp</button></form>
+<section class="cta brief" id="brief"><h2 class="rv">Plan your gifting in 30 seconds</h2><p class="sub rv" style="--d:.08s;margin-inline:auto">Share the basics to receive an instant RFQ reference ID, email confirmation, and curated options with quotes.</p>
+<form id="bf" class="bf rv" style="--d:.15s" novalidate><label>Company<input name="c" placeholder="Your company name" autocomplete="organization"></label><label>Work Email or Phone *<input name="contact" type="text" placeholder="you@company.com or +91 98XXX XXXXX" autocomplete="email" required></label><label>Occasion<select name="o"><option>Festive / Diwali</option><option>Employee onboarding</option><option>Client appreciation</option><option>Awards &amp; recognition</option><option>Events &amp; conferences</option><option>Healthcare / pharma</option><option>Other</option></select></label><label>Quantity<select name="q"><option>30 - 50</option><option>50 - 100</option><option>101 - 250</option><option>251 - 500</option><option>500+</option></select></label><label>Budget per gift<select name="b"><option>Under Rs 250</option><option>Under Rs 500</option><option>Under Rs 1000</option><option>Under Rs 2000</option><option>Under Rs 5000</option></select></label><input class="sp-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" id="bfSubmit" type="submit">Get My Gift Plan</button><div id="bfStatus" class="sp-enq-slot" aria-live="polite"></div></form>
 <p class="sub" style="margin:18px auto 0;text-align:center">Prefer catalogues? <a class="lnk" href="https://wa.me/919054935136?text=HELLO" target="_blank" rel="noopener">Request PDF catalogues on WhatsApp</a> or <a class="lnk" href="mailto:info@mysterling.in?subject=Request%20for%20Corporate%20Gifting%20Catalogues&body=Hi%20Sterling%20Prime%20Team%2C%0A%0APlease%20share%20your%20B2B%20Corporate%20Gifting%20Catalogues%20and%20bulk%20quotation%20guidelines.%0A%0AThank%20you!">email us</a>.</p></section>
 <section id="about" class="ab"><div class="ab-bg" aria-hidden="true"><i></i><i></i><i></i><img class="abf" style="left:8%;top:18%" alt=""><img class="abf" style="right:10%;top:55%;animation-delay:-3s;width:34px" alt=""><img class="abf" style="left:46%;bottom:8%;animation-delay:-6s;width:28px" alt=""></div>
 <span class="eyb rv"><img alt="">Our story</span>
@@ -6377,10 +6397,13 @@ nav button.btn {
         <label>Company<input name="company" type="text" placeholder="Company name" autocomplete="organization" required></label>
         <label>Mobile Number<input name="mobile" type="tel" placeholder="Mobile number" autocomplete="tel" inputmode="tel" pattern="[0-9+() -]{8,18}" required></label>
         <label>Quantity<input name="quantity" type="number" min="1" step="1" placeholder="Required quantity" required></label>
+        <label class="sample-span">Work Email (optional, for instant confirmation)<input name="email" type="email" placeholder="you@company.com" autocomplete="email"></label>
         <label class="sample-span">Delivery Address<textarea name="address" rows="3" placeholder="Full delivery address with PIN code" autocomplete="street-address" required></textarea></label>
       </div>
-      <button class="btn sample-submit" type="submit">Send Sample Request on WhatsApp <span aria-hidden="true">→</span></button>
-      <p class="sample-help">Your request will open in WhatsApp for you to review and send to Sterling Prime.</p>
+      <input class="sp-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn sample-submit" id="sampleSubmit" type="submit">Submit Sample Request <span aria-hidden="true">→</span></button>
+      <p class="sample-help">We log your sample request with an RFQ reference ID and email a confirmation copy if you share your work email.</p>
+      <div id="sampleStatus" class="sp-enq-slot" aria-live="polite"></div>
     </form>
   </div>
 </dialog>
@@ -6391,8 +6414,11 @@ nav button.btn {
 <div class="sl-dh"><h2 id="slH">Your shortlist</h2><span class="sl-n" id="slN"></span><span class="sl-sp"></span><button class="sl-x" id="slX" type="button" aria-label="Close shortlist">×</button></div>
 <div class="sl-list" id="slList"></div>
 <div class="sl-ft"><div class="sl-row"><input id="slCo" placeholder="Company name" autocomplete="organization" aria-label="Company name"><select id="slOc" aria-label="Occasion"><option value="">Occasion (optional)</option><option>Festive / Diwali</option><option>Employee onboarding</option><option>Client appreciation</option><option>Awards &amp; recognition</option><option>Events &amp; conferences</option><option>Healthcare / pharma</option><option>Other</option></select></div>
+<input id="slContact" type="text" placeholder="Work email or phone *" autocomplete="email" aria-label="Work email or phone">
+<input class="sp-hp" id="slWebsite" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <details class="sl-det"><summary>Preview the message</summary><pre id="slMsg"></pre></details>
-<a class="btn" id="slSend" target="_blank" rel="noopener" href="#">Send on WhatsApp</a>
+<button class="btn" id="slSend" type="button">Request Shortlist Quote</button>
+<div id="slStatus" class="sp-enq-slot" aria-live="polite"></div>
 <div class="sl-links"><button class="sl-lnk" id="slCopy" type="button">Copy message</button><button class="sl-lnk" id="slClear" type="button">Clear all</button></div></div></aside>
 <div class="sl-sr" id="slLive" aria-live="polite"></div>
 <div id="cbw"><button id="fab" aria-label="Open chat"><img loading="lazy" decoding="async" src="assets/chat/aanya-profile.jpg" alt="Aanya" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://mysterling.in/assets/chat/aanya-profile.jpg'}else{this.style.display='none'}"></button>
@@ -6404,14 +6430,139 @@ nav button.btn {
 </div></div>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script>
-/* Butterfly shortlist: add products, a butterfly flies to the tray, the list goes to WhatsApp as a quote request */
+/* Shared serverless RFQ capture helper for all 5 conversion surfaces */
+window.SPEnquiry = (function(){
+  const WA_NUM = '919054935136';
+  const SALES_EMAIL = 'info@mysterling.in';
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function esc(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function isEmail(v){return EMAIL_RE.test(String(v||'').trim())}
+  function isPhone(v){return String(v||'').replace(/\D/g,'').length>=10}
+  function parseContact(raw){
+    const v=String(raw||'').trim();
+    if(!v)return {email:'',mobile:'',valid:false};
+    if(isEmail(v))return {email:v,mobile:'',valid:true};
+    if(isPhone(v))return {email:'',mobile:v,valid:true};
+    return {email:'',mobile:'',valid:false};
+  }
+  async function copyText(text){
+    try{
+      await navigator.clipboard.writeText(text);
+      return true;
+    }catch(_){
+      const ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      let ok=false;
+      try{ok=document.execCommand('copy')}catch(__){}
+      ta.remove();
+      return ok;
+    }
+  }
+  function waUrl(text){return 'https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(text)}
+  function mailtoUrl(subject,body){return 'mailto:'+SALES_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)}
+
+  async function submit(payload){
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(()=>ctrl.abort(), 15000) : null;
+    try{
+      const res = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.assign({}, payload, { pageUrl: location.href })),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      const data = await res.json().catch(()=>({}));
+      if(res.ok && data && data.ok && data.ref){
+        return {
+          ok: true,
+          ref: data.ref,
+          emailConfirmationSent: Boolean(data.emailConfirmationSent),
+          channels: data.channels || [],
+          status: res.status
+        };
+      }
+      return {
+        ok: false,
+        status: res.status,
+        error: (data && data.error) || 'Unable to reach our enquiry desk right now.'
+      };
+    }catch(_){
+      return {
+        ok: false,
+        status: 0,
+        error: 'Network timeout or connection issue. Your details are still safely preserved below.'
+      };
+    }finally{
+      if(timer)clearTimeout(timer);
+    }
+  }
+
+  function renderSuccess(container, opts){
+    if(!container)return;
+    const ref = opts.ref || '';
+    const waText = (opts.waText || '') + (ref ? '\n\nRFQ Reference: ' + ref : '');
+    const emailMsg = opts.emailConfirmationSent && opts.buyerEmail
+      ? 'A confirmation email with your summary has been sent to ' + opts.buyerEmail + '.'
+      : (opts.buyerEmail
+          ? 'Our gifting desk has received your enquiry and will follow up at ' + opts.buyerEmail + ' shortly.'
+          : 'Our Mumbai gifting desk has logged your enquiry and will respond within 30 minutes during business hours.');
+    const compact = opts.compact ? ' sp-enq-compact' : '';
+    container.innerHTML =
+      '<div class="sp-enq-panel is-ok'+compact+'" role="status">' +
+        '<div class="sp-enq-head"><span>Enquiry Received</span><span class="sp-enq-ref" data-ref="'+esc(ref)+'">Ref: '+esc(ref)+'</span></div>' +
+        '<p class="sp-enq-msg">'+esc(emailMsg)+'</p>' +
+        '<div class="sp-enq-acts">' +
+          '<a class="sp-enq-btn sp-enq-btn-wa" href="'+esc(waUrl(waText))+'" target="_blank" rel="noopener noreferrer">Continue on WhatsApp (Optional)</a>' +
+          '<button type="button" class="sp-enq-btn" data-act="copy-ref">Copy Ref ID</button>' +
+          (opts.onReset ? '<button type="button" class="sp-enq-btn" data-act="reset">'+esc(opts.resetLabel||'Start New Enquiry')+'</button>' : '') +
+          (opts.onDone ? '<button type="button" class="sp-enq-btn sp-enq-btn-pri" data-act="done">'+esc(opts.doneLabel||'Done & Close')+'</button>' : '') +
+        '</div>' +
+      '</div>';
+    const copyBtn = container.querySelector('[data-act="copy-ref"]');
+    if(copyBtn)copyBtn.onclick=async()=>{await copyText(ref);copyBtn.textContent='Ref Copied ✓';setTimeout(()=>{copyBtn.textContent='Copy Ref ID'},1600)};
+    const resetBtn = container.querySelector('[data-act="reset"]');
+    if(resetBtn && opts.onReset)resetBtn.onclick=()=>opts.onReset();
+    const doneBtn = container.querySelector('[data-act="done"]');
+    if(doneBtn && opts.onDone)doneBtn.onclick=()=>opts.onDone();
+    try{container.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(_){}
+  }
+
+  function renderError(container, opts){
+    if(!container)return;
+    const compact = opts.compact ? ' sp-enq-compact' : '';
+    const subject = opts.mailSubject || 'Sterling Prime Corporate Gifting Enquiry';
+    const body = opts.briefText || '';
+    container.innerHTML =
+      '<div class="sp-enq-panel is-err'+compact+'" role="alert">' +
+        '<div class="sp-enq-head"><span>Could not submit right now</span></div>' +
+        '<p class="sp-enq-msg">'+esc(opts.error || 'Temporary connection issue.')+' All your entered details have been preserved.</p>' +
+        '<div class="sp-enq-acts">' +
+          (opts.onRetry ? '<button type="button" class="sp-enq-btn sp-enq-btn-pri" data-act="retry">Retry Submission</button>' : '') +
+          '<a class="sp-enq-btn" href="'+esc(mailtoUrl(subject, body))+'">Email info@mysterling.in</a>' +
+          '<button type="button" class="sp-enq-btn" data-act="copy-brief">Copy Brief</button>' +
+          (opts.briefText ? '<a class="sp-enq-btn" href="'+esc(waUrl(body))+'" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>' : '') +
+        '</div>' +
+      '</div>';
+    const retryBtn = container.querySelector('[data-act="retry"]');
+    if(retryBtn && opts.onRetry)retryBtn.onclick=()=>opts.onRetry();
+    const copyBtn = container.querySelector('[data-act="copy-brief"]');
+    if(copyBtn)copyBtn.onclick=async()=>{await copyText(body);copyBtn.textContent='Brief Copied ✓';setTimeout(()=>{copyBtn.textContent='Copy Brief'},1600)};
+    try{container.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(_){}
+  }
+
+  return {WA_NUM,SALES_EMAIL,isEmail,isPhone,parseContact,copyText,waUrl,mailtoUrl,submit,renderSuccess,renderError};
+})();
+
+/* Butterfly shortlist: add products, a butterfly flies to the tray, submit shortlist to /api/enquiry with optional WhatsApp handoff */
 const SL_KEY='sp-shortlist-v1',SL_MAX=20,SL_WA='919054935136',slq=s=>document.querySelector(s),slEsc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),slRm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let SL=[];try{SL=(JSON.parse(localStorage.getItem(SL_KEY)||'[]')||[]).filter(x=>x&&x.sku&&String(x.sku)!=='undefined'&&x.n)}catch(e){}
 const slSave=()=>{try{localStorage.setItem(SL_KEY,JSON.stringify(SL))}catch(e){}};
 function slHas(s){return SL.some(x=>x.sku===s)}
 function slBtn(p){const on=slHas(p.sku);return `<button type="button" class="sl-add" data-sku="${slEsc(p.sku)}" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} shortlist: ${slEsc(p.n)}" title="${on?'In shortlist':'Add to shortlist'}"><svg aria-hidden="true"><use href="#slBf"/></svg><span>${on?'In shortlist':'Add to shortlist'}</span></button>`}
 function slSay(t){const l=slq('#slLive');l.textContent='';setTimeout(()=>l.textContent=t,30)}
-function slMsg(){const co=slq('#slCo').value.trim(),oc=slq('#slOc').value,mk=n=>"Hi Sterling Prime, I'd like a quote for these shortlisted products:\n\n"+SL.map((x,i)=>`${i+1}. ${String(x.n).slice(0,n)} (SKU: ${x.sku})`).join('\n')+(co?'\n\nCompany: '+co:'')+(oc?(co?'\n':'\n\n')+'Occasion: '+oc:'')+'\n\nPlease share bulk pricing, customisation options and delivery timelines.';let m=mk(200);if(encodeURIComponent(m).length>3500)m=mk(48);return m}
+function slMsg(){const co=slq('#slCo').value.trim(),oc=slq('#slOc').value,ct=slq('#slContact')?slq('#slContact').value.trim():'',mk=n=>"Hi Sterling Prime, I'd like a quote for these shortlisted products:\n\n"+SL.map((x,i)=>`${i+1}. ${String(x.n).slice(0,n)} (SKU: ${x.sku})`).join('\n')+(co?'\n\nCompany: '+co:'')+(oc?(co?'\n':'\n\n')+'Occasion: '+oc:'')+(ct?'\nContact: '+ct:'')+'\n\nPlease share bulk pricing, customisation options and delivery timelines.';let m=mk(200);if(encodeURIComponent(m).length>3500)m=mk(48);return m}
 function slPaint(){const n=SL.length;
 document.querySelectorAll('.sl-add').forEach(b=>{const on=slHas(b.dataset.sku),nm=(b.closest('.card')&&b.closest('.card').querySelector('b')||{}).textContent||'';b.setAttribute('aria-pressed',on);b.title=on?'In shortlist':'Add to shortlist';b.setAttribute('aria-label',(on?'Remove from':'Add to')+' shortlist: '+nm);b.querySelector('span').textContent=on?'In shortlist':'Add to shortlist'});
 const t=slq('#slTray');slq('#slCount').textContent=n;t.setAttribute('aria-label',`Open shortlist, ${n} ${n==1?'item':'items'}`);slq('#slN').textContent=n?`${n} ${n==1?'item':'items'}`:'';if(!n)t.classList.remove('show');
@@ -6419,7 +6570,7 @@ if(typeof curP!=='undefined'&&curP)slDlg(curP);slList()}
 function slList(){const l=slq('#slList');
 const slImgSrc=u=>{if(!u)return '';if(location.protocol==='file:'&&!/^(?:https?:|data:)/i.test(u))return 'https://mysterling.in/'+String(u).replace(/^\/+/,'');return u;};
 l.innerHTML=SL.length?SL.map(x=>`<div class="sl-it" data-s="${slEsc(x.sku)}"><img src="${slEsc(slImgSrc(x.tu||x.u||''))}" alt="" onerror="this.style.visibility='hidden'"><div><b>${slEsc(x.n)}</b><small>${slEsc(x.sku)}${x.b?' · '+slEsc(x.b):''}</small></div><button class="sl-rm" type="button" aria-label="Remove ${slEsc(x.n)}">×</button></div>`).join(''):`<div class="sl-empty"><img src="${slq('#slIcon').src}" alt=""><p>Nothing here yet.<br>Tap "Add to shortlist" on any product.</p></div>`;slUpd()}
-function slUpd(){const m=slMsg(),a=slq('#slSend');slq('#slMsg').textContent=SL.length?m:'Add products to see your message.';a.href=SL.length?`https://wa.me/${SL_WA}?text=${encodeURIComponent(m)}`:'#';a.setAttribute('aria-disabled',!SL.length)}
+function slUpd(){const m=slMsg(),b=slq('#slSend');slq('#slMsg').textContent=SL.length?m:'Add products to see your message.';if(b){b.disabled=!SL.length;b.setAttribute('aria-disabled',!SL.length)}}
 function slDlg(p){const b=slq('#slPop');if(!b||!p)return;const on=slHas(p.sku);b.setAttribute('aria-pressed',on);const lbl=b.querySelector('.sl-pop-lbl');if(lbl)lbl.textContent=on?'Saved ✓':'Shortlist';else b.textContent=on?'Saved ✓':'Shortlist';b.title=on?'In shortlist (tap to remove)':'Add to shortlist';b.setAttribute('aria-label',on?'Remove from shortlist':'Add to shortlist')}
 const slCol=['#6a3a94','#b14a98','#ef4b3a','#eed232','#ff9a1f'];
 function slSpark(host,x,y,burst){const d=document.createElement('i');d.className='sl-dot';d.style.cssText=`left:${x}px;top:${y}px;background:${slCol[Math.random()*5|0]};--dx:${(Math.random()-.5)*(burst?90:30)}px;--dy:${burst?(Math.random()-.8)*70:10+Math.random()*30}px`;host.appendChild(d);d.onanimationend=()=>d.remove()}
@@ -6444,8 +6595,55 @@ slq('#slTray').onclick=slOpen;slq('#slX').onclick=slClose;slSh.onclick=slClose;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&slDr.classList.contains('open'))slClose()});
 slq('#slList').addEventListener('click',e=>{const it=e.target.closest('.sl-it');if(!it)return;const x=SL.find(y=>y.sku===it.dataset.s);if(!x)return;
 if(e.target.closest('.sl-rm')){SL=SL.filter(y=>y!==x);slSave();slPaint();slSay('Removed');}});
-['#slCo','#slOc'].forEach(s=>slq(s).addEventListener('input',slUpd));
-slq('#slClear').onclick=()=>{SL=[];slSave();slPaint();slSay('Shortlist cleared')};
+['#slCo','#slOc','#slContact'].forEach(s=>{const el=slq(s);if(el)el.addEventListener('input',()=>{el.classList.remove('sp-field-err');slUpd()})});
+async function slSubmit(){
+  const btn=slq('#slSend'),statusEl=slq('#slStatus'),ctEl=slq('#slContact');
+  if(!SL.length||!btn||btn.dataset.busy==='1')return;
+  const parsed=window.SPEnquiry.parseContact(ctEl?ctEl.value:'');
+  if(!parsed.valid){
+    if(ctEl){ctEl.classList.add('sp-field-err');ctEl.focus()}
+    if(statusEl)statusEl.innerHTML='<div class="sp-enq-panel is-err sp-enq-compact" role="alert">Please enter a valid work email or 10-digit phone number so we can send your quotation.</div>';
+    return;
+  }
+  const origTxt=btn.textContent;
+  btn.dataset.busy='1';btn.disabled=true;btn.textContent='Submitting quote request…';
+  if(statusEl)statusEl.innerHTML='';
+  const brief=slMsg();
+  const payload={
+    channel:'shortlist',
+    company:slq('#slCo').value.trim(),
+    occasion:slq('#slOc').value,
+    email:parsed.email,
+    mobile:parsed.mobile,
+    contact:ctEl?ctEl.value.trim():'',
+    website:slq('#slWebsite')?slq('#slWebsite').value:'',
+    shortlist:SL.map(x=>({sku:x.sku,name:x.n,brand:x.b||'',qty:x.qty||50}))
+  };
+  const res=await window.SPEnquiry.submit(payload);
+  btn.dataset.busy='0';btn.disabled=!SL.length;btn.textContent=origTxt;
+  if(res.ok){
+    window.SPEnquiry.renderSuccess(statusEl,{
+      ref:res.ref,
+      buyerEmail:parsed.email,
+      emailConfirmationSent:res.emailConfirmationSent,
+      waText:brief,
+      compact:true,
+      resetLabel:'Clear Shortlist',
+      onReset:()=>{SL=[];slSave();slPaint();if(statusEl)statusEl.innerHTML='';slSay('Shortlist cleared')}
+    });
+    slSay('Shortlist enquiry submitted. Reference '+res.ref);
+  }else{
+    window.SPEnquiry.renderError(statusEl,{
+      error:res.error,
+      briefText:brief,
+      mailSubject:'Shortlist Quote Request ('+SL.length+' items)',
+      compact:true,
+      onRetry:slSubmit
+    });
+  }
+}
+if(slq('#slSend'))slq('#slSend').addEventListener('click',slSubmit);
+slq('#slClear').onclick=()=>{SL=[];slSave();slPaint();if(slq('#slStatus'))slq('#slStatus').innerHTML='';slSay('Shortlist cleared')};
 slq('#slCopy').onclick=async()=>{const m=slMsg(),b=slq('#slCopy');try{await navigator.clipboard.writeText(m)}catch(e){const t=document.createElement('textarea');t.value=m;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy message',1600)};
 slq('#slPop').onclick=()=>{if(typeof curP!=='undefined')slToggle(slq('#slPop'),curP)};
 slPaint();if(SL.length)slq('#slTray').classList.add('show');
@@ -7211,21 +7409,82 @@ function openP(p,dir=0){
     ],{duration:290,delay:28,easing:'cubic-bezier(.22,1,.36,1)',fill:'none'});
   };
 }
-const sampleDialog=$('#sampleDlg');
-$('#getSample').onclick=()=>{if(!curP)return;$('#sampleProduct').textContent=curP.n+(curP.sku?' · SKU: '+curP.sku:'');sampleDialog.showModal();$('#sampleName').focus()};
-$('#sampleClose').onclick=()=>sampleDialog.close();
-$('#sampleDlg').onclick=e=>{if(e.target===sampleDialog)sampleDialog.close()};
-$('#sampleForm').onsubmit=e=>{e.preventDefault();const values=Object.fromEntries(new FormData(e.currentTarget).entries()),p=curP;if(!p)return;
-const message=[
-'Hi Sterling Prime, I would like to request a sample for this product.',
-'Product: '+p.n,'SKU: '+(p.sku||'N/A'),'Category: '+(p.c||'N/A'),
-'Name: '+values.name,'Company: '+values.company,'Mobile: '+values.mobile,
-'Quantity required: '+values.quantity,'Delivery address: '+values.address,
-'Please confirm sample availability, sample charges and dispatch timeline.'
-].join('\n');
-const url='https://wa.me/919054935136?text='+encodeURIComponent(message);
-window.open(url,'_blank','noopener,noreferrer');sampleDialog.close();e.currentTarget.reset();
+const sampleDialog=$('#sampleDlg'),sampleFormEl=$('#sampleForm'),sampleStatusEl=$('#sampleStatus'),sampleSubmitBtn=$('#sampleSubmit');
+let sampleSubmitted=false;
+function resetSampleModalState(){
+  if(sampleFormEl)sampleFormEl.reset();
+  if(sampleStatusEl)sampleStatusEl.innerHTML='';
+  sampleSubmitted=false;
+}
+function closeSampleModal(){
+  sampleDialog.close();
+  if(sampleSubmitted)resetSampleModalState();
+}
+$('#getSample').onclick=()=>{
+  if(!curP)return;
+  if(sampleSubmitted)resetSampleModalState();
+  $('#sampleProduct').textContent=curP.n+(curP.sku?' · SKU: '+curP.sku:'');
+  sampleDialog.showModal();
+  $('#sampleName').focus();
 };
+$('#sampleClose').onclick=closeSampleModal;
+$('#sampleDlg').onclick=e=>{if(e.target===sampleDialog)closeSampleModal()};
+sampleDialog.addEventListener('cancel',()=>{if(sampleSubmitted)resetSampleModalState()});
+async function submitSampleForm(){
+  const p=curP;if(!p||!sampleFormEl||sampleSubmitBtn.dataset.busy==='1')return;
+  if(!sampleFormEl.reportValidity())return;
+  const values=Object.fromEntries(new FormData(sampleFormEl).entries());
+  const emailVal=String(values.email||'').trim();
+  if(emailVal && !window.SPEnquiry.isEmail(emailVal)){
+    if(sampleStatusEl)sampleStatusEl.innerHTML='<div class="sp-enq-panel is-err" role="alert">Please enter a valid work email address or leave it blank.</div>';
+    return;
+  }
+  const message=[
+    'Hi Sterling Prime, I would like to request a sample for this product.',
+    'Product: '+p.n,'SKU: '+(p.sku||'N/A'),'Category: '+(p.c||'N/A'),
+    'Name: '+values.name,'Company: '+values.company,'Mobile: '+values.mobile,
+    ...(emailVal?['Email: '+emailVal]:[]),
+    'Quantity required: '+values.quantity,'Delivery address: '+values.address,
+    'Please confirm sample availability, sample charges and dispatch timeline.'
+  ].join('\n');
+  const origHtml=sampleSubmitBtn.innerHTML;
+  sampleSubmitBtn.dataset.busy='1';sampleSubmitBtn.disabled=true;sampleSubmitBtn.textContent='Submitting sample request…';
+  if(sampleStatusEl)sampleStatusEl.innerHTML='';
+  const res=await window.SPEnquiry.submit({
+    channel:'sample',
+    name:values.name,
+    company:values.company,
+    mobile:values.mobile,
+    email:emailVal,
+    quantity:values.quantity,
+    address:values.address,
+    website:values.website||'',
+    product:{name:p.n,sku:p.sku||'',category:p.c||''}
+  });
+  sampleSubmitBtn.dataset.busy='0';sampleSubmitBtn.disabled=false;sampleSubmitBtn.innerHTML=origHtml;
+  if(res.ok){
+    sampleSubmitted=true;
+    window.SPEnquiry.renderSuccess(sampleStatusEl,{
+      ref:res.ref,
+      buyerEmail:emailVal,
+      emailConfirmationSent:res.emailConfirmationSent,
+      waText:message,
+      resetLabel:'New Sample Request',
+      onReset:()=>resetSampleModalState(),
+      doneLabel:'Done & Close',
+      onDone:()=>closeSampleModal()
+    });
+  }else{
+    sampleSubmitted=false;
+    window.SPEnquiry.renderError(sampleStatusEl,{
+      error:res.error,
+      briefText:message,
+      mailSubject:'Sample Request: '+p.n+(p.sku?' ('+p.sku+')':''),
+      onRetry:submitSampleForm
+    });
+  }
+}
+sampleFormEl.onsubmit=e=>{e.preventDefault();submitSampleForm()};
 grid.onclick=e=>{const a=e.target.closest('.sl-add');if(a){slToggle(a,Lc[+a.closest('.card').dataset.i]);return}const c=e.target.closest('.card');if(c)openP(Lc[+c.dataset.i])};
 const step=d=>{const A=Lc.includes(curP)?Lc:P,i=A.indexOf(curP);if(!A.length)return;openP(A[(i+d+A.length)%A.length],d)};
 $('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
@@ -7532,8 +7791,61 @@ if(c)c.click();else{const i=q('#q');i.value=k;i.dispatchEvent(new Event('input')
 const w=q('#jnw');if(w){const li=[...w.querySelectorAll('.jn-s li')];q('#jnb').src=src;
 const upd=()=>{const b=w.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.58-b.top)/b.height));w.style.setProperty('--p',p.toFixed(4));const y=p*b.height;li.forEach(l=>l.classList.toggle('on',l.offsetTop+l.offsetHeight/2<=y+10))};
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()}
-/* brief form -> WhatsApp */
-const f=q('#bf');if(f)f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f),m=`Hi Sterling Prime, I would like a gifting plan.\nCompany: ${d.get('c')||'-'}\nOccasion: ${d.get('o')}\nQuantity: ${d.get('q')}\nBudget per gift: ${d.get('b')}`;window.open('https://wa.me/919054935136?text='+encodeURIComponent(m),'_blank','noopener')});
+/* brief form -> /api/enquiry with email confirmation + optional WhatsApp handoff */
+const f=q('#bf');
+if(f){
+  const bfStatus=q('#bfStatus'),bfBtn=q('#bfSubmit'),bfContact=f.querySelector('[name="contact"]');
+  if(bfContact)bfContact.addEventListener('input',()=>bfContact.classList.remove('sp-field-err'));
+  async function submitBrief(){
+    if(!bfBtn||bfBtn.dataset.busy==='1')return;
+    const d=new FormData(f);
+    const contactRaw=String(d.get('contact')||'').trim();
+    const parsed=window.SPEnquiry.parseContact(contactRaw);
+    if(!parsed.valid){
+      if(bfContact){bfContact.classList.add('sp-field-err');bfContact.focus()}
+      if(bfStatus)bfStatus.innerHTML='<div class="sp-enq-panel is-err" role="alert">Please enter a valid work email address or 10-digit phone number.</div>';
+      return;
+    }
+    const company=String(d.get('c')||'').trim();
+    const occasion=String(d.get('o')||'').trim();
+    const quantity=String(d.get('q')||'').trim();
+    const budget=String(d.get('b')||'').trim();
+    const briefText=`Hi Sterling Prime, I would like a gifting plan.\nCompany: ${company||'-'}\nContact: ${contactRaw}\nOccasion: ${occasion}\nQuantity: ${quantity}\nBudget per gift: ${budget}`;
+    const origTxt=bfBtn.textContent;
+    bfBtn.dataset.busy='1';bfBtn.disabled=true;bfBtn.textContent='Submitting gift brief…';
+    if(bfStatus)bfStatus.innerHTML='';
+    const res=await window.SPEnquiry.submit({
+      channel:'brief',
+      company,
+      email:parsed.email,
+      mobile:parsed.mobile,
+      contact:contactRaw,
+      occasion,
+      quantity,
+      budget,
+      website:String(d.get('website')||'')
+    });
+    bfBtn.dataset.busy='0';bfBtn.disabled=false;bfBtn.textContent=origTxt;
+    if(res.ok){
+      window.SPEnquiry.renderSuccess(bfStatus,{
+        ref:res.ref,
+        buyerEmail:parsed.email,
+        emailConfirmationSent:res.emailConfirmationSent,
+        waText:briefText,
+        resetLabel:'Start Another Brief',
+        onReset:()=>{f.reset();if(bfStatus)bfStatus.innerHTML=''}
+      });
+    }else{
+      window.SPEnquiry.renderError(bfStatus,{
+        error:res.error,
+        briefText,
+        mailSubject:'30-Second Gifting Brief'+(company?' — '+company:''),
+        onRetry:submitBrief
+      });
+    }
+  }
+  f.addEventListener('submit',e=>{e.preventDefault();submitBrief()});
+}
 /* nav: mobile menu + scrollspy */
 const nv=q('nav'),mb=q('#mb');if(mb){mb.onclick=()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)};nv.querySelectorAll('.nl a').forEach(a=>a.addEventListener('click',()=>{nv.classList.remove('open');mb.setAttribute('aria-expanded',false)}))}
 if('IntersectionObserver'in window){const links=[...nv.querySelectorAll('.nl a.l')],map={};links.forEach(a=>map[a.getAttribute('href').slice(1)]=a);
@@ -7557,18 +7869,49 @@ var S=[
 {say:['Which email should I send the options to?'],text:'Your email id',ok:email,bad:'Please enter a valid email address.',key:'Email'},
 {say:['Could I have your phone number? (Promise, no spam \uD83D\uDE4F)'],text:'Type your answer...',ok:phone,bad:'Please enter a valid phone number.',key:'Phone'},
 {say:['Thanks! Anything else to add about your requirement? E.g. gifting occasion, product preferences, delivery timeline.'],text:'Type your answer...',ok:function(){return true},key:'Notes'},
-{say:["Thanks! I've noted everything. Tap below and we'll share your catalogue and curated options on WhatsApp."],end:true}
+{say:["Thanks! I've noted everything — logging your enquiry with our gifting desk now…"],end:true}
 ];
 function down(){log.scrollTop=log.scrollHeight}
 function row(cls,html){var r=document.createElement('div');r.className='row '+cls;r.innerHTML=html;log.appendChild(r);down();return r}
 function me(t){var r=row('me','<div class="b"></div>');r.firstChild.textContent=t;down()}
 async function say(lines){var b;for(var k=0;k<lines.length;k++){var r=row('',(k?'<div class="sp"></div>':'<div class="av"><img src="assets/chat/aanya-profile.jpg" alt="Aanya" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'https://mysterling.in/assets/chat/aanya-profile.jpg\'}else{this.style.display=\'none\'}"></div>')+'<div class="b"><span class="dots"><span></span><span></span><span></span></span></div>');await wait(k?900:1300);b=r.lastChild;b.textContent=lines[k];down();if(k<lines.length-1)await wait(300)}return b}
+async function submitChatLead(container){
+  var m="Hi Sterling Prime, I'd like corporate gift options.\n"+Object.keys(D).map(function(k){return k+': '+D[k]}).join('\n');
+  container.innerHTML='<div class="note">Submitting to Sterling Prime…</div>';
+  down();
+  var res=await window.SPEnquiry.submit({
+    channel:'chat',
+    quantity:D['Quantity']||'',
+    budget:D['Budget per person']||'',
+    email:D['Email']||'',
+    phone:D['Phone']||'',
+    notes:D['Notes']||''
+  });
+  if(res.ok){
+    window.SPEnquiry.renderSuccess(container,{
+      ref:res.ref,
+      buyerEmail:D['Email']||'',
+      emailConfirmationSent:res.emailConfirmationSent,
+      waText:m,
+      compact:true
+    });
+  }else{
+    window.SPEnquiry.renderError(container,{
+      error:res.error,
+      briefText:m,
+      mailSubject:'Corporate Gifting Chat Enquiry',
+      compact:true,
+      onRetry:function(){submitChatLead(container)}
+    });
+  }
+  down();
+}
 async function run(n){
 cur=n;var s=S[n],b=await say(s.say);
 if(s.cta){var btn=document.createElement('button');btn.className='o';btn.textContent=s.cta;b.appendChild(btn);var nt=document.createElement('div');nt.className='note';nt.textContent='By clicking above you accept our Privacy Policy';b.appendChild(nt);down();btn.onclick=function(){btn.disabled=true;me(s.cta);run(n+1)}}
 else if(s.opts){var w=document.createElement('div');w.className='opts';s.opts.forEach(function(o){var x=document.createElement('button');x.className='o';x.textContent=o;x.onclick=function(){w.remove();me(o);D[s.key]=o;run(n+1)};w.appendChild(x)});log.appendChild(w);down()}
 else if(s.text){inp.placeholder=s.text;inp.value='';err.textContent='';foot.classList.add('on');down();setTimeout(down,60);setTimeout(down,400);inp.focus({preventScroll:true})}
-else{var a=document.createElement('a');a.className='o';a.target='_blank';a.rel='noopener';a.textContent='Get catalogue on WhatsApp';var m="Hi Sterling Prime, I'd like corporate gift options.\n"+Object.keys(D).map(function(k){return k+': '+D[k]}).join('\n');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);b.appendChild(a);down()}
+else{var slot=document.createElement('div');slot.className='sp-enq-slot';b.appendChild(slot);submitChatLead(slot)}
 }
 document.getElementById('f').onsubmit=function(e){e.preventDefault();var s=S[cur],v=inp.value.trim();
 if(!s.ok(v)){err.textContent=s.bad;down();return}
@@ -7726,7 +8069,7 @@ tzT=setTimeout(showTz,1200);
         <span class="spc-live"><i aria-hidden="true"></i>Mumbai Studio · Fast Reply</span>
       </div>
       <h2 class="spc-title" id="spcTitle">Let’s craft your <span>gifting brief.</span></h2>
-      <p class="spc-sub">Fill in a few quick details — your complete enquiry will open ready-to-send on WhatsApp.</p>
+      <p class="spc-sub">Fill in a few quick details — we’ll log your RFQ with a reference ID, email a confirmation, and share curated options.</p>
     </div>
 
     <form class="spc-body" id="spcForm" novalidate>
@@ -7802,13 +8145,15 @@ tzT=setTimeout(showTz,1200);
       </div>
 
       <div id="spcErr" role="alert"></div>
+      <input class="sp-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <div class="spc-actions spc-stagger">
         <button type="submit" class="spc-send" id="spcSendBtn">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.02c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.14 1.01 2.09 1.33 2.39 1.48.3.15.47.12.65-.07.17-.2.74-.87.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
-          <span id="spcSendLbl">Send Enquiry on WhatsApp</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+          <span id="spcSendLbl">Submit Enquiry</span>
           <span aria-hidden="true">→</span>
         </button>
+        <div id="spcStatus" class="sp-enq-slot" aria-live="polite"></div>
         <div class="spc-meta">
           <span>Direct desk: <a href="tel:+919054935136">+91 90549 35136</a> · <a href="mailto:info@mysterling.in">info@mysterling.in</a></span>
           <button type="button" class="spc-copy-btn" id="spcCopyBtn">Copy brief</button>
@@ -8714,11 +9059,23 @@ tzT=setTimeout(showTz,1200);
   }
   window.openSterlingContact = openContactModal;
 
+  const cStatus = document.getElementById('spcStatus');
+  let contactSubmitted = false;
+
+  function resetContactFormState() {
+    if (cForm) cForm.reset();
+    if (cStatus) cStatus.innerHTML = '';
+    if (cSendBtn) cSendBtn.classList.remove('is-sent');
+    if (cSendLbl) cSendLbl.textContent = 'Submit Enquiry';
+    contactSubmitted = false;
+  }
+
   function closeContactModal() {
     if (!cModal || !cModal.classList.contains('is-open')) return;
     cModal.classList.remove('is-open');
     cModal.setAttribute('aria-hidden', 'true');
     document.documentElement.classList.remove('spc-lock');
+    if (contactSubmitted) resetContactFormState();
     syncOverlayVisibility();
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
   }
@@ -8790,8 +9147,8 @@ tzT=setTimeout(showTz,1200);
   }
 
   if (cForm) {
-    cForm.addEventListener('submit', e => {
-      e.preventDefault();
+    async function submitContactForm() {
+      if (cSendBtn.dataset.busy === '1') return;
       cForm.querySelectorAll('.is-err').forEach(el => el.classList.remove('is-err'));
       cErr.classList.remove('show');
 
@@ -8799,6 +9156,8 @@ tzT=setTimeout(showTz,1200);
       const companyEl = document.getElementById('spcCompany');
       const phoneEl   = document.getElementById('spcPhone');
       const emailEl   = document.getElementById('spcEmail');
+      const notesEl   = document.getElementById('spcNotes');
+      const hpEl      = cForm.querySelector('[name="website"]');
 
       const missing = [];
       if (!nameEl.value.trim()) { nameEl.closest('.spc-field').classList.add('is-err'); missing.push(nameEl); }
@@ -8820,23 +9179,61 @@ tzT=setTimeout(showTz,1200);
       }
 
       const msg = buildWhatsAppMessage();
-      const waUrl = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
+      cSendBtn.dataset.busy = '1';
+      cSendBtn.disabled = true;
+      cSendLbl.textContent = 'Submitting enquiry…';
+      if (cStatus) cStatus.innerHTML = '';
 
-      // Celebratory motion graphics + chime
-      const br = cSendBtn.getBoundingClientRect();
-      playTone('celebrate');
-      spawnBurst(br.left + br.width * 0.5, br.top + br.height * 0.5, 32);
-      cSendBtn.classList.add('is-sent');
-      cSendLbl.textContent = 'Opening WhatsApp ✓';
+      const res = await window.SPEnquiry.submit({
+        channel: 'contact',
+        name: nameEl.value.trim(),
+        company: companyEl.value.trim(),
+        phone: phoneEl.value.trim(),
+        email: emailEl.value.trim(),
+        occasion: chipState.occasion,
+        quantity: chipState.quantity,
+        budget: chipState.budget,
+        notes: notesEl ? notesEl.value.trim() : '',
+        website: hpEl ? hpEl.value : ''
+      });
 
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      cSendBtn.dataset.busy = '0';
+      cSendBtn.disabled = false;
 
-      setTimeout(() => {
+      if (res.ok) {
+        contactSubmitted = true;
+        const br = cSendBtn.getBoundingClientRect();
+        playTone('celebrate');
+        spawnBurst(br.left + br.width * 0.5, br.top + br.height * 0.5, 32);
+        cSendBtn.classList.add('is-sent');
+        cSendLbl.textContent = `Enquiry Logged (${res.ref}) ✓`;
+
+        window.SPEnquiry.renderSuccess(cStatus, {
+          ref: res.ref,
+          buyerEmail: emailEl.value.trim(),
+          emailConfirmationSent: res.emailConfirmationSent,
+          waText: msg,
+          resetLabel: 'New Enquiry',
+          onReset: () => resetContactFormState(),
+          doneLabel: 'Done & Close',
+          onDone: () => closeContactModal()
+        });
+      } else {
+        contactSubmitted = false;
         cSendBtn.classList.remove('is-sent');
-        cSendLbl.textContent = 'Send Enquiry on WhatsApp';
-        cForm.reset();
-        closeContactModal();
-      }, 900);
+        cSendLbl.textContent = 'Submit Enquiry';
+        window.SPEnquiry.renderError(cStatus, {
+          error: res.error,
+          briefText: msg,
+          mailSubject: `Corporate Gifting Enquiry — ${companyEl.value.trim()}`,
+          onRetry: submitContactForm
+        });
+      }
+    }
+
+    cForm.addEventListener('submit', e => {
+      e.preventDefault();
+      submitContactForm();
     });
   }
 
