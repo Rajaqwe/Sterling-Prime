@@ -537,20 +537,64 @@ dialog{max-width:min(clamp(900px,62vw,1400px),94vw)}
 .sl-fly{position:fixed;left:0;top:0;width:46px;z-index:2147483000;pointer-events:none;will-change:transform;filter:drop-shadow(0 6px 10px #8b4dff55)}
 .sl-dot{position:fixed;z-index:2147482999;pointer-events:none;width:5px;height:5px;animation:slDot .9s ease-out forwards}@keyframes slDot{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
 .sl-shade{position:fixed;inset:0;background:#1b143899;backdrop-filter:blur(4px);z-index:80;opacity:0;pointer-events:none;transition:opacity .35s}.sl-shade.open{opacity:1;pointer-events:auto}
-.sl-drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);z-index:90;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.9,.2,1);box-shadow:-30px 0 60px -30px #1b1438aa}.sl-drawer.open{transform:none}
-.sl-dh{display:flex;align-items:center;gap:10px;padding:18px 20px 12px}.sl-dh h2{font-size:1.5rem;font-weight:800;line-height:1.1}.sl-n{color:var(--mu);font-weight:600}.sl-sp{flex:1}
+.sl-drawer{position:fixed;top:0;right:0;bottom:0;width:min(500px,100%);z-index:90;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.9,.2,1);box-shadow:-30px 0 60px -30px #1b1438aa}.sl-drawer.open{transform:none}
+.sl-dh{display:flex;align-items:center;gap:10px;padding:16px 20px 10px}.sl-dh h2{font-size:1.45rem;font-weight:800;line-height:1.1;opacity:1!important;transform:none!important}.sl-n{color:var(--mu);font-weight:600}.sl-sp{flex:1}
 .sl-x{width:40px;height:40px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:1.3rem;color:var(--tx);box-shadow:0 6px 14px -8px #1b1438}
+.sl-banner{margin:0 20px 10px;padding:10px 12px;border-radius:14px;background:#f3ecff;border:1.5px solid color-mix(in srgb,var(--vi) 35%,transparent);font-size:.84rem;color:var(--tx);display:grid;gap:8px}.sl-banner[hidden]{display:none}
+.sl-banner-acts{display:flex;flex-wrap:wrap;gap:6px}.sl-banner-btn{padding:6px 11px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--vi) 40%,transparent);background:#fff;color:var(--tx);font:700 .78rem inherit;cursor:pointer}.sl-banner-btn.pri{background:var(--vi);border-color:var(--vi);color:#fff}
 .sl-list{flex:1;overflow:auto;padding:4px 20px;overscroll-behavior:contain}.sl-empty{padding:40px 10px;text-align:center;color:var(--mu)}.sl-empty img{width:90px;opacity:.7;margin-bottom:10px}
-.sl-it{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px;margin-bottom:10px;border-radius:18px;background:var(--s);animation:slIn .4s both}@keyframes slIn{from{opacity:0;transform:translateX(18px)}}
-.sl-it img{width:56px;height:74px;object-fit:contain;background:#fff;border-radius:10px}.sl-it b{display:block;line-height:1.15;font-size:.95rem}.sl-it small{color:var(--mu)}
-.sl-q{display:inline-flex;align-items:center;margin-top:6px;border:1.5px solid color-mix(in srgb,var(--mu) 30%,transparent);border-radius:99px;overflow:hidden}.sl-q button{width:30px;height:30px;border:0;background:none;cursor:pointer;font-size:1.1rem;color:var(--tx)}.sl-q input{width:54px;text-align:center;border:0;background:none;color:var(--tx);font:inherit;-moz-appearance:textfield}.sl-q input::-webkit-outer-spin-button,.sl-q input::-webkit-inner-spin-button{-webkit-appearance:none}
-.sl-rm{border:0;background:none;color:var(--mu);cursor:pointer;font-size:1.2rem;width:34px;height:34px;border-radius:50%}.sl-rm:hover{background:#ffe9f4;color:var(--pk)}
-.sl-ft{padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid color-mix(in srgb,var(--mu) 20%,transparent);background:var(--s);display:grid;gap:10px}
-.sl-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sl-ft input,.sl-ft select{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--mu) 30%,transparent);background:var(--bg);color:var(--tx);font:inherit}
-.sl-det{font-size:.85rem;color:var(--mu)}.sl-det summary{cursor:pointer;font-weight:700}.sl-det pre{white-space:pre-wrap;word-break:break-word;font:inherit;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:6px;max-height:150px;overflow:auto;color:var(--tx)}
-.sl-ft .btn[aria-disabled=true]{opacity:.45;pointer-events:none}.sl-links{display:flex;justify-content:space-between}.sl-lnk{background:none;border:0;color:var(--mu);cursor:pointer;text-decoration:underline;font:inherit;font-size:.85rem}
+.sl-it{display:grid;grid-template-columns:56px 1fr auto;gap:10px 12px;align-items:start;padding:11px;margin-bottom:10px;border-radius:18px;background:var(--s);box-shadow:0 6px 18px -14px #2b1a6a55;animation:slIn .4s both}@keyframes slIn{from{opacity:0;transform:translateX(18px)}}
+.sl-it img{width:56px;height:74px;object-fit:contain;background:#fff;border-radius:10px}.sl-it-body{min-width:0}.sl-it b{display:block;line-height:1.2;font-size:.93rem}.sl-it small{color:var(--mu);font-size:.8rem}
+.sl-meta-pr{display:inline-block;margin-top:3px;font-size:.8rem;font-weight:700;color:var(--vi)}.sl-meta-pr.is-custom{color:var(--mu);font-weight:600}
+.sl-ctrl{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:7px}
+.sl-q{display:inline-flex;align-items:center;border:1.5px solid color-mix(in srgb,var(--mu) 30%,transparent);border-radius:99px;overflow:hidden;background:var(--bg)}.sl-q button{width:30px;height:30px;border:0;background:none;cursor:pointer;font-size:1.05rem;font-weight:700;color:var(--tx)}.sl-q button:hover{background:color-mix(in srgb,var(--vi) 12%,transparent)}.sl-q input{width:56px;text-align:center;border:0;background:none;color:var(--tx);font:700 .88rem inherit;-moz-appearance:textfield}.sl-q input::-webkit-outer-spin-button,.sl-q input::-webkit-inner-spin-button{-webkit-appearance:none}
+.sl-line-tot{font-size:.9rem;font-weight:800;color:var(--tx);white-space:nowrap}.sl-line-tot.is-custom{font-size:.8rem;font-weight:600;color:var(--mu)}
+.sl-note{width:100%;margin-top:7px;padding:7px 10px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--mu) 25%,transparent);background:var(--bg);color:var(--tx);font:inherit;font-size:.8rem}
+.sl-rm{border:0;background:none;color:var(--mu);cursor:pointer;font-size:1.2rem;width:32px;height:32px;border-radius:50%}.sl-rm:hover{background:#ffe9f4;color:var(--pk)}
+.sl-ft{padding:10px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid color-mix(in srgb,var(--mu) 20%,transparent);background:var(--s);display:grid;gap:8px}
+.sl-sum{padding:9px 12px;border-radius:14px;background:var(--bg);border:1px solid color-mix(in srgb,var(--mu) 20%,transparent);display:grid;gap:3px;font-size:.82rem}.sl-sum[hidden]{display:none}
+.sl-sum-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--mu)}.sl-sum-row strong{color:var(--tx);font-weight:700}
+.sl-sum-tot{margin-top:3px;padding-top:5px;border-top:1px dashed color-mix(in srgb,var(--mu) 28%,transparent);font-size:.92rem;color:var(--tx);font-weight:800}.sl-sum-tot strong{color:var(--vi);font-size:.98rem}
+.sl-sum-note{margin-top:4px;font-size:.75rem;line-height:1.35;color:var(--mu)}
+.sl-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sl-ft input,.sl-ft select{width:100%;padding:9px 12px;border-radius:11px;border:1.5px solid color-mix(in srgb,var(--mu) 30%,transparent);background:var(--bg);color:var(--tx);font:inherit;font-size:.88rem}
+.sl-det{font-size:.82rem;color:var(--mu)}.sl-det summary{cursor:pointer;font-weight:700}.sl-det pre{white-space:pre-wrap;word-break:break-word;font:inherit;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:6px;max-height:140px;overflow:auto;color:var(--tx)}
+.sl-acts{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;align-items:center}
+.sl-acts .btn{text-align:center;padding:11px 14px;font-size:.9rem}
+.sl-btn-sec{display:inline-flex;align-items:center;justify-content:center;padding:11px 12px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--vi) 40%,transparent);background:var(--bg);color:var(--tx);font:800 .86rem 'Bricolage Grotesque',system-ui,sans-serif;text-align:center;cursor:pointer;transition:.25s}
+.sl-btn-sec:hover{border-color:var(--vi);background:#f3ecff;color:var(--vi)}
+.sl-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sl-tool{padding:8px 8px;border-radius:11px;border:1.5px solid color-mix(in srgb,var(--mu) 28%,transparent);background:var(--bg);color:var(--tx);font:700 .79rem 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer;transition:.2s;text-align:center}
+.sl-tool:hover:not(:disabled){border-color:var(--pk);color:var(--pk);background:#fff5fa}
+.sl-tool:disabled,.sl-ft .btn[aria-disabled=true],.sl-btn-sec[aria-disabled=true]{opacity:.45;pointer-events:none;cursor:not-allowed}
+.sl-links{display:flex;justify-content:space-between}.sl-lnk{background:none;border:0;color:var(--mu);cursor:pointer;text-decoration:underline;font:inherit;font-size:.82rem}
+.sl-q button:focus-visible,.sl-q input:focus-visible,.sl-note:focus-visible,.sl-rm:focus-visible,.sl-tool:focus-visible,.sl-btn-sec:focus-visible,.sl-lnk:focus-visible,.sl-banner-btn:focus-visible,.sl-ft input:focus-visible,.sl-ft select:focus-visible,.sl-det summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .sl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}html.sl-lock{overflow:hidden}
-@media(max-width:700px){.sl-drawer{top:auto;left:0;width:100%;height:88vh;max-height:88vh;border-radius:26px 26px 0 0;transform:translateY(105%)}.sl-drawer.open{transform:none}}
+.sl-print-sheet{display:none}
+@media print{
+  @page{margin:14mm}
+  html,body,html.sl-lock{overflow:visible!important;height:auto!important;background:#fff!important;color:#111!important;padding:0!important;margin:0!important}
+  body>*:not(#slPrintSheet){display:none!important}
+  #slPrintSheet{display:block!important;font-family:'Plus Jakarta Sans','Bricolage Grotesque',system-ui,sans-serif;color:#1b1438;font-size:11pt;line-height:1.45}
+  .slp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:14px;border-bottom:2px solid #1b1438;margin-bottom:16px}
+  .slp-brand img{height:38px;margin-bottom:6px;display:block}
+  .slp-brand p{font-size:9.5pt;color:#5d567e;margin:0}
+  .slp-meta{text-align:right;font-size:9.5pt;color:#333}
+  .slp-meta h1{font-size:16pt;font-weight:800;color:#1b1438;margin:0 0 4px;letter-spacing:-.01em}
+  .slp-client{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px 12px;border:1px solid #d9d3ea;border-radius:8px;background:#faf8ff;margin-bottom:16px;font-size:9.5pt}
+  .slp-client span{display:block;font-size:8pt;text-transform:uppercase;letter-spacing:.05em;color:#5d567e;margin-bottom:2px}
+  .slp-tbl{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:9.5pt}
+  .slp-tbl th,.slp-tbl td{border:1px solid #d9d3ea;padding:7px 8px;text-align:left;vertical-align:top}
+  .slp-tbl th{background:#f2ecff;color:#1b1438;font-weight:700}
+  .slp-tbl .num{text-align:right;white-space:nowrap}
+  .slp-sum{margin-left:auto;width:min(340px,100%);border:1px solid #d9d3ea;border-radius:8px;padding:10px 12px;background:#faf8ff;margin-bottom:16px;font-size:10pt}
+  .slp-sum-r{display:flex;justify-content:space-between;padding:3px 0;color:#333}
+  .slp-sum-r.tot{border-top:1.5px solid #1b1438;margin-top:5px;padding-top:7px;font-weight:800;font-size:11pt;color:#1b1438}
+  .slp-note{font-size:9pt;color:#5d567e;margin:8px 0 0}
+  .slp-terms{border-top:1px solid #d9d3ea;padding-top:12px;font-size:8.8pt;color:#444}
+  .slp-terms h2{font-size:10pt;font-weight:800;margin:0 0 6px;color:#1b1438}
+  .slp-terms ul{margin:0;padding-left:18px;display:grid;gap:3px}
+}
+@media(max-width:700px){.sl-drawer{top:auto;left:0;width:100%;height:90vh;max-height:90vh;border-radius:26px 26px 0 0;transform:translateY(105%)}.sl-drawer.open{transform:none}.sl-acts{grid-template-columns:1fr}}
 @media(max-width:520px){.sl-tray{left:14px;max-width:calc(100vw - 92px);transform:translate(0,140%)}.sl-tray.show{transform:none}.sl-add{top:6px;right:6px;height:34px;min-width:34px;padding:0 7px}.sl-add svg{width:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){.sl-tray,.sl-drawer,.sl-shade,.sl-it{transition:none;animation:none}.sl-tray.bump .sl-ic{animation:none}}
 
@@ -6389,12 +6433,17 @@ nav button.btn {
 <div class="sl-shade" id="slShade"></div>
 <aside class="sl-drawer" id="slDrawer" role="dialog" aria-modal="true" aria-labelledby="slH" inert>
 <div class="sl-dh"><h2 id="slH">Your shortlist</h2><span class="sl-n" id="slN"></span><span class="sl-sp"></span><button class="sl-x" id="slX" type="button" aria-label="Close shortlist">×</button></div>
+<div class="sl-banner" id="slShareBanner" role="region" aria-label="Shared shortlist options" hidden></div>
 <div class="sl-list" id="slList"></div>
-<div class="sl-ft"><div class="sl-row"><input id="slCo" placeholder="Company name" autocomplete="organization" aria-label="Company name"><select id="slOc" aria-label="Occasion"><option value="">Occasion (optional)</option><option>Festive / Diwali</option><option>Employee onboarding</option><option>Client appreciation</option><option>Awards &amp; recognition</option><option>Events &amp; conferences</option><option>Healthcare / pharma</option><option>Other</option></select></div>
+<div class="sl-ft">
+<div class="sl-sum" id="slSummary" aria-label="Estimated quote summary" hidden></div>
+<div class="sl-row"><input id="slCo" placeholder="Company name" autocomplete="organization" aria-label="Company name"><select id="slOc" aria-label="Occasion"><option value="">Occasion (optional)</option><option>Festive / Diwali</option><option>Employee onboarding</option><option>Client appreciation</option><option>Awards &amp; recognition</option><option>Events &amp; conferences</option><option>Healthcare / pharma</option><option>Other</option></select></div>
 <details class="sl-det"><summary>Preview the message</summary><pre id="slMsg"></pre></details>
-<a class="btn" id="slSend" target="_blank" rel="noopener" href="#">Send on WhatsApp</a>
-<div class="sl-links"><button class="sl-lnk" id="slCopy" type="button">Copy message</button><button class="sl-lnk" id="slClear" type="button">Clear all</button></div></div></aside>
+<div class="sl-acts"><a class="btn" id="slSend" target="_blank" rel="noopener" href="#" aria-label="Send quote request on WhatsApp">Send on WhatsApp</a><a class="sl-btn-sec" id="slEmail" href="#" aria-label="Open prefilled email quote to info@mysterling.in">Email quote</a></div>
+<div class="sl-tools"><button class="sl-tool" id="slPdf" type="button" aria-label="Print or save PDF quote proposal">PDF quote</button><button class="sl-tool" id="slCsv" type="button" aria-label="Download quote as CSV spreadsheet">Download CSV</button><button class="sl-tool" id="slShare" type="button" aria-label="Copy shareable shortlist link">Share link</button></div>
+<div class="sl-links"><button class="sl-lnk" id="slCopy" type="button" aria-label="Copy quote message">Copy message</button><button class="sl-lnk" id="slClear" type="button" aria-label="Clear all shortlisted items">Clear all</button></div></div></aside>
 <div class="sl-sr" id="slLive" aria-live="polite"></div>
+<div class="sl-print-sheet" id="slPrintSheet" aria-hidden="true"></div>
 <div id="cbw"><button id="fab" aria-label="Open chat"><img loading="lazy" decoding="async" src="assets/chat/aanya-profile.jpg" alt="Aanya" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://mysterling.in/assets/chat/aanya-profile.jpg'}else{this.style.display='none'}"></button>
 <div id="tz" role="button" tabindex="0" aria-label="Open chat"><button id="tzx" aria-label="Dismiss">&times;</button>Get <b>trending corporate gift</b> options for your Company?</div>
 <div id="box" role="dialog" aria-label="Chat with Aanya">
@@ -6404,22 +6453,139 @@ nav button.btn {
 </div></div>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script>
-/* Butterfly shortlist: add products, a butterfly flies to the tray, the list goes to WhatsApp as a quote request */
-const SL_KEY='sp-shortlist-v1',SL_MAX=20,SL_WA='919054935136',slq=s=>document.querySelector(s),slEsc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),slRm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let SL=[];try{SL=(JSON.parse(localStorage.getItem(SL_KEY)||'[]')||[]).filter(x=>x&&x.sku&&String(x.sku)!=='undefined'&&x.n)}catch(e){}
+/* Butterfly shortlist & interactive B2B quote builder */
+const SL_KEY='sp-shortlist-v1',SL_MAX=20,SL_WA='919054935136',SL_EMAIL='info@mysterling.in',SL_GST=0.18,slq=s=>document.querySelector(s),slEsc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),slRm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const slCleanStr=(v,max=120)=>{if(v==null)return '';const s=String(v).trim();return s.toLowerCase()==='null'?'':s.slice(0,max)};
+const slClampQty=(v,def=50)=>{const n=parseInt(v,10);return Number.isFinite(n)&&n>=1?Math.min(999999,n):def};
+const slParsePrice=raw=>{if(typeof parsePriceVal==='function')return parsePriceVal(raw);if(raw==null||raw==='')return null;const s=String(raw).replace(/,/g,'');const m=s.match(/\d+(?:\.\d+)?/);return m?parseFloat(m[0]):null};
+const slFmt=n=>{const v=Number.isFinite(n)?n:0;return typeof fmt==='function'?fmt(v):v.toLocaleString('en-IN')};
+const slRs=n=>'₹'+slFmt(Math.round(Number.isFinite(n)?n:0));
+const slNormItem=x=>({sku:String(x.sku).trim(),n:String(x.n).trim(),u:x.u||'',tu:x.tu||'',b:slCleanStr(x.b,80),pr:slCleanStr(x.pr,32),qty:slClampQty(x.qty,50),note:slCleanStr(x.note,120)});
+let SL=[];try{SL=(JSON.parse(localStorage.getItem(SL_KEY)||'[]')||[]).filter(x=>x&&x.sku&&String(x.sku)!=='undefined'&&x.n).slice(0,SL_MAX).map(slNormItem)}catch(e){}
 const slSave=()=>{try{localStorage.setItem(SL_KEY,JSON.stringify(SL))}catch(e){}};
 function slHas(s){return SL.some(x=>x.sku===s)}
 function slBtn(p){const on=slHas(p.sku);return `<button type="button" class="sl-add" data-sku="${slEsc(p.sku)}" aria-pressed="${on}" aria-label="${on?'Remove from':'Add to'} shortlist: ${slEsc(p.n)}" title="${on?'In shortlist':'Add to shortlist'}"><svg aria-hidden="true"><use href="#slBf"/></svg><span>${on?'In shortlist':'Add to shortlist'}</span></button>`}
-function slSay(t){const l=slq('#slLive');l.textContent='';setTimeout(()=>l.textContent=t,30)}
-function slMsg(){const co=slq('#slCo').value.trim(),oc=slq('#slOc').value,mk=n=>"Hi Sterling Prime, I'd like a quote for these shortlisted products:\n\n"+SL.map((x,i)=>`${i+1}. ${String(x.n).slice(0,n)} (SKU: ${x.sku})`).join('\n')+(co?'\n\nCompany: '+co:'')+(oc?(co?'\n':'\n\n')+'Occasion: '+oc:'')+'\n\nPlease share bulk pricing, customisation options and delivery timelines.';let m=mk(200);if(encodeURIComponent(m).length>3500)m=mk(48);return m}
+function slSay(t){const l=slq('#slLive');if(!l)return;l.textContent='';setTimeout(()=>l.textContent=t,30)}
+function slCalc(){let totalUnits=0,pricedCount=0,customCount=0,subtotal=0;
+SL.forEach(x=>{const q=slClampQty(x.qty,50);totalUnits+=q;const up=slParsePrice(x.pr);if(up!==null&&Number.isFinite(up)){pricedCount++;subtotal+=up*q}else{customCount++}});
+const gst=Math.round(subtotal*SL_GST),grandTotal=subtotal+gst;
+return{totalUnits,pricedCount,customCount,subtotal,gst,grandTotal}}
+function slBackfillFromCatalog(){if(!SL.length||typeof P==='undefined'||!Array.isArray(P)||!P.length)return;
+let changed=false;
+SL.forEach(x=>{const p=P.find(item=>item.sku===x.sku);if(!p)return;
+const pPr=slCleanStr(p.pr,32);if(!x.pr&&pPr){x.pr=pPr;changed=true}
+const pB=slCleanStr(p.b,80);if(!x.b&&pB){x.b=pB;changed=true}
+if(!x.u&&p.u){x.u=p.u;changed=true}
+if(!x.tu&&p.tu){x.tu=p.tu;changed=true}});
+if(changed){slSave();slPaint()}}
+function slMsg(){const co=slq('#slCo').value.trim(),oc=slq('#slOc').value,c=slCalc();
+const mk=(nameLen,noteLen)=>{const lines=SL.map((x,i)=>{const q=slClampQty(x.qty,50),up=slParsePrice(x.pr);
+const pricePart=up!==null?`${slRs(up)}/unit = ${slRs(up*q)}`:'Custom quote';
+const note=noteLen>0&&x.note?` | Branding: ${String(x.note).slice(0,noteLen)}`:'';
+return `${i+1}. ${String(x.n).slice(0,nameLen)} (SKU: ${x.sku}) — Qty: ${q} | ${pricePart}${note}`}).join('\n');
+let sum=`\n\nSummary: ${SL.length} ${SL.length===1?'item':'items'}, ${slFmt(c.totalUnits)} total units`;
+if(c.pricedCount>0){sum+=`\nPriced subtotal: ${slRs(c.subtotal)}\nEst. GST (18%): ${slRs(c.gst)}\nEst. Grand Total: ${slRs(c.grandTotal)}`}
+else{sum+=`\nPricing: Custom quote on request`}
+if(c.customCount>0){sum+=`\nNote: Subtotal & 18% GST cover priced items only (${c.customCount} custom-quote ${c.customCount===1?'item':'items'} quoted separately).`}
+return "Hi Sterling Prime, I'd like a bulk quote for these shortlisted products:\n\n"+lines+sum+(co?'\n\nCompany: '+co.slice(0,80):'')+(oc?(co?'\n':'\n\n')+'Occasion: '+oc:'')+'\n\nPlease share final bulk pricing, branding mock-ups, and delivery timelines.'};
+let m=mk(200,120);
+if(encodeURIComponent(m).length>3500)m=mk(48,40);
+if(encodeURIComponent(m).length>3500)m=mk(28,0);
+while(encodeURIComponent(m).length>3500&&m.length>120)m=m.slice(0,m.length-60)+'...';
+return m}
+function slRenderSummary(){const box=slq('#slSummary');if(!box)return;
+if(!SL.length){box.hidden=true;box.innerHTML='';return}
+const c=slCalc();box.hidden=false;
+box.innerHTML=`<div class="sl-sum-row"><span>Total units (${SL.length} ${SL.length===1?'SKU':'SKUs'})</span><strong>${slFmt(c.totalUnits)} units</strong></div>`+
+(c.pricedCount>0
+?`<div class="sl-sum-row"><span>Priced items subtotal</span><strong>${slRs(c.subtotal)}</strong></div><div class="sl-sum-row"><span>Est. GST (18%)</span><strong>${slRs(c.gst)}</strong></div><div class="sl-sum-row sl-sum-tot"><span>Est. Grand Total (incl. 18% GST)</span><strong>${slRs(c.grandTotal)}</strong></div>`
+:`<div class="sl-sum-row sl-sum-tot"><span>Estimated total</span><strong>Custom quote</strong></div>`)+
+(c.customCount>0?`<p class="sl-sum-note">${c.pricedCount>0?'Estimated subtotal &amp; 18% GST cover priced items only. ':''}${c.customCount} custom-quote ${c.customCount===1?'item':'items'} will be quoted separately.</p>`:'')}
 function slPaint(){const n=SL.length;
 document.querySelectorAll('.sl-add').forEach(b=>{const on=slHas(b.dataset.sku),nm=(b.closest('.card')&&b.closest('.card').querySelector('b')||{}).textContent||'';b.setAttribute('aria-pressed',on);b.title=on?'In shortlist':'Add to shortlist';b.setAttribute('aria-label',(on?'Remove from':'Add to')+' shortlist: '+nm);b.querySelector('span').textContent=on?'In shortlist':'Add to shortlist'});
 const t=slq('#slTray');slq('#slCount').textContent=n;t.setAttribute('aria-label',`Open shortlist, ${n} ${n==1?'item':'items'}`);slq('#slN').textContent=n?`${n} ${n==1?'item':'items'}`:'';if(!n)t.classList.remove('show');
 if(typeof curP!=='undefined'&&curP)slDlg(curP);slList()}
+function slImgSrc(u){if(!u)return '';if(location.protocol==='file:'&&!/^(?:https?:|data:)/i.test(u))return 'https://mysterling.in/'+String(u).replace(/^\/+/,'');return u}
 function slList(){const l=slq('#slList');
-const slImgSrc=u=>{if(!u)return '';if(location.protocol==='file:'&&!/^(?:https?:|data:)/i.test(u))return 'https://mysterling.in/'+String(u).replace(/^\/+/,'');return u;};
-l.innerHTML=SL.length?SL.map(x=>`<div class="sl-it" data-s="${slEsc(x.sku)}"><img src="${slEsc(slImgSrc(x.tu||x.u||''))}" alt="" onerror="this.style.visibility='hidden'"><div><b>${slEsc(x.n)}</b><small>${slEsc(x.sku)}${x.b?' · '+slEsc(x.b):''}</small></div><button class="sl-rm" type="button" aria-label="Remove ${slEsc(x.n)}">×</button></div>`).join(''):`<div class="sl-empty"><img src="${slq('#slIcon').src}" alt=""><p>Nothing here yet.<br>Tap "Add to shortlist" on any product.</p></div>`;slUpd()}
-function slUpd(){const m=slMsg(),a=slq('#slSend');slq('#slMsg').textContent=SL.length?m:'Add products to see your message.';a.href=SL.length?`https://wa.me/${SL_WA}?text=${encodeURIComponent(m)}`:'#';a.setAttribute('aria-disabled',!SL.length)}
+l.innerHTML=SL.length?SL.map(x=>{const q=slClampQty(x.qty,50),up=slParsePrice(x.pr),hasP=up!==null;
+const unitTxt=hasP?`${slRs(up)} / unit`:'Custom quote',lineTxt=hasP?slRs(up*q):'Custom quote';
+return `<div class="sl-it" data-s="${slEsc(x.sku)}"><img src="${slEsc(slImgSrc(x.tu||x.u||''))}" alt="" onerror="this.style.visibility='hidden'"><div class="sl-it-body"><b>${slEsc(x.n)}</b><small>${slEsc(x.sku)}${x.b?' · '+slEsc(x.b):''}</small><span class="sl-meta-pr${hasP?'':' is-custom'}">${slEsc(unitTxt)}</span><div class="sl-ctrl"><div class="sl-q" role="group" aria-label="Quantity for ${slEsc(x.n)}"><button class="sl-dec" type="button" aria-label="Decrease quantity for ${slEsc(x.n)}">−</button><input class="sl-qty" type="number" min="1" max="999999" step="1" inputmode="numeric" value="${q}" aria-label="Quantity for ${slEsc(x.n)}"><button class="sl-inc" type="button" aria-label="Increase quantity for ${slEsc(x.n)}">+</button></div><span class="sl-line-tot${hasP?'':' is-custom'}">${slEsc(lineTxt)}</span></div><input class="sl-note" type="text" maxlength="120" value="${slEsc(x.note||'')}" placeholder="Branding note (e.g. laser logo, gift box)" aria-label="Branding note for ${slEsc(x.n)}"></div><button class="sl-rm" type="button" aria-label="Remove ${slEsc(x.n)}">×</button></div>`}).join(''):`<div class="sl-empty"><img src="${slq('#slIcon').src}" alt=""><p>Nothing here yet.<br>Tap "Add to shortlist" on any product.</p></div>`;slUpd()}
+function slUpd(){const has=SL.length>0,m=has?slMsg():'',co=slq('#slCo').value.trim(),oc=slq('#slOc').value;
+slRenderSummary();
+slq('#slMsg').textContent=has?m:'Add products to see your message.';
+const wa=slq('#slSend');wa.href=has?`https://wa.me/${SL_WA}?text=${encodeURIComponent(m)}`:'#';wa.setAttribute('aria-disabled',!has);
+const em=slq('#slEmail');
+if(em){const subj=`Bulk Quote Request${co?' - '+co:''}${oc?' ('+oc+')':''} (${SL.length} ${SL.length===1?'item':'items'})`;
+em.href=has?`mailto:${SL_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(m)}`:'#';em.setAttribute('aria-disabled',!has)}
+['#slPdf','#slCsv','#slShare'].forEach(sel=>{const b=slq(sel);if(b)b.disabled=!has})}
+function slCsvCell(v){let s=String(v==null?'':v);if(/^[\t\r]*[=+\-@]|^[\t\r]/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function slBuildCsv(){const co=slq('#slCo').value.trim(),oc=slq('#slOc').value,c=slCalc();
+const rows=[['Company','Occasion','SKU','Product Name','Brand','Quantity','Unit Price (INR)','Line Subtotal (INR)','Branding Note']];
+SL.forEach(x=>{const q=slClampQty(x.qty,50),up=slParsePrice(x.pr),hasP=up!==null;
+rows.push([co,oc,x.sku,x.n,x.b||'',q,hasP?up:'Custom quote',hasP?Math.round(up*q):'Custom quote',x.note||''])});
+rows.push([]);
+rows.push(['Summary','Total Units','','','',c.totalUnits,'','','']);
+rows.push(['Summary','Priced Items Subtotal (INR)','','','','','',c.pricedCount>0?Math.round(c.subtotal):'Custom quote','']);
+rows.push(['Summary','Estimated GST (18%) (INR)','','','','','',c.pricedCount>0?c.gst:'Custom quote','']);
+rows.push(['Summary','Estimated Grand Total (INR)','','','','','',c.pricedCount>0?c.grandTotal:'Custom quote','']);
+if(c.customCount>0)rows.push(['Note',`Estimated subtotal and 18% GST cover priced items only. ${c.customCount} custom-quote ${c.customCount===1?'item':'items'} quoted separately.`,'','','','','','','']);
+return '\uFEFF'+rows.map(r=>r.map(slCsvCell).join(',')).join('\r\n')}
+function slDownloadCsv(){if(!SL.length)return;const csv=slBuildCsv(),co=slq('#slCo').value.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,32);
+const dt=new Date().toISOString().slice(0,10),fname=`sterling-prime-quote${co?'-'+co:''}-${dt}.csv`;
+const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+slSay('CSV quote downloaded')}
+function slRenderPrintSheet(){const host=slq('#slPrintSheet');if(!host)return;
+if(!SL.length){host.innerHTML='';return}
+const co=slq('#slCo').value.trim()||'Corporate Buyer',oc=slq('#slOc').value||'Corporate Gifting',c=slCalc();
+const today=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+const logo=slImgSrc((document.querySelector('nav img')&&document.querySelector('nav img').getAttribute('src'))||'assets/img/sterling-logo.png');
+const rows=SL.map((x,i)=>{const q=slClampQty(x.qty,50),up=slParsePrice(x.pr),hasP=up!==null;
+return `<tr><td class="num">${i+1}</td><td>${slEsc(x.sku)}</td><td><strong>${slEsc(x.n)}</strong>${x.b?'<br><small>'+slEsc(x.b)+'</small>':''}</td><td>${x.note?slEsc(x.note):'—'}</td><td class="num">${slFmt(q)}</td><td class="num">${hasP?slEsc(slRs(up)):'Custom quote'}</td><td class="num">${hasP?slEsc(slRs(up*q)):'Custom quote'}</td></tr>`}).join('');
+host.innerHTML=`<div class="slp-head"><div class="slp-brand"><img src="${slEsc(logo)}" alt="Sterling Prime"><p>Corporate Gifting &amp; Branded Merchandise · Pan-India Fulfilment<br>info@mysterling.in · +91 90549 35136 · mysterling.in</p></div><div class="slp-meta"><h1>Bulk Quote Proposal</h1><div>Date: ${slEsc(today)}</div><div>Items: ${SL.length} SKUs · ${slFmt(c.totalUnits)} units</div></div></div>`+
+`<div class="slp-client"><div><span>Prepared for</span><strong>${slEsc(co)}</strong></div><div><span>Occasion</span><strong>${slEsc(oc)}</strong></div><div><span>Quote validity</span><strong>15 days (indicative)</strong></div></div>`+
+`<table class="slp-tbl"><thead><tr><th class="num">#</th><th>SKU</th><th>Product &amp; Brand</th><th>Branding Note</th><th class="num">Qty</th><th class="num">Unit Price</th><th class="num">Line Total</th></tr></thead><tbody>${rows}</tbody></table>`+
+`<div class="slp-sum"><div class="slp-sum-r"><span>Total Units</span><strong>${slFmt(c.totalUnits)}</strong></div>`+
+(c.pricedCount>0
+?`<div class="slp-sum-r"><span>Priced Items Subtotal</span><strong>${slEsc(slRs(c.subtotal))}</strong></div><div class="slp-sum-r"><span>Estimated GST (18%)</span><strong>${slEsc(slRs(c.gst))}</strong></div><div class="slp-sum-r tot"><span>Estimated Grand Total</span><strong>${slEsc(slRs(c.grandTotal))}</strong></div>`
+:`<div class="slp-sum-r tot"><span>Estimated Total</span><strong>Custom quote</strong></div>`)+
+(c.customCount>0?`<p class="slp-note">${c.pricedCount>0?'Estimated subtotal and 18% GST cover priced items only. ':''}${c.customCount} custom-quote ${c.customCount===1?'item':'items'} will be quoted separately upon enquiry.</p>`:'')+
+`</div><div class="slp-terms"><h2>Standard B2B Terms &amp; Fulfilment</h2><ul><li>Indicative bulk estimate prepared via Sterling Prime interactive quote builder; final commercial pricing is confirmed upon artwork, branding technique, and quantity sign-off.</li><li>18% GST tax invoice with accurate HSN codes provided for full Input Tax Credit (ITC). Corporate Purchase Orders (POs), vendor onboarding, and NEFT/RTGS settlements supported.</li><li>Pre-production digital mock-ups and physical samples are available pan-India prior to bulk production.</li><li>Bulk master-carton delivery and multi-city split-address courier dispatches available across India.</li></ul></div>`}
+function slPrintPdf(){if(!SL.length)return;slRenderPrintSheet();slSay('Opening print preview for PDF quote');window.print()}
+function slB64UrlEnc(str){const bytes=new TextEncoder().encode(str);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function slB64UrlDec(str){const pad=str.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((str.length+3)%4);const bin=atob(pad),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes)}
+function slBuildShareUrl(){if(!SL.length)return '';const co=slq('#slCo').value.trim().slice(0,60),oc=slq('#slOc').value.slice(0,40);
+const base=new URL(location.href);base.search='';base.hash='';
+const mk=noteLen=>{const payload={i:SL.slice(0,SL_MAX).map(x=>{const q=slClampQty(x.qty,50),nt=noteLen>0&&x.note?String(x.note).slice(0,noteLen):'';return nt?[x.sku,q,nt]:[x.sku,q]})};
+if(co)payload.c=co;if(oc)payload.o=oc;
+const u=new URL(base.href);u.searchParams.set('sl',slB64UrlEnc(JSON.stringify(payload)));return u.href};
+for(const nl of[80,40,20,10,0]){const u=mk(nl);if(u.length<=1950)return u}
+return mk(0)}
+let slPendingShare=null,slUrlHandled=false;
+function slApplyMeta(co,oc,onlyEmpty){const coEl=slq('#slCo'),ocEl=slq('#slOc');
+if(co&&(!onlyEmpty||!coEl.value.trim()))coEl.value=slCleanStr(co,80);
+if(oc&&(!onlyEmpty||!ocEl.value)){const ok=[...ocEl.options].some(opt=>opt.value===oc);if(ok)ocEl.value=oc}}
+function slHideShareBanner(){const b=slq('#slShareBanner');if(b){b.hidden=true;b.innerHTML=''}slPendingShare=null}
+function slClearSlParam(){try{const u=new URL(location.href);if(u.searchParams.has('sl')){u.searchParams.delete('sl');history.replaceState(history.state,'',u)}}catch(e){}}
+function slRestoreFromUrl(){if(slUrlHandled)return;
+const sp=new URLSearchParams(location.search),raw=sp.get('sl');if(!raw)return;
+slUrlHandled=true;
+try{const data=JSON.parse(slB64UrlDec(raw));
+if(!data||!Array.isArray(data.i)||!data.i.length)return;
+const list=typeof P!=='undefined'&&Array.isArray(P)?P:[];
+const items=[];const seen=new Set();
+for(const row of data.i){if(items.length>=SL_MAX||!Array.isArray(row)||!row[0])continue;
+const sku=String(row[0]).trim();if(!sku||seen.has(sku))continue;seen.add(sku);
+const p=list.find(it=>it.sku===sku);if(!p)continue;
+items.push(slNormItem({sku:p.sku,n:p.n,u:p.u||'',tu:p.tu||'',b:p.b||'',pr:p.pr||'',qty:slClampQty(row[1],50),note:slCleanStr(row[2],120)}))}
+if(!items.length)return;
+const co=slCleanStr(data.c,80),oc=slCleanStr(data.o,40);
+const same=SL.length===items.length&&SL.every((x,idx)=>x.sku===items[idx].sku&&x.qty===items[idx].qty&&(x.note||'')===(items[idx].note||''));
+if(!SL.length||same){SL=items;slApplyMeta(co,oc,false);slSave();slPaint();slq('#slTray').classList.add('show');slOpen();slClearSlParam();slSay(`Loaded shared shortlist with ${items.length} ${items.length===1?'item':'items'}`);return}
+slPendingShare={items,co,oc};
+const b=slq('#slShareBanner');
+if(b){b.innerHTML=`<div><strong>Shared shortlist received (${items.length} ${items.length===1?'item':'items'}).</strong> You already have ${SL.length} ${SL.length===1?'item':'items'} saved locally.</div><div class="sl-banner-acts"><button type="button" class="sl-banner-btn pri" data-act="merge">Merge lists</button><button type="button" class="sl-banner-btn" data-act="replace">Replace mine</button><button type="button" class="sl-banner-btn" data-act="keep">Keep mine</button></div>`;b.hidden=false}
+slq('#slTray').classList.add('show');slOpen();slSay(`Shared shortlist with ${items.length} ${items.length===1?'item':'items'} ready to merge or replace`)}catch(e){}}
 function slDlg(p){const b=slq('#slPop');if(!b||!p)return;const on=slHas(p.sku);b.setAttribute('aria-pressed',on);const lbl=b.querySelector('.sl-pop-lbl');if(lbl)lbl.textContent=on?'Saved ✓':'Shortlist';else b.textContent=on?'Saved ✓':'Shortlist';b.title=on?'In shortlist (tap to remove)':'Add to shortlist';b.setAttribute('aria-label',on?'Remove from shortlist':'Add to shortlist')}
 const slCol=['#6a3a94','#b14a98','#ef4b3a','#eed232','#ff9a1f'];
 function slSpark(host,x,y,burst){const d=document.createElement('i');d.className='sl-dot';d.style.cssText=`left:${x}px;top:${y}px;background:${slCol[Math.random()*5|0]};--dx:${(Math.random()-.5)*(burst?90:30)}px;--dy:${burst?(Math.random()-.8)*70:10+Math.random()*30}px`;host.appendChild(d);d.onanimationend=()=>d.remove()}
@@ -6434,7 +6600,7 @@ if(!tr.classList.contains('show')){tr.classList.add('show');setTimeout(go,320)}e
 function slToggle(btn,p){if(!p)return;const i=SL.findIndex(x=>x.sku===p.sku);
 if(i>-1){SL.splice(i,1);slSave();slPaint();slSay(p.n+' removed from shortlist');return}
 if(SL.length>=SL_MAX){slSay('Shortlist is full. Send this one first, then start another.');return}
-SL.push({sku:p.sku,n:p.n,u:p.u||'',tu:p.tu||'',b:(p.b&&String(p.b).toLowerCase()!=='null')?p.b:'',qty:50});slSave();slPaint();slSay(p.n+' added to shortlist');
+SL.push(slNormItem({sku:p.sku,n:p.n,u:p.u||'',tu:p.tu||'',b:p.b||'',pr:p.pr||'',qty:50,note:''}));slSave();slPaint();slSay(p.n+' added to shortlist');
 slq('#slCount').textContent=SL.length-1;slFly(btn,host=>{slq('#slCount').textContent=SL.length;slq('#slTray').classList.add('show');slBump(host)})}
 let slLast=null;const slDr=slq('#slDrawer'),slSh=slq('#slShade');
 function slOpen(){slLast=document.activeElement;slList();slDr.inert=false;slDr.classList.add('open');slSh.classList.add('open');document.documentElement.classList.add('sl-lock');slq('#slX').focus()}
@@ -6442,11 +6608,32 @@ function slClose(){slDr.classList.remove('open');slSh.classList.remove('open');s
 slq('#slIcon').src=document.querySelector('#cur img').src;
 slq('#slTray').onclick=slOpen;slq('#slX').onclick=slClose;slSh.onclick=slClose;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&slDr.classList.contains('open'))slClose()});
+addEventListener('beforeprint',()=>{if(SL.length)slRenderPrintSheet()});
+function slUpdateRowLine(it,x){const totEl=it.querySelector('.sl-line-tot');if(!totEl)return;const up=slParsePrice(x.pr),hasP=up!==null;totEl.textContent=hasP?slRs(up*slClampQty(x.qty,50)):'Custom quote';totEl.classList.toggle('is-custom',!hasP)}
 slq('#slList').addEventListener('click',e=>{const it=e.target.closest('.sl-it');if(!it)return;const x=SL.find(y=>y.sku===it.dataset.s);if(!x)return;
-if(e.target.closest('.sl-rm')){SL=SL.filter(y=>y!==x);slSave();slPaint();slSay('Removed');}});
-['#slCo','#slOc'].forEach(s=>slq(s).addEventListener('input',slUpd));
-slq('#slClear').onclick=()=>{SL=[];slSave();slPaint();slSay('Shortlist cleared')};
-slq('#slCopy').onclick=async()=>{const m=slMsg(),b=slq('#slCopy');try{await navigator.clipboard.writeText(m)}catch(e){const t=document.createElement('textarea');t.value=m;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy message',1600)};
+if(e.target.closest('.sl-rm')){SL=SL.filter(y=>y!==x);slSave();slPaint();slSay(x.n+' removed from shortlist');return}
+const dec=e.target.closest('.sl-dec'),inc=e.target.closest('.sl-inc');
+if(dec||inc){const next=Math.max(1,Math.min(999999,slClampQty(x.qty,50)+(inc?1:-1)));x.qty=next;const inp=it.querySelector('.sl-qty');if(inp)inp.value=next;slUpdateRowLine(it,x);slSave();slUpd();slSay(`${x.n} quantity ${next}`)}});
+slq('#slList').addEventListener('input',e=>{const it=e.target.closest('.sl-it');if(!it)return;const x=SL.find(y=>y.sku===it.dataset.s);if(!x)return;
+if(e.target.classList.contains('sl-qty')){const raw=parseInt(e.target.value,10);if(Number.isFinite(raw)&&raw>=1){x.qty=Math.min(999999,raw);slUpdateRowLine(it,x);slSave();slUpd()}}
+else if(e.target.classList.contains('sl-note')){x.note=String(e.target.value||'').slice(0,120);slSave();slUpd()}});
+slq('#slList').addEventListener('change',e=>{if(!e.target.classList.contains('sl-qty'))return;const it=e.target.closest('.sl-it');if(!it)return;const x=SL.find(y=>y.sku===it.dataset.s);if(!x)return;
+x.qty=slClampQty(e.target.value,1);e.target.value=x.qty;slUpdateRowLine(it,x);slSave();slUpd()});
+slq('#slShareBanner').addEventListener('click',e=>{const btn=e.target.closest('[data-act]');if(!btn||!slPendingShare)return;
+const act=btn.dataset.act,{items,co,oc}=slPendingShare;
+if(act==='replace'){SL=items;slApplyMeta(co,oc,false);slSave();slPaint();slSay(`Replaced shortlist with ${items.length} shared ${items.length===1?'item':'items'}`)}
+else if(act==='merge'){let added=0;items.forEach(item=>{const ex=SL.find(y=>y.sku===item.sku);if(ex){ex.qty=item.qty;if(item.note)ex.note=item.note;if(!ex.pr&&item.pr)ex.pr=item.pr}else if(SL.length<SL_MAX){SL.push(item);added++}});
+slApplyMeta(co,oc,true);slSave();slPaint();slSay(`Merged shared shortlist (${added} new ${added===1?'item':'items'} added)`)}
+else{slSay('Kept your existing shortlist')}
+slClearSlParam();slHideShareBanner()});
+['#slCo','#slOc'].forEach(s=>{slq(s).addEventListener('input',slUpd);slq(s).addEventListener('change',slUpd)});
+slq('#slClear').onclick=()=>{SL=[];slHideShareBanner();slSave();slPaint();slSay('Shortlist cleared')};
+slq('#slCopy').onclick=async()=>{const m=slMsg(),b=slq('#slCopy');try{await navigator.clipboard.writeText(m)}catch(e){const t=document.createElement('textarea');t.value=m;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}b.textContent='Copied ✓';slSay('Quote message copied');setTimeout(()=>b.textContent='Copy message',1600)};
+slq('#slCsv').onclick=slDownloadCsv;
+slq('#slPdf').onclick=slPrintPdf;
+slq('#slShare').onclick=async()=>{if(!SL.length)return;const url=slBuildShareUrl(),b=slq('#slShare');
+try{await navigator.clipboard.writeText(url)}catch(e){const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}
+b.textContent='Link copied ✓';slSay('Shareable shortlist link copied to clipboard');setTimeout(()=>b.textContent='Share link',1800)};
 slq('#slPop').onclick=()=>{if(typeof curP!=='undefined')slToggle(slq('#slPop'),curP)};
 slPaint();if(SL.length)slq('#slTray').classList.add('show');
 </script>
@@ -7337,6 +7524,7 @@ function applyUrlParams(){
     const productId=sp.get('product'),legacySku=sp.get('sku');
     const target=productId?P.find(x=>String(x.id)===productId):(legacySku?P.find(x=>x.sku===legacySku):null);
     if(target)openP(target);
+    if(typeof slRestoreFromUrl==='function')slRestoreFromUrl();
   }catch(e){}
 }
 
@@ -7367,6 +7555,7 @@ function hydrateCatalog(data){
     chips();
     refreshBudgetCounts();
     draw();
+    if(typeof slBackfillFromCatalog==='function')slBackfillFromCatalog();
     applyUrlParams();
     if(dlg.open&&curP){
       const updated=P.find(x=>x.sku===curP.sku||x.id===curP.id);
