@@ -76,7 +76,13 @@ dialog::backdrop{background:#1b143899;backdrop-filter:blur(6px)}
 .mq{overflow:hidden;white-space:nowrap;padding:20px 0;border-block:1px solid color-mix(in srgb,var(--mu) 30%,transparent);font-weight:800;font-size:clamp(1.3rem,3vw,2.1rem);background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(8px)}
 .mq div{display:inline-block;animation:mq 220s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}.mq:hover div{animation-play-state:paused}
 .ring{height:620px;perspective:1500px;display:grid;place-items:center;overflow:hidden;touch-action:pan-y;user-select:none}
-.rs{position:relative;width:170px;height:232px;transform-style:preserve-3d;cursor:grab}.rs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;box-shadow:0 24px 40px -12px #2b1a6a66;-webkit-user-drag:none;}
+.rs{position:relative;width:170px;height:232px;transform-style:preserve-3d;cursor:grab}
+.rs-item{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:14px;box-shadow:0 24px 40px -12px #2b1a6a66;overflow:hidden;display:block}
+.rs-item img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;-webkit-user-drag:none}
+.rs-item:focus-visible{outline:3px solid var(--or);outline-offset:-3px}
+.ring-ctrls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:18px}
+.ring-ctrls .chip{min-height:40px;min-width:44px;background:color-mix(in srgb,var(--s) 88%,transparent)}
+.ring-ctrls .chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#fff}
 .rv{opacity:0;transform:perspective(800px) rotateX(24deg) translateY(34px);transition:1s cubic-bezier(.2,.9,.2,1)}.rv.in{opacity:1;transform:none}
 #cbw{--cg:linear-gradient(135deg,#2b2e83,#8e2b88,#e62263,#f47920);--bg:#fff;--panel:#fff;--bub:#f2eff9;--tx:#333;--mut:#777;--line:rgba(43,46,131,.14);--ink:#1c1e55;color-scheme:light;font-family:"Plus Jakarta Sans","Segoe UI",Roboto,sans-serif}
 #cbw #fab{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));width:62px;height:62px;border:0;border-radius:50%;background:var(--cg);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(230,34,99,.4);animation:ring 2.6s infinite;z-index:40;font:800 24px 'Plus Jakarta Sans',sans-serif;border:3px solid #fff}
@@ -4984,12 +4990,14 @@ nav button.btn {
     width: 140px;
     height: 192px;
   }
-  #collection .rs img {
+  #collection .rs-item {
     background: #fff;
-    object-fit: contain;
     padding: 6px;
     box-shadow: 0 18px 34px -14px rgba(43, 26, 106, 0.42);
     border: 1px solid rgba(139, 77, 255, 0.14);
+  }
+  #collection .rs-item img {
+    object-fit: contain;
   }
 
   .bm { padding: 12px 0 4px; }
@@ -5937,7 +5945,7 @@ nav button.btn {
 </div>
 <!-- END: Brands on Our Shelves -->
 <div class="mq" id="mq" aria-hidden="true"></div>
-<section id="collection"><h2>Spin the collection</h2><p class="sub">Drag to turn the ring, or let it glide. Tap any piece to enquire.</p><div class="ring"><div class="rs" id="rs"></div></div></section>
+<section id="collection"><h2>Spin the collection</h2><p class="sub">Drag to turn the ring, use the controls or arrow keys to rotate, or let it glide. Select any piece to enquire.</p><div class="ring"><div class="rs" id="rs"></div></div><div class="ring-ctrls" role="group" aria-label="Collection showcase controls"><button type="button" class="chip" id="ringPrev" aria-label="Previous item">← Previous</button><button type="button" class="chip" id="ringPause" aria-pressed="false">Pause</button><button type="button" class="chip" id="ringNext" aria-label="Next item">Next →</button></div><div class="sl-sr" id="ringLive" aria-live="polite" aria-atomic="true"></div></section>
 <section id="occasions" class="oc"><h2 class="rv">Gift for the moment</h2><p class="sub rv" style="--d:.08s">Pick an occasion and we will open the right shelf for you.</p><div class="oc-g rv" style="--d:.15s">
   <button type="button" class="oc-t big" data-k="festive" style="--a:#ff3d9a;--b:#ff9a1f"><img class="oc-i" data-oc-slug="festive-diwali" data-n="68" src="assets/img/occasion-festive-diwali.webp" alt="Indian corporate colleagues admiring a luxury Diwali gift hamper with dry fruits and brass diyas" loading="lazy" decoding="async"><span class="oc-x"><b>Festive &amp; Diwali hampers</b><small>Gourmet boxes, idols and keepsakes</small></span><i aria-hidden="true">→</i></button>
   <button type="button" class="oc-t" data-k="onboarding" style="--a:#6a3a94;--b:#b14a98"><img class="oc-i" data-oc-slug="employee-onboarding" data-n="58" src="assets/img/occasion-employee-onboarding.webp" alt="Smiling new employee unboxing a corporate welcome kit with notebook, bottle, and hoodie" loading="lazy" decoding="async"><span class="oc-x"><b>Employee onboarding</b><small>Welcome kits for every new joiner</small></span><i aria-hidden="true">→</i></button>
@@ -7402,21 +7410,59 @@ mq();
 const rs=$('#rs'),FE_ALL=[101,107,114,131,133,134,145,163,1,19,125,92,14,45,63,95,90,140,170,167].map(n=>findIH(n)).filter(Boolean);
 const FE_MOB=FE_ALL.filter((_,i)=>i%2===0);
 const _ringSrc=u=>(location.protocol==='file:'&&u&&!/^(?:https?:|data:)/i.test(u))?'https://mysterling.in/'+String(u).replace(/^\/+/,''):u;
-let ringMob=null,ringRadius=0,ringStep=18;
+let ringMob=null,ringRadius=0,ringStep=18,ringUserPaused=rm,ringFocusPaused=false;
+const collectionSec=$('#collection'),ringPrev=$('#ringPrev'),ringNext=$('#ringNext'),ringPause=$('#ringPause'),ringLive=$('#ringLive');
+const syncRingPauseBtn=()=>{if(!ringPause)return;ringPause.setAttribute('aria-pressed',String(ringUserPaused));ringPause.textContent=ringUserPaused?'Play':'Pause'};
 const renderRing=mob=>{
+  const activeEl=document.activeElement;
+  const focusedBtn=activeEl&&rs.contains(activeEl)?activeEl.closest('button.rs-item'):null;
+  const focusedSku=focusedBtn?focusedBtn.dataset.s:null;
   ringMob=mob;
   const list=mob?FE_MOB:FE_ALL;
   ringStep=360/list.length;
   ringRadius=mob?Math.round(140/(2*Math.sin(Math.PI/list.length))+16):Math.min(620,170/(2*Math.sin(Math.PI/list.length))+14);
-  rs.innerHTML=list.map((p,i)=>`<img data-s="${p.sku}" alt="${p.n}" src="${_ringSrc(p.tu||p.u)}" loading="lazy" decoding="async" style="transform:rotateY(${i*ringStep}deg) translateZ(${ringRadius}px)" draggable="false">`).join('');
+  rs.innerHTML=list.map((p,i)=>`<button type="button" class="rs-item" data-s="${esc(p.sku)}" data-i="${i}" aria-label="View ${esc(p.n)}" style="transform:rotateY(${i*ringStep}deg) translateZ(${ringRadius}px)"><img alt="" src="${_ringSrc(p.tu||p.u)}" loading="lazy" decoding="async" draggable="false"></button>`).join('');
+  if(focusedSku){
+    const escSku=(window.CSS&&CSS.escape)?CSS.escape(focusedSku):focusedSku.replace(/["\\]/g,'\\$&');
+    const match=rs.querySelector(`button.rs-item[data-s="${escSku}"]`)||rs.querySelector('button.rs-item');
+    if(match)match.focus({preventScroll:true});
+  }
 };
 renderRing(innerWidth<=768);
-let ra=0,rv=rm?0:.12,dr=0,lx=0,mv=0,mx=0,my=0,tx=0,ty=0,cx=0,cy=0,ss=0,ov=0,hot=0;
-rs.parentElement.onpointerdown=e=>{dr=1;lx=e.clientX;mv=0};
+syncRingPauseBtn();
+let ra=0,rv=ringUserPaused?0:.12,dr=0,lx=0,mv=0,mx=0,my=0,tx=0,ty=0,cx=0,cy=0,ss=0,ov=0,hot=0;
+const getRingItems=()=>[...rs.querySelectorAll('button.rs-item')];
+const getRingIndex=()=>{const items=getRingItems();if(!items.length)return 0;const n=items.length;return((Math.round(-ra/ringStep)%n)+n)%n};
+const announceRingItem=idx=>{const list=ringMob?FE_MOB:FE_ALL,p=list[idx];if(!ringLive||!p)return;ringLive.textContent='';requestAnimationFrame(()=>{ringLive.textContent=`Showing ${p.n} (${idx+1} of ${list.length})`})};
+const stepRing=(dir,moveFocus=false)=>{
+  const items=getRingItems();if(!items.length)return;
+  const nextIdx=(getRingIndex()+dir+items.length)%items.length;
+  ra=Math.round(ra/ringStep)*ringStep-dir*ringStep;
+  rv=0;
+  if(moveFocus&&items[nextIdx])items[nextIdx].focus();
+  announceRingItem(nextIdx);
+};
+if(ringPrev)ringPrev.addEventListener('click',()=>stepRing(-1,false));
+if(ringNext)ringNext.addEventListener('click',()=>stepRing(1,false));
+if(ringPause)ringPause.addEventListener('click',()=>{ringUserPaused=!ringUserPaused;rv=(ringUserPaused||ringFocusPaused)?0:.12;syncRingPauseBtn()});
+rs.addEventListener('focusin',e=>{
+  ringFocusPaused=true;rv=0;
+  const btn=e.target.closest('button.rs-item');
+  if(btn&&!dr){const i=Number(btn.dataset.i);if(!Number.isNaN(i))ra=-i*ringStep}
+});
+rs.addEventListener('focusout',e=>{
+  if(!rs.contains(e.relatedTarget)){ringFocusPaused=false;if(!ringUserPaused)rv=.12}
+});
+if(collectionSec)collectionSec.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  e.preventDefault();
+  stepRing(e.key==='ArrowRight'?1:-1,true);
+});
+rs.parentElement.onpointerdown=e=>{if(e.target.closest('.ring-ctrls'))return;dr=1;lx=e.clientX;mv=0};
 addEventListener('pointerup',()=>dr=0);
 addEventListener('pointercancel',()=>dr=0);
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;tx=e.clientX;ty=e.clientY;ov=e.target.closest&&e.target.closest('#cbw,dialog,#slTray,#slDrawer')?1:0;hot=e.target.closest&&e.target.closest('a,button,.card,.v,.bt,.oc-t,input,select,label')?1:0;if(dr){const d=e.clientX-lx;lx=e.clientX;mv+=Math.abs(d);ra+=d*.4;rv=d*.1}});
-rs.onclick=e=>{const i=e.target.closest('img');if(i&&mv<8)openP(P.find(x=>x.sku==i.dataset.s))};
+rs.onclick=e=>{const b=e.target.closest('button.rs-item');if(!b)return;if(e.detail>0&&mv>=8)return;const p=P.find(x=>x.sku==b.dataset.s);if(p)openP(p)};
 const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));
 document.querySelectorAll('h2,.sub,.rv').forEach(e=>{e.classList.add('rv');io.observe(e)});
 document.querySelectorAll('.btn').forEach(b=>{b.onmousemove=e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.4}px)`};b.onmouseleave=()=>b.style.transform=''});
@@ -7440,7 +7486,7 @@ function dust(sp){if(!hov)return;for(let n=Math.min(4,Math.floor(sp/5));n>0;n--)
 dx.clearRect(0,0,dc.width,dc.height);for(let i=DD.length-1;i>=0;i--){const p=DD[i];p.x+=p.vx;p.y+=p.vy;p.l-=.016;if(p.l<=0){DD.splice(i,1);continue}dx.globalAlpha=p.l;dx.fillStyle=p.c;dx.fillRect(p.x,p.y,p.z,p.z)}dx.globalAlpha=1}
 (function a(t){requestAnimationFrame(a);if(document.hidden)return;t/=1000;ss+=(scrollY-ss)*.08;
 pb.style.width=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100+'%';
-if(!dr)ra+=rv,rv+=((rm?0:.12)-rv)*.02;const mobR=innerWidth<=768;if(mobR!==ringMob)renderRing(mobR);const rsc=mobR?Math.max(.50,Math.min(.72,(innerWidth-44)/510)):Math.max(.52,Math.min(1.35,innerWidth/1250));rs.parentElement.style.height=(mobR?Math.round(Math.max(245,360*rsc)):Math.round(Math.max(540,620*rsc)))+'px';rs.style.transform=`scale(${rsc}) rotateX(-8deg) rotateY(${ra}deg)`;
+const targetRv=(ringUserPaused||ringFocusPaused)?0:.12;if(!dr){ra+=rv;rv+=(targetRv-rv)*.02;if(targetRv===0&&Math.abs(rv)<.001)rv=0}const mobR=innerWidth<=768;if(mobR!==ringMob)renderRing(mobR);const rsc=mobR?Math.max(.50,Math.min(.72,(innerWidth-44)/510)):Math.max(.52,Math.min(1.35,innerWidth/1250));rs.parentElement.style.height=(mobR?Math.round(Math.max(245,360*rsc)):Math.round(Math.max(540,620*rsc)))+'px';rs.style.transform=`scale(${rsc}) rotateX(-8deg) rotateY(${ra}deg)`;
 if(!rm){const vx=tx-cx,sp=Math.hypot(vx,ty-cy);cx+=vx*.16;cy+=(ty-cy)*.16;dust(ov?0:sp);cu.style.opacity=ov?0:1;cu.style.transform=`translate(${cx-13}px,${cy-13}px) rotate(${Math.max(-35,Math.min(35,vx*.6))}deg) scale(${hot?1.5:1})`}
 if(!R||!B)return;
 const w=innerWidth>800,s=Math.min(ss/innerHeight,1),X=w?3.3:.75,mbScale=w?1:Math.max(.52,Math.min(.84,innerWidth/740));
