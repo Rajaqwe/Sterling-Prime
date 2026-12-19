@@ -664,19 +664,40 @@ dialog{max-width:min(clamp(900px,62vw,1400px),94vw)}
 .dg .sample-trigger{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;border:2px solid #6b18d8;background:linear-gradient(110deg,#f5edff,#fff);color:#35106f;box-shadow:0 8px 22px -12px #6b18d8aa}
 .dg .sample-trigger span{margin-left:auto;font-size:1.35rem;line-height:1}
 #sampleDlg{width:min(560px,94vw);max-width:560px;max-height:92vh;overflow-y:auto;padding:28px;background:#fff;color:#21183f;border:1.5px solid #ff9b25;border-radius:24px}
-#sampleDlg .sample-shell{position:relative;display:grid;gap:18px}
+#sampleDlg .sample-shell{position:relative;display:grid;gap:16px}
 #sampleDlg .sample-head small{color:#7132be;font-size:.72rem;font-weight:800;letter-spacing:.13em}
 #sampleDlg .sample-head h3{margin:7px 46px 5px 0;font-size:1.8rem;line-height:1.1}
 #sampleDlg .sample-head p{color:#716987;font-size:.92rem;line-height:1.45}
 #sampleDlg .sample-close{position:absolute;top:0;right:0;z-index:2}
+#sampleDlg .sample-terms{padding:11px 14px;border:1px solid #e4d7fb;border-left:4px solid #6b18d8;border-radius:12px;background:linear-gradient(135deg,#f8f3ff,#fff8ef);color:#352b51;font-size:.82rem;line-height:1.48}
+#sampleDlg .sample-terms strong{color:#35106f}
 #sampleDlg .sample-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 #sampleDlg label{display:grid;gap:6px;color:#352b51;font-size:.82rem;font-weight:700}
-#sampleDlg input,#sampleDlg textarea{width:100%;min-width:0;padding:12px 13px;border:1px solid #d9d2e7;border-radius:11px;background:#fff;color:#21183f;font:500 .92rem inherit;outline-offset:2px}
+#sampleDlg input,#sampleDlg select,#sampleDlg textarea{width:100%;min-width:0;padding:12px 13px;border:1px solid #d9d2e7;border-radius:11px;background:#fff;color:#21183f;font-family:inherit;font-size:.92rem;font-weight:500;outline-offset:2px}
 #sampleDlg textarea{resize:vertical;min-height:84px}
 #sampleDlg .sample-span{grid-column:1/-1}
+#sampleDlg .sample-actions{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:14px}
 #sampleDlg .sample-submit{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;border:0;cursor:pointer}
-#sampleDlg .sample-help{color:#807891;font-size:.76rem;line-height:1.45;text-align:center}
-@media(max-width:520px){#sampleDlg{padding:22px 17px;border-radius:20px}#sampleDlg .sample-fields{grid-template-columns:1fr}#sampleDlg .sample-span{grid-column:auto}}
+#sampleDlg .sample-email{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 18px;border:1.5px solid #6b18d8;border-radius:99px;background:#fff;color:#35106f;font:800 .9rem inherit;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+#sampleDlg .sample-email:hover{background:#f5edff}
+#sampleDlg .sample-help{margin-top:10px;color:#807891;font-size:.76rem;line-height:1.45;text-align:center}
+#sampleDlg .sample-confirm{display:grid;gap:11px;padding:14px 16px;border:1.5px solid #c9b5f2;border-radius:16px;background:#f9f6ff;color:#21183f}
+#sampleDlg .sample-confirm[hidden]{display:none}
+#sampleDlg .sample-confirm.is-popup-blocked{border-color:#ff9b25;background:#fff8ee}
+#sampleDlg .sample-confirm-head{display:grid;gap:4px}
+#sampleDlg .sample-confirm-head strong{color:#35106f;font-size:.94rem}
+#sampleDlg .sample-confirm.is-popup-blocked .sample-confirm-head strong{color:#9a4a00}
+#sampleDlg .sample-confirm-head p{margin:0;color:#554b6e;font-size:.82rem;line-height:1.45}
+#sampleDlg .sample-confirm-actions{display:flex;flex-wrap:wrap;gap:8px}
+#sampleDlg .sample-cf-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border:1.5px solid #d2c5ea;border-radius:99px;background:#fff;color:#35106f;font:700 .82rem inherit;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
+#sampleDlg .sample-cf-btn:hover{background:#f3ebff;border-color:#6b18d8}
+#sampleDlg .sample-confirm.is-popup-blocked .sample-cf-btn.is-fallback{border-color:#6b18d8;background:#6b18d8;color:#fff;box-shadow:0 6px 18px -10px #6b18d8cc}
+#sampleDlg .sample-confirm.is-popup-blocked .sample-cf-btn.is-fallback:hover{background:#5511b3}
+#sampleDlg .sample-confirm-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:4px;border-top:1px solid #e7dff6}
+#sampleDlg .sample-confirm-note{color:#716987;font-size:.76rem}
+#sampleDlg .sample-done{padding:8px 16px;border:0;border-radius:99px;background:#21183f;color:#fff;font:700 .8rem inherit;cursor:pointer}
+#sampleDlg .sample-done:hover{background:#35106f}
+@media(max-width:520px){#sampleDlg{padding:22px 17px;border-radius:20px}#sampleDlg .sample-fields{grid-template-columns:1fr}#sampleDlg .sample-span{grid-column:auto}#sampleDlg .sample-actions{grid-template-columns:1fr}#sampleDlg .sample-email{width:100%}#sampleDlg .sample-confirm-actions{display:grid;grid-template-columns:1fr}#sampleDlg .sample-cf-btn{width:100%}}
 
 /* Chat assistant profile sizing and alignment */
 #cbw #fab{
@@ -6371,17 +6392,38 @@ nav button.btn {
   <div class="sample-shell">
     <button class="x sample-close" type="button" aria-label="Close sample request" id="sampleClose">×</button>
     <div class="sample-head"><small>STERLING PRIME · SAMPLE REQUEST</small><h3 id="sampleTitle">Get a Sample</h3><p id="sampleProduct"></p></div>
+    <div class="sample-terms" id="sampleTerms" role="note"><strong>Sample policy:</strong> Sample charges depend on SKU and are <strong>credited in full toward your confirmed bulk order</strong>. Dispatched pan-India via express courier.</div>
     <form id="sampleForm">
       <div class="sample-fields">
         <label>Name<input name="name" id="sampleName" type="text" placeholder="Your full name" autocomplete="name" required></label>
         <label>Company<input name="company" type="text" placeholder="Company name" autocomplete="organization" required></label>
         <label>Mobile Number<input name="mobile" type="tel" placeholder="Mobile number" autocomplete="tel" inputmode="tel" pattern="[0-9+() -]{8,18}" required></label>
-        <label>Quantity<input name="quantity" type="number" min="1" step="1" placeholder="Required quantity" required></label>
-        <label class="sample-span">Delivery Address<textarea name="address" rows="3" placeholder="Full delivery address with PIN code" autocomplete="street-address" required></textarea></label>
+        <label>Sample Units<select name="sampleUnits" id="sampleUnits" required><option value="1" selected>1 unit</option><option value="2">2 units</option><option value="3">3 units</option></select></label>
+        <label>Estimated Bulk Quantity<input name="bulkQuantity" id="sampleBulkQty" type="number" min="1" step="1" inputmode="numeric" placeholder="Estimated bulk units (e.g. 50)" required></label>
+        <label>Delivery PIN Code<input name="pincode" id="samplePincode" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit PIN code" autocomplete="postal-code" title="Enter a 6-digit PIN code" required></label>
+        <label class="sample-span">Delivery Address<textarea name="address" rows="3" placeholder="Street, area, landmark and city" autocomplete="street-address" required></textarea></label>
       </div>
-      <button class="btn sample-submit" type="submit">Send Sample Request on WhatsApp <span aria-hidden="true">→</span></button>
-      <p class="sample-help">Your request will open in WhatsApp for you to review and send to Sterling Prime.</p>
+      <div class="sample-actions">
+        <button class="btn sample-submit" id="sampleWaBtn" type="submit">Send on WhatsApp <span aria-hidden="true">→</span></button>
+        <button class="sample-email" id="sampleEmailBtn" type="button">Send via Email</button>
+      </div>
+      <p class="sample-help">Your details stay saved here until you click Done, so you can retry or switch to email anytime.</p>
     </form>
+    <div class="sample-confirm" id="sampleConfirm" role="status" aria-live="polite" hidden>
+      <div class="sample-confirm-head">
+        <strong id="sampleConfirmTitle">Sample request ready</strong>
+        <p id="sampleConfirmMsg"></p>
+      </div>
+      <div class="sample-confirm-actions">
+        <a class="sample-cf-btn" id="sampleConfirmWa" target="_blank" rel="noopener noreferrer" href="#">Retry WhatsApp</a>
+        <a class="sample-cf-btn is-fallback" id="sampleConfirmEmail" href="#">Send via Email</a>
+        <button class="sample-cf-btn is-fallback" id="sampleConfirmCopy" type="button">Copy message</button>
+      </div>
+      <div class="sample-confirm-foot">
+        <span class="sample-confirm-note">Form details are kept intact until you finish.</span>
+        <button class="sample-done" id="sampleDone" type="button">Done</button>
+      </div>
+    </div>
   </div>
 </dialog>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="slBf" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12C9 4 3 3 3 8c0 3 4 5 9 4zM12 12c3-8 9-9 9-4 0 3-4 5-9 4zM12 13c-4 0-7 2-6 5 1 2 5 1 6-5zM12 13c4 0 7 2 6 5-1 2-5 1-6-5z"/><path d="M12 7v12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></symbol></svg>
@@ -7211,21 +7253,80 @@ function openP(p,dir=0){
     ],{duration:290,delay:28,easing:'cubic-bezier(.22,1,.36,1)',fill:'none'});
   };
 }
-const sampleDialog=$('#sampleDlg');
-$('#getSample').onclick=()=>{if(!curP)return;$('#sampleProduct').textContent=curP.n+(curP.sku?' · SKU: '+curP.sku:'');sampleDialog.showModal();$('#sampleName').focus()};
+const sampleDialog=$('#sampleDlg'),sampleForm=$('#sampleForm'),sampleConfirm=$('#sampleConfirm'),sampleConfirmTitle=$('#sampleConfirmTitle'),sampleConfirmMsg=$('#sampleConfirmMsg'),sampleConfirmWa=$('#sampleConfirmWa'),sampleConfirmEmail=$('#sampleConfirmEmail'),sampleConfirmCopy=$('#sampleConfirmCopy');
+let activeSampleKey='',lastSampleMessage='';
+const getSampleProductKey=p=>p?(p.sku||p.n||''):'';
+const resetSampleModal=()=>{sampleForm.reset();sampleConfirm.hidden=true;sampleConfirm.classList.remove('is-popup-blocked');lastSampleMessage='';activeSampleKey=''};
+const buildSamplePayload=(p,values)=>{
+  const message=[
+    'Hi Sterling Prime, I would like to request a sample for this product.',
+    'Product: '+p.n,'SKU: '+(p.sku||'N/A'),'Category: '+(p.c||'N/A'),
+    'Name: '+values.name,'Company: '+values.company,'Mobile: '+values.mobile,
+    'Sample units: '+values.sampleUnits,'Estimated bulk quantity: '+values.bulkQuantity,
+    'Delivery PIN code: '+values.pincode,'Delivery address: '+values.address,
+    'Please confirm sample availability, SKU sample charges (credited in full toward confirmed bulk orders), and dispatch timeline.'
+  ].join('\n');
+  const waUrl='https://wa.me/919054935136?text='+encodeURIComponent(message);
+  const mailtoUrl='mailto:info@mysterling.in?subject='+encodeURIComponent('Sample Request: '+p.n+(p.sku?' ('+p.sku+')':''))+'&body='+encodeURIComponent(message);
+  return {message,waUrl,mailtoUrl};
+};
+const submitSampleRequest=channel=>{
+  const p=curP;if(!p)return;
+  const values=Object.fromEntries(new FormData(sampleForm).entries());
+  const {message,waUrl,mailtoUrl}=buildSamplePayload(p,values);
+  lastSampleMessage=message;
+  sampleConfirmWa.href=waUrl;
+  sampleConfirmEmail.href=mailtoUrl;
+  sampleConfirmCopy.textContent='Copy message';
+  if(channel==='whatsapp'){
+    const popup=window.open(waUrl,'_blank','noopener,noreferrer');
+    if(!popup){
+      sampleConfirm.classList.add('is-popup-blocked');
+      sampleConfirmTitle.textContent='WhatsApp popup was blocked';
+      sampleConfirmMsg.textContent='Your form details are still saved above. Send your request via Email, copy the formatted message, or retry WhatsApp below.';
+    }else{
+      sampleConfirm.classList.remove('is-popup-blocked');
+      sampleConfirmTitle.textContent='WhatsApp opened with your request';
+      sampleConfirmMsg.textContent='If WhatsApp did not open cleanly, you can retry WhatsApp, switch to email, or copy the message below.';
+    }
+  }else{
+    sampleConfirm.classList.remove('is-popup-blocked');
+    sampleConfirmTitle.textContent='Email draft ready for info@mysterling.in';
+    sampleConfirmMsg.textContent='If your email app did not open automatically, use the Email, Retry WhatsApp, or Copy message buttons below.';
+    sampleConfirmEmail.click();
+  }
+  sampleConfirm.hidden=false;
+  sampleConfirm.scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+$('#getSample').onclick=()=>{
+  if(!curP)return;
+  const nextKey=getSampleProductKey(curP);
+  if(activeSampleKey&&activeSampleKey!==nextKey){
+    sampleForm.reset();
+    sampleConfirm.hidden=true;
+    sampleConfirm.classList.remove('is-popup-blocked');
+    lastSampleMessage='';
+  }
+  activeSampleKey=nextKey;
+  $('#sampleProduct').textContent=curP.n+(curP.sku?' · SKU: '+curP.sku:'');
+  sampleDialog.showModal();
+  $('#sampleName').focus();
+};
 $('#sampleClose').onclick=()=>sampleDialog.close();
 $('#sampleDlg').onclick=e=>{if(e.target===sampleDialog)sampleDialog.close()};
-$('#sampleForm').onsubmit=e=>{e.preventDefault();const values=Object.fromEntries(new FormData(e.currentTarget).entries()),p=curP;if(!p)return;
-const message=[
-'Hi Sterling Prime, I would like to request a sample for this product.',
-'Product: '+p.n,'SKU: '+(p.sku||'N/A'),'Category: '+(p.c||'N/A'),
-'Name: '+values.name,'Company: '+values.company,'Mobile: '+values.mobile,
-'Quantity required: '+values.quantity,'Delivery address: '+values.address,
-'Please confirm sample availability, sample charges and dispatch timeline.'
-].join('\n');
-const url='https://wa.me/919054935136?text='+encodeURIComponent(message);
-window.open(url,'_blank','noopener,noreferrer');sampleDialog.close();e.currentTarget.reset();
+sampleForm.onsubmit=e=>{e.preventDefault();submitSampleRequest('whatsapp')};
+$('#sampleEmailBtn').onclick=()=>{if(!sampleForm.reportValidity())return;submitSampleRequest('email')};
+sampleForm.addEventListener('input',()=>{if(!sampleConfirm.hidden){sampleConfirm.hidden=true;sampleConfirm.classList.remove('is-popup-blocked')}});
+sampleConfirmCopy.onclick=async()=>{
+  if(!lastSampleMessage)return;
+  try{await navigator.clipboard.writeText(lastSampleMessage)}catch(_){
+    const t=document.createElement('textarea');t.value=lastSampleMessage;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';
+    sampleDialog.appendChild(t);t.select();try{document.execCommand('copy')}catch(__){}t.remove();
+  }
+  sampleConfirmCopy.textContent='Copied ✓';
+  setTimeout(()=>{if(sampleConfirmCopy.textContent==='Copied ✓')sampleConfirmCopy.textContent='Copy message'},1600);
 };
+$('#sampleDone').onclick=()=>{resetSampleModal();sampleDialog.close()};
 grid.onclick=e=>{const a=e.target.closest('.sl-add');if(a){slToggle(a,Lc[+a.closest('.card').dataset.i]);return}const c=e.target.closest('.card');if(c)openP(Lc[+c.dataset.i])};
 const step=d=>{const A=Lc.includes(curP)?Lc:P,i=A.indexOf(curP);if(!A.length)return;openP(A[(i+d+A.length)%A.length],d)};
 $('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
