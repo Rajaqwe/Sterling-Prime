@@ -188,10 +188,16 @@ let last=performance.now(),t0=0,introT0=-1;
 window.__dots={n:N,info:function(){return{fps:Math.round(1000/emaDt),tier:tier,active:na,res:rs};}};
 
 let _tabHidden=document.hidden;document.addEventListener('visibilitychange',()=>{_tabHidden=document.hidden;});
+let _motionPaused=Boolean(window.SPMotion&&window.SPMotion.isPaused());
+let _rafId=0;
+function _scheduleFrame(){if(!_rafId&&!_motionPaused)_rafId=requestAnimationFrame(frame);}
+if(window.SPMotion){window.SPMotion.subscribe(p=>{_motionPaused=Boolean(p);if(_motionPaused){if(_rafId){cancelAnimationFrame(_rafId);_rafId=0;}}else{last=performance.now();_scheduleFrame();}});}
 
 function frame(now){
-  if(_tabHidden){requestAnimationFrame(frame);return;}
-  requestAnimationFrame(frame);
+  _rafId=0;
+  if(_motionPaused)return;
+  if(_tabHidden){_scheduleFrame();return;}
+  _scheduleFrame();
   if(!vis||contextLost){last=now;return;}
   let dtms=now-last;last=now;
   if(dtms>50)dtms=50;if(dtms<=0)dtms=1;
@@ -275,6 +281,6 @@ function frame(now){
   gl.bufferSubData(gl.ARRAY_BUFFER,0,pos.subarray(0,na*2));
   gl.drawArrays(gl.POINTS,0,na);
 }
-requestAnimationFrame(frame);
+_scheduleFrame();
 })();
 
