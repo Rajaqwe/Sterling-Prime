@@ -6146,24 +6146,24 @@ nav button.btn {
     <h2>Explore more details</h2>
     <span class="mob-hub-hint">Tap to open ▾</span>
   </div>
-  <div class="mob-hub-slider" role="tablist" aria-label="Quick info sections">
+  <div class="mob-hub-slider" role="group" aria-label="Quick info sections">
     <div class="mob-hub-track">
-      <button type="button" class="mob-hub-card" data-mob-sec="faq" aria-expanded="false">
+      <button type="button" class="mob-hub-card" data-mob-sec="faq" aria-expanded="false" aria-controls="faq">
         <span class="mob-hub-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
         <span class="mob-hub-txt"><b>FAQs</b><small>MOQ, samples, GST &amp; delivery</small></span>
         <span class="mob-hub-chev" aria-hidden="true">▾</span>
       </button>
-      <button type="button" class="mob-hub-card" data-mob-sec="craft" aria-expanded="false">
+      <button type="button" class="mob-hub-card" data-mob-sec="craft" aria-expanded="false" aria-controls="craft">
         <span class="mob-hub-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>
         <span class="mob-hub-txt"><b>Branding Craft</b><small>Laser, UV DTF, Screen &amp; Foil</small></span>
         <span class="mob-hub-chev" aria-hidden="true">▾</span>
       </button>
-      <button type="button" class="mob-hub-card" data-mob-sec="faq" aria-expanded="false" aria-hidden="true" tabindex="-1">
+      <button type="button" class="mob-hub-card" data-mob-sec="faq" aria-hidden="true" tabindex="-1">
         <span class="mob-hub-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
         <span class="mob-hub-txt"><b>FAQs</b><small>MOQ, samples, GST &amp; delivery</small></span>
         <span class="mob-hub-chev" aria-hidden="true">▾</span>
       </button>
-      <button type="button" class="mob-hub-card" data-mob-sec="craft" aria-expanded="false" aria-hidden="true" tabindex="-1">
+      <button type="button" class="mob-hub-card" data-mob-sec="craft" aria-hidden="true" tabindex="-1">
         <span class="mob-hub-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>
         <span class="mob-hub-txt"><b>Branding Craft</b><small>Laser, UV DTF, Screen &amp; Foil</small></span>
         <span class="mob-hub-chev" aria-hidden="true">▾</span>
@@ -9214,7 +9214,9 @@ tzT=setTimeout(showTz,1200);
       });
       cards.forEach(c => {
         c.classList.remove('is-active');
-        c.setAttribute('aria-expanded', 'false');
+        if (c.getAttribute('aria-hidden') !== 'true') {
+          c.setAttribute('aria-expanded', 'false');
+        }
       });
       hub.classList.remove('has-open');
       activeMobId = null;
@@ -9239,7 +9241,9 @@ tzT=setTimeout(showTz,1200);
       cards.forEach(c => {
         const on = c.dataset.mobSec === id;
         c.classList.toggle('is-active', on);
-        c.setAttribute('aria-expanded', String(on));
+        if (c.getAttribute('aria-hidden') !== 'true') {
+          c.setAttribute('aria-expanded', String(on));
+        }
       });
       playTone('tick', 5);
     }
