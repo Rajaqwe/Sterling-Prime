@@ -85,6 +85,8 @@ jobs:
 
           if Path("assets").is_dir():
               shutil.copytree("assets", out / "assets")
+          if Path("descriptions").is_dir():
+              shutil.copytree("descriptions", out / "descriptions")
 
           # Collect only referenced product images (thumbs & full) so we stay below Cloudflare's 20,000-file limit.
           refs = set()
