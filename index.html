@@ -22,9 +22,9 @@
 <style>
 :root{interpolate-size:allow-keywords;color-scheme:light;--bg:#fbf8ff;--s:#ffffff;--tx:#1b1438;--mu:#5d567e;--pk:#ff3d9a;--or:#ff9a1f;--bl:#2f8bff;--vi:#8b4dff;--g:linear-gradient(120deg,var(--pk),var(--or) 45%,var(--bl) 80%,var(--vi));box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 dialog:modal{overscroll-behavior:contain}dialog::backdrop{overflow:hidden;overscroll-behavior:contain}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:clip}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
 body{background:linear-gradient(120deg,#fbe5f2 0%,#f7efff 48%,#e5efff 100%) fixed;color:var(--tx);font:400 1rem/1.55 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid var(--or);outline-offset:3px}#catalogue:focus:not(:focus-visible){outline:none}
 nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:22px;padding:12px 5vw;padding-top:calc(12px + env(safe-area-inset-top,0px));background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(14px)}
 nav img{height:38px}nav .sp{flex:1}nav a.l{color:var(--mu);font-weight:600}nav a.l:hover{color:var(--tx)}
 .btn{display:inline-block;padding:12px 24px;border-radius:99px;font-weight:800;color:#fff;background:var(--g);background-size:200%;transition:.4s;box-shadow:0 10px 30px -8px var(--pk)}.btn:hover{background-position:100%;transform:translateY(-2px)}
@@ -5903,6 +5903,7 @@ nav button.btn {
 <a class="btn" href="#catalogue">Explore the catalogue</a>
 <div class="stats"><div><b data-num="8000" data-suf="+">8000+</b><small>Products range</small></div><div><b data-num="80" data-suf="+">80+</b><small>Leading partner brands</small></div><div><b data-num="10" data-num2="12" data-suf=" days">10–12 days</b><small>Delivery, pan-India</small></div></div></div>
 </header>
+<main id="main-content">
 <!-- BEGIN: Brands on Our Shelves (Kinetic Velocity Ribbon · Dynamic) -->
 <section class="sp-shelves" id="brandsOnShelves" aria-label="Brands on our shelves">
   <div class="sp-shelves-head">
@@ -5946,7 +5947,7 @@ nav button.btn {
   <button type="button" class="oc-t" data-k="healthcare" style="--a:#2f8bff;--b:#8b4dff"><img class="oc-i" data-oc-slug="healthcare-pharma" data-n="130" src="assets/img/occasion-healthcare-pharma.webp" alt="Friendly Indian doctor at a modern clinic desk with anatomical heart model and medical clipboard" loading="lazy" decoding="async"><span class="oc-x"><b>Healthcare &amp; pharma</b><small>Medical communication tools</small></span><i aria-hidden="true">→</i></button>
   <button type="button" class="oc-t wide" data-k="smart tech" style="--a:#1b1438;--b:#5b1a78"><img class="oc-i" data-oc-slug="tech-travel" data-n="165" src="assets/img/occasion-tech-travel.webp" alt="Business traveller arranging a laptop backpack, power bank, wireless earbuds, and insulated flask" loading="lazy" decoding="async"><span class="oc-x"><b>Tech, travel &amp; everyday carry</b><small>Smart gadgets, audio, bags and more</small></span><i aria-hidden="true">→</i></button>
 </div></section>
-<section id="catalogue"><h2>Corporate gifting range</h2><p class="sub">Explore 8000+ corporate gifts and curated catalogues from our brand partners across all categories. Strictly deduplicated so you get the best options at every price slab.</p>
+<section id="catalogue" tabindex="-1"><h2>Corporate gifting range</h2><p class="sub">Explore 8000+ corporate gifts and curated catalogues from our brand partners across all categories. Strictly deduplicated so you get the best options at every price slab.</p>
 <div class="tools"><input id="q" type="search" placeholder="Search products, specs, brands or SKU…" aria-label="Search products"><span id="cnt"></span></div>
 <div class="bgt-wrap" id="budgetWrap">
   <span class="bgt-lbl">
@@ -6283,6 +6284,7 @@ nav button.btn {
 <a class="cr rv" style="--d:.46s" target="_blank" rel="noopener" href="https://wa.me/919054935136?text=HELLO"><span class="cc"><svg class="ci " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1112 20a8 8 0 01-3.8-.9z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1-1.5-2-1-1 .7a4 4 0 01-1.7-1.7l.7-1-1-2z"/></svg></span><span><small>WhatsApp</small><b>Chat with us</b></span><i>→</i></a></div></div>
 <div class="ct-facts"><div class="cf rv" style="--d:.4s"><svg class="ci " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 9h8v12M7 9h2M7 13h2M7 17h2M15 13h2M15 17h2"/></svg><small>Established in</small><b>Maharashtra, India</b></div>
 <div class="cf rv" style="--d:.5s"><svg class="ci " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg><small>Delivery</small><b>Pan India · 10–12 days</b><em>from date of confirmation</em></div></div></section>
+</main>
 <footer><div class="fbig" aria-hidden="true">Gift. Delight. Repeat.</div><img id="flg" alt="Sterling Prime" style="height:64px;width:auto"><h2>Let’s make every desk a brand experience.</h2><a class="btn" href="https://wa.me/919054935136?text=HELLO">Chat on WhatsApp</a><p>Thoughtful Gifts. Stronger Relationships.<br>© 2026 Sterling Prime. All Rights Reserved. www.mysterling.in • Pan-India Corporate Gifting Solutions</p></footer>
 <dialog id="dlg" closedby="any" aria-labelledby="dn">
   <div class="dg" id="dgShell">
@@ -9310,6 +9312,19 @@ tzT=setTimeout(showTz,1200);
   }else{
     els.forEach(play);
   }
+})();
+</script>
+<script id="sp-skip-link-focus">
+(()=>{
+  const skip=document.querySelector('.skip-link[href="#catalogue"]');
+  const target=document.getElementById('catalogue');
+  if(!skip||!target)return;
+  skip.addEventListener('click',()=>{
+    if(document.activeElement!==target)target.focus({preventScroll:true});
+    requestAnimationFrame(()=>{
+      if(document.activeElement!==target)target.focus({preventScroll:true});
+    });
+  });
 })();
 </script>
 </body></html>
