@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Sterling Prime — apply 224 verified category corrections to catalog_data.js
 =============================================================================
@@ -21,7 +20,10 @@ Nothing else is touched: no titles, SKUs, prices, images, descriptions, order.
 Run from the repository root:  python3 audit/apply_category_corrections.py
 (or: python3 audit/apply_category_corrections.js --dry-run for a preview)
 """
-import json, sys, hashlib
+
+import hashlib
+import json
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -254,17 +256,18 @@ CHANGES = [
     ["sp_prod_01475", "Wallets, Cardholders & Pouches", "Corporate Apparel & Wearables"],
     ["sp_prod_01476", "Wallets, Cardholders & Pouches", "Corporate Apparel & Wearables"],
     ["sp_prod_05144", "Wallets, Cardholders & Pouches", "Power & Charging Gadgets"],
-    ["sp_prod_05365", "Wallets, Cardholders & Pouches", "Audio & Bluetooth Speakers"]
+    ["sp_prod_05365", "Wallets, Cardholders & Pouches", "Audio & Bluetooth Speakers"],
 ]
+
 
 def sha(t):
     return hashlib.sha256(t.encode("utf-8")).hexdigest()
+
 
 def main():
     dry = "--dry-run" in sys.argv
     path = Path(__file__).resolve().parent.parent / "catalog_data.js"
     raw = path.read_text(encoding="utf-8")
-    actual = sha(raw.rstrip("\r\n") + "\n") if raw.endswith("\n") else sha(raw)
     # normalize: compare content without trailing newline
     body = raw.rstrip("\n")
     print(f"catalog_data.js: {len(body)} chars, sha256={sha(body)[:16]}...")
@@ -272,10 +275,12 @@ def main():
         if sha(body) == EXPECTED_CORRECTED_SHA256:
             print("Already corrected — nothing to do.")
             return
-        sys.exit(f"SAFETY STOP: catalog_data.js does not match the audited pristine SHA-256.\n"
-                 f"  expected {EXPECTED_PRISTINE_SHA256}\n  got      {sha(body)}\n"
-                 f"Refusing to apply corrections to an unexpected file.")
-    data = json.loads(body[body.index("["): body.rindex("]") + 1])
+        sys.exit(
+            f"SAFETY STOP: catalog_data.js does not match the audited pristine SHA-256.\n"
+            f"  expected {EXPECTED_PRISTINE_SHA256}\n  got      {sha(body)}\n"
+            f"Refusing to apply corrections to an unexpected file."
+        )
+    data = json.loads(body[body.index("[") : body.rindex("]") + 1])
     assert len(data) == 4936, f"expected 4936 records, got {len(data)}"
     by_id = {p["id"]: p for p in data}
     assert len(by_id) == 4936, "duplicate Product IDs detected"
@@ -284,7 +289,10 @@ def main():
     for pid, frm, to in CHANGES:
         p = by_id[pid]
         if p["category_name"] != frm:
-            sys.exit(f"SAFETY STOP: {pid} currently in '{p["category_name"]}', expected '{frm}'. Catalogue drifted since audit; re-run verification.")
+            sys.exit(
+                f"SAFETY STOP: {pid} currently in '{p['category_name']}', expected '{frm}'. "
+                "Catalogue drifted since audit; re-run verification."
+            )
         if not dry:
             p["category_name"] = to
         applied += 1
@@ -296,13 +304,19 @@ def main():
     final = sha(out.rstrip("\n"))
     print(f"applied {applied} corrections; new sha256={final}")
     if final != EXPECTED_CORRECTED_SHA256:
-        sys.exit("WARNING: output SHA-256 does not match the reviewed corrected file — investigate before committing.")
+        sys.exit(
+            "WARNING: output SHA-256 does not match the reviewed corrected file"
+            " — investigate before committing."
+        )
     after = Counter(p["category_name"] for p in data)
     print("Category distribution changes:")
     for c in sorted(set(before) | set(after)):
         if before[c] != after[c]:
             print(f"  {c}: {before[c]} -> {after[c]}")
-    print("OK — catalog_data.js corrected. Verify the site locally before merging; main is untouched.")
+    print(
+        "OK — catalog_data.js corrected. Verify the site locally before merging; main is untouched."
+    )
+
 
 if __name__ == "__main__":
     main()
