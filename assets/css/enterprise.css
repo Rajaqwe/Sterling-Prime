@@ -1,0 +1,802 @@
+/* =====================================================================
+   1. BUDGET-SLAB FILTER CHIPS (#budgetBar) inside #catalogue
+   ===================================================================== */
+#cnt.is-filtered {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 61, 154, 0.12), rgba(139, 77, 255, 0.14));
+  border: 1px solid rgba(139, 77, 255, 0.24);
+  color: #4c1d95;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+.bgt-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+}
+.bgt-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 800 0.74rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: #5d567e;
+  white-space: nowrap;
+}
+.bgt-lbl svg {
+  width: 15px;
+  height: 15px;
+  color: var(--pk);
+}
+.bgt-dock {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid rgba(139, 77, 255, 0.18);
+  box-shadow:
+    0 12px 28px -16px rgba(43, 26, 106, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.bgt-dock::-webkit-scrollbar { display: none; }
+.bgt-pill {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: 0;
+  border-radius: 999px;
+  background: var(--g);
+  box-shadow: 0 8px 20px -6px rgba(255, 61, 154, 0.62);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.42s cubic-bezier(.22, 1, .36, 1), width 0.42s cubic-bezier(.22, 1, .36, 1), opacity 0.25s ease;
+  will-change: transform, width;
+}
+.bgt-chip {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #31275a;
+  font: 700 0.84rem/1 'Bricolage Grotesque', system-ui, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.28s ease, transform 0.2s ease;
+}
+.bgt-chip:hover { color: var(--pk); }
+.bgt-chip.on { color: #ffffff; }
+.bgt-chip .bgt-c {
+  display: none !important;
+  font: 700 0.68rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  padding: 2px 6px;
+  border-radius: 99px;
+  background: rgba(139, 77, 255, 0.11);
+  color: #6a3a94;
+  transition: background 0.28s ease, color 0.28s ease;
+}
+.bgt-chip .bgt-c:empty { display: none; }
+.bgt-chip.on .bgt-c {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+.bgt-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 24px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1.5px solid rgba(139, 77, 255, 0.20);
+  text-align: center;
+  box-shadow: 0 20px 44px -26px rgba(43, 26, 106, 0.28);
+}
+.bgt-empty b { font-size: 1.15rem; color: var(--tx); }
+.bgt-empty p { color: var(--mu); max-width: 36em; font-size: 0.94rem; }
+.bgt-empty-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px; }
+@media (max-width: 700px) {
+  .bgt-wrap { gap: 8px; margin-bottom: 14px; }
+  .bgt-dock { width: 100%; padding: 4px; }
+  .bgt-pill { top: 4px; bottom: 4px; }
+  .bgt-chip { padding: 7px 12px; font-size: 0.78rem; }
+}
+
+/* =====================================================================
+   2. BRANDING & PRINTING CRAFT STRIP (#craft)
+   ===================================================================== */
+.craft-sec {
+  position: relative;
+  margin: 18px clamp(8px, 2vw, 44px);
+  padding: clamp(38px, 4.8vw, 72px) clamp(18px, 4vw, 68px);
+  border-radius: 40px;
+  color: #fff;
+  overflow: hidden;
+  background: linear-gradient(138deg, #120b30 0%, #221157 52%, #471569 100%);
+  box-shadow: 0 42px 86px -32px rgba(20, 10, 62, 0.78);
+}
+.craft-sec::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle 420px at 88% 12%, rgba(255, 61, 154, 0.30), transparent 68%),
+    radial-gradient(circle 380px at 10% 88%, rgba(47, 139, 255, 0.24), transparent 68%),
+    radial-gradient(circle 300px at 54% 48%, rgba(255, 154, 31, 0.14), transparent 72%);
+  pointer-events: none;
+}
+.craft-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+.craft-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+.craft-head h2 {
+  color: #fff;
+  margin: 14px 0 8px;
+}
+.craft-head .sub {
+  color: #d6cef4;
+  margin: 0;
+  max-width: 44em;
+}
+.craft-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font: 800 0.74rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffe66d;
+}
+.craft-badge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff6ec4;
+  box-shadow: 0 0 10px #ff6ec4;
+}
+.craft-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.92fr) minmax(0, 1.28fr);
+  gap: clamp(18px, 2.6vw, 38px);
+  align-items: stretch;
+}
+/* Left selector stack */
+.craft-tabs {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.craft-tab {
+  flex: 1 1 auto;
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.32s cubic-bezier(.22, 1, .36, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.32s ease;
+}
+.craft-tab::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 3.5px;
+  border-radius: 99px;
+  background: var(--g);
+  opacity: 0;
+  transform: scaleY(0.3);
+  transition: opacity 0.28s ease, transform 0.38s cubic-bezier(.22, 1, .36, 1);
+}
+.craft-tab:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.26);
+  transform: translateX(4px);
+}
+.craft-tab.on {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08));
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow: 0 20px 44px -20px rgba(6, 2, 22, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  transform: translateX(6px);
+}
+.craft-tab.on::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+.craft-ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffe66d;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+.craft-ic svg { width: 21px; height: 21px; }
+.craft-tab.on .craft-ic {
+  background: var(--g);
+  border-color: transparent;
+  color: #fff;
+  transform: scale(1.06);
+  box-shadow: 0 8px 20px -6px rgba(255, 61, 154, 0.72);
+}
+.craft-tab b {
+  display: block;
+  font-size: 1.04rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.craft-tab small {
+  display: block;
+  margin-top: 3px;
+  color: rgba(218, 210, 246, 0.78);
+  font: 500 0.78rem/1.3 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+.craft-num {
+  font: 800 0.72rem/1 'Bricolage Grotesque', system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.36);
+}
+.craft-tab.on .craft-num { color: #ffe66d; }
+
+/* Right Live 3D Finish Simulator & Detail Panel */
+.craft-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(18px, 2.2vw, 28px);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.craft-sim-wrap {
+  perspective: 1000px;
+}
+.craft-sim {
+  position: relative;
+  min-height: 220px;
+  border-radius: 22px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transform-style: preserve-3d;
+  transition: transform 0.24s cubic-bezier(.22, 1, .36, 1), background 0.55s ease, box-shadow 0.45s ease;
+  box-shadow: 0 28px 54px -22px rgba(6, 2, 22, 0.78);
+  cursor: crosshair;
+}
+/* Real-time pointer-driven specular light reflection */
+.craft-sim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle 220px at var(--sx, 50%) var(--sy, 40%), rgba(255, 255, 255, 0.28), transparent 68%);
+  mix-blend-mode: screen;
+  transition: opacity 0.3s ease;
+}
+/* Laser scan sweep line animation on finish change */
+.craft-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  top: 0;
+  background: linear-gradient(90deg, transparent, #ffe66d, #ff3d9a, transparent);
+  box-shadow: 0 0 18px 4px rgba(255, 110, 196, 0.65);
+  opacity: 0;
+  pointer-events: none;
+}
+.craft-sim.is-scanning .craft-scan {
+  animation: craftScan 0.75s cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes craftScan {
+  0% { top: 0%; opacity: 0; }
+  18% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+/* 5 Distinct Material Physics Themes */
+.craft-sim[data-craft="laser"] {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 4px),
+    linear-gradient(135deg, #1c2233 0%, #2b344d 48%, #151a28 100%);
+}
+.craft-sim[data-craft="uvdtf"] {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(47, 139, 255, 0.35), transparent 55%),
+    radial-gradient(circle at 20% 80%, rgba(255, 61, 154, 0.35), transparent 55%),
+    linear-gradient(140deg, #1b1240, #2c1a66);
+}
+.craft-sim[data-craft="screen"] {
+  background:
+    radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
+    linear-gradient(145deg, #1f1b38, #32285a);
+  background-size: 10px 10px, 100% 100%;
+}
+.craft-sim[data-craft="foil"] {
+  background:
+    radial-gradient(circle at var(--sx, 50%) var(--sy, 40%), rgba(255, 215, 102, 0.24), transparent 52%),
+    linear-gradient(145deg, #130f22 0%, #241936 55%, #120d1d 100%);
+}
+.craft-sim[data-craft="rigidbox"] {
+  background:
+    linear-gradient(145deg, #1c133d 0%, #381b6e 50%, #1d123b 100%);
+}
+
+/* Specimen Plaque inside Simulator */
+.craft-specimen {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 32px;
+  border-radius: 16px;
+  text-align: center;
+  transform: translateZ(26px);
+  transition: all 0.45s cubic-bezier(.22, 1, .36, 1);
+}
+.craft-sim[data-craft="laser"] .craft-specimen {
+  border: 1px solid rgba(203, 213, 225, 0.26);
+  background: rgba(15, 20, 34, 0.42);
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.6), 0 1px 0 rgba(255,255,255,0.16);
+}
+.craft-sim[data-craft="uvdtf"] .craft-specimen {
+  border: 1.5px solid rgba(255, 255, 255, 0.36);
+  background: linear-gradient(145deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
+  box-shadow: 0 16px 32px -12px rgba(255, 61, 154, 0.55), inset 0 2px 3px rgba(255,255,255,0.55);
+}
+.craft-sim[data-craft="screen"] .craft-specimen {
+  border: 1.5px dashed rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.08);
+}
+.craft-sim[data-craft="foil"] .craft-specimen {
+  border: 1.5px solid rgba(255, 215, 102, 0.58);
+  background: linear-gradient(135deg, rgba(255, 215, 102, 0.14), rgba(202, 138, 4, 0.06));
+  box-shadow: 0 0 36px -8px rgba(255, 200, 72, 0.55), inset 0 1px 1px rgba(255, 240, 178, 0.55);
+}
+.craft-sim[data-craft="rigidbox"] .craft-specimen {
+  border: 2px solid rgba(255, 180, 92, 0.48);
+  background: linear-gradient(160deg, rgba(16, 10, 42, 0.86), rgba(45, 22, 92, 0.82));
+  box-shadow: 0 22px 44px -10px rgba(0, 0, 0, 0.72), 0 0 0 6px rgba(255, 255, 255, 0.06);
+}
+.craft-mark {
+  font: 800 clamp(1.35rem, 2.2vw, 1.95rem)/1 'Bricolage Grotesque', system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: all 0.4s ease;
+}
+.craft-sim[data-craft="laser"] .craft-mark {
+  color: #cbd5e1;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.22), 0 -1px 2px rgba(0,0,0,0.85);
+}
+.craft-sim[data-craft="uvdtf"] .craft-mark {
+  background: linear-gradient(110deg, #ff5db1, #ffb347 45%, #4cc3ff 80%, #c084fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 6px rgba(255, 61, 154, 0.45));
+}
+.craft-sim[data-craft="screen"] .craft-mark {
+  color: #ffffff;
+  letter-spacing: 0.14em;
+}
+.craft-sim[data-craft="foil"] .craft-mark {
+  background: linear-gradient(115deg, #b8860b 0%, #fff3b0 28%, #f59e0b 52%, #fef08a 76%, #ca8a04 100%);
+  background-size: 200% auto;
+  background-position: var(--sx, 50%) center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(255, 200, 72, 0.42));
+}
+.craft-sim[data-craft="rigidbox"] .craft-mark {
+  background: linear-gradient(100deg, #ffe66d, #ffb347);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.craft-mark-sub {
+  font: 700 0.70rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.70);
+}
+.craft-sim-tag {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 2;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(16, 10, 44, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font: 700 0.68rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffe66d;
+}
+.craft-sim-hint {
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  z-index: 2;
+  font: 600 0.68rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+/* Copy + Material Compatibility Matrix + Specs */
+.craft-detail-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.craft-detail-copy h3 {
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  line-height: 1.15;
+  color: #fff;
+}
+.craft-detail-copy p {
+  color: #dcd5f7;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.craft-mat-lbl {
+  display: block;
+  font: 800 0.70rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #cfc6f2;
+  margin-bottom: 8px;
+}
+.craft-mats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.craft-mat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font: 700 0.76rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.36);
+  transition: all 0.32s cubic-bezier(.22, 1, .36, 1);
+}
+.craft-mat.is-ok {
+  background: linear-gradient(135deg, rgba(255, 61, 154, 0.24), rgba(139, 77, 255, 0.26));
+  border-color: rgba(255, 230, 109, 0.52);
+  color: #fff;
+  box-shadow: 0 8px 18px -10px rgba(255, 61, 154, 0.65);
+  transform: translateY(-1px);
+}
+.craft-mat.is-ok::before {
+  content: "✓";
+  color: #ffe66d;
+  font-weight: 800;
+}
+.craft-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.craft-spec {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.craft-spec small {
+  display: block;
+  color: rgba(207, 198, 242, 0.76);
+  font: 700 0.68rem/1.2 'Plus Jakarta Sans', system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.craft-spec b {
+  display: block;
+  margin-top: 5px;
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+.craft-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
+}
+.craft-cta-btn {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+.craft-note {
+  color: rgba(218, 210, 246, 0.78);
+  font: 600 0.78rem/1.3 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.craft-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+@media (max-width: 920px) {
+  .craft-grid { grid-template-columns: 1fr; }
+  .craft-tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .craft-tabs::-webkit-scrollbar { display: none; }
+  .craft-tab {
+    flex: 0 0 auto;
+    width: auto;
+    grid-template-columns: 36px auto;
+    gap: 10px;
+    padding: 11px 14px;
+    transform: none !important;
+  }
+  .craft-tab small, .craft-num { display: none; }
+  .craft-ic { width: 36px; height: 36px; border-radius: 11px; }
+  .craft-specs { grid-template-columns: 1fr; }
+  .craft-sec { margin: 12px; padding: 32px 16px; border-radius: 26px; }
+}
+
+/* =====================================================================
+   4. B2B PROCUREMENT FAQ ACCORDION (#faq)
+   ===================================================================== */
+.faq-sec {
+  padding-top: clamp(44px, 5vw, 76px);
+  padding-bottom: clamp(44px, 5vw, 76px);
+}
+.faq-inner {
+  max-width: 1440px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.35fr);
+  gap: clamp(24px, 3.6vw, 56px);
+  align-items: start;
+}
+.faq-side {
+  position: sticky;
+  top: 96px;
+}
+.faq-side h2 { margin: 4px 0 12px; }
+.faq-side .sub { margin: 0 0 22px; }
+.faq-card-cta {
+  padding: 22px;
+  border-radius: 24px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(246, 239, 255, 0.86));
+  border: 1.5px solid rgba(139, 77, 255, 0.20);
+  box-shadow: 0 22px 46px -28px rgba(43, 26, 106, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.faq-card-cta b {
+  font-size: 1.08rem;
+  color: var(--tx);
+}
+.faq-card-cta p {
+  color: var(--mu);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.faq-card-cta .btn {
+  align-self: flex-start;
+  margin-top: 4px;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.88rem;
+  padding: 10px 20px;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.faq-item {
+  position: relative;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(93, 86, 126, 0.16);
+  box-shadow: 0 14px 32px -24px rgba(43, 26, 106, 0.32);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.3s cubic-bezier(.22, 1, .36, 1), background 0.3s ease;
+}
+.faq-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--g);
+  opacity: 0;
+  transform: scaleY(0.2);
+  transition: opacity 0.28s ease, transform 0.4s cubic-bezier(.22, 1, .36, 1);
+}
+.faq-item:hover {
+  border-color: rgba(139, 77, 255, 0.36);
+  transform: translateY(-2px);
+}
+.faq-item.is-open {
+  background: #ffffff;
+  border-color: rgba(139, 77, 255, 0.38);
+  box-shadow: 0 24px 50px -24px rgba(139, 77, 255, 0.34);
+}
+.faq-item.is-open::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+.faq-q {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 36px 1fr 34px;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 22px;
+  border: 0;
+  background: transparent;
+  color: var(--tx);
+  text-align: left;
+  font: 800 1.04rem/1.3 'Bricolage Grotesque', system-ui, sans-serif;
+  cursor: pointer;
+}
+.faq-num {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: rgba(139, 77, 255, 0.10);
+  color: #5b21b6;
+  font: 800 0.76rem/1 'Bricolage Grotesque', system-ui, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.faq-item.is-open .faq-num {
+  background: var(--g);
+  color: #fff;
+}
+.faq-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(93, 86, 126, 0.08);
+  color: var(--tx);
+  display: grid;
+  place-items: center;
+  transition: transform 0.42s cubic-bezier(.22, 1, .36, 1), background 0.3s ease, color 0.3s ease;
+}
+.faq-ico svg { width: 16px; height: 16px; }
+.faq-item.is-open .faq-ico {
+  background: var(--g);
+  color: #fff;
+  transform: rotate(45deg);
+}
+/* Silky CSS Grid-Row Collapse/Expand */
+.faq-ans-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.44s cubic-bezier(.22, 1, .36, 1);
+}
+.faq-item.is-open .faq-ans-wrap {
+  grid-template-rows: 1fr;
+}
+.faq-ans-inner {
+  overflow: hidden;
+}
+.faq-ans {
+  padding: 0 22px 22px 72px;
+  color: var(--mu);
+  font: 500 0.94rem/1.62 'Plus Jakarta Sans', system-ui, sans-serif;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.34s ease, transform 0.38s cubic-bezier(.22, 1, .36, 1);
+}
+.faq-item.is-open .faq-ans {
+  opacity: 1;
+  transform: translateY(0);
+}
+.faq-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.faq-tags span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f5efff;
+  border: 1px solid rgba(139, 77, 255, 0.22);
+  color: #5b21b6;
+  font: 700 0.72rem/1 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+@media (max-width: 900px) {
+  .faq-inner { grid-template-columns: 1fr; }
+  .faq-side { position: static; }
+  .faq-q { padding: 16px; gap: 10px; font-size: 0.96rem; grid-template-columns: 30px 1fr 30px; }
+  .faq-num { width: 30px; height: 30px; font-size: 0.72rem; }
+  .faq-ico { width: 30px; height: 30px; }
+  .faq-ans { padding: 0 16px 18px 16px; font-size: 0.88rem; }
+}
+
+/* Compact spacing in Butterfly Pill for 11 sections */
+.spqn-track { gap: 5px; }
+.spqn-btn { height: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bgt-pill, .craft-sim, .craft-scan, .faq-ans-wrap, .faq-ans, .faq-ico {
+    transition: none !important;
+    animation: none !important;
+  }
+}
