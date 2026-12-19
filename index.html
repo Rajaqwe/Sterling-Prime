@@ -548,7 +548,7 @@ dialog{max-width:min(clamp(900px,62vw,1400px),94vw)}
 .sl-ft{padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid color-mix(in srgb,var(--mu) 20%,transparent);background:var(--s);display:grid;gap:10px}
 .sl-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sl-ft input,.sl-ft select{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--mu) 30%,transparent);background:var(--bg);color:var(--tx);font:inherit}
 .sl-det{font-size:.85rem;color:var(--mu)}.sl-det summary{cursor:pointer;font-weight:700}.sl-det pre{white-space:pre-wrap;word-break:break-word;font:inherit;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:6px;max-height:150px;overflow:auto;color:var(--tx)}
-.sl-ft .btn[aria-disabled=true]{opacity:.45;pointer-events:none}.sl-links{display:flex;justify-content:space-between}.sl-lnk{background:none;border:0;color:var(--mu);cursor:pointer;text-decoration:underline;font:inherit;font-size:.85rem}
+.sl-ft .btn[aria-disabled=true]{opacity:.45;pointer-events:none}.sl-links{display:flex;justify-content:space-between;align-items:center;gap:12px}.sl-lnk{display:inline-flex;align-items:center;min-height:32px;min-width:24px;padding:6px 4px;background:none;border:0;color:var(--mu);cursor:pointer;text-decoration:underline;font:inherit;font-size:.85rem}
 .sl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}html.sl-lock{overflow:hidden}
 @media(max-width:700px){.sl-drawer{top:auto;left:0;width:100%;height:88vh;max-height:88vh;border-radius:26px 26px 0 0;transform:translateY(105%)}.sl-drawer.open{transform:none}}
 @media(max-width:520px){.sl-tray{left:14px;max-width:calc(100vw - 92px);transform:translate(0,140%)}.sl-tray.show{transform:none}.sl-add{top:6px;right:6px;height:34px;min-width:34px;padding:0 7px}.sl-add svg{width:18px;height:18px}}
@@ -566,7 +566,8 @@ dialog{max-width:min(clamp(900px,62vw,1400px),94vw)}
 #chips{display:flex;flex-direction:column;gap:8px;width:100%;max-width:100%;overflow:visible;padding:0;scrollbar-width:none;overscroll-behavior:initial}
 #chips .category-line{display:flex;align-items:center;gap:10px;width:100%;min-width:0}
 #chips .category-line>.catalogue-marquee{flex:1 1 auto;width:auto;min-width:0}
-#chips .all-products-fixed{flex:none;margin-bottom:10px}
+#chips .all-products-row{justify-content:flex-start}
+#chips .all-products-fixed{flex:none;align-self:flex-start;margin-bottom:0}
 .catalogue-marquee-track{display:flex;width:max-content;animation:catalogueMarquee var(--duration,60s) linear infinite;will-change:transform}
 .catalogue-marquee.is-reverse .catalogue-marquee-track{animation-direction:reverse}
 .catalogue-marquee-set{display:flex;flex:none;align-items:center;gap:10px;padding-right:10px}
@@ -6385,7 +6386,7 @@ nav button.btn {
   </div>
 </dialog>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="slBf" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12C9 4 3 3 3 8c0 3 4 5 9 4zM12 12c3-8 9-9 9-4 0 3-4 5-9 4zM12 13c-4 0-7 2-6 5 1 2 5 1 6-5zM12 13c4 0 7 2 6 5-1 2-5 1-6-5z"/><path d="M12 7v12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></symbol></svg>
-<button class="sl-tray" id="slTray" type="button" aria-haspopup="dialog" aria-controls="slDrawer"><span class="sl-ic"><img id="slIcon" alt=""></span><span>My shortlist</span><span class="sl-tc" id="slCount">0</span></button>
+<button class="sl-tray" id="slTray" type="button" aria-haspopup="dialog" aria-controls="slDrawer"><span class="sl-ic"><img id="slIcon" alt=""></span><span>My shortlist</span> <span class="sl-tc" id="slCount">0</span></button>
 <div class="sl-shade" id="slShade"></div>
 <aside class="sl-drawer" id="slDrawer" role="dialog" aria-modal="true" aria-labelledby="slH" inert>
 <div class="sl-dh"><h2 id="slH">Your shortlist</h2><span class="sl-n" id="slN"></span><span class="sl-sp"></span><button class="sl-x" id="slX" type="button" aria-label="Close shortlist">×</button></div>
@@ -6414,7 +6415,7 @@ function slSay(t){const l=slq('#slLive');l.textContent='';setTimeout(()=>l.textC
 function slMsg(){const co=slq('#slCo').value.trim(),oc=slq('#slOc').value,mk=n=>"Hi Sterling Prime, I'd like a quote for these shortlisted products:\n\n"+SL.map((x,i)=>`${i+1}. ${String(x.n).slice(0,n)} (SKU: ${x.sku})`).join('\n')+(co?'\n\nCompany: '+co:'')+(oc?(co?'\n':'\n\n')+'Occasion: '+oc:'')+'\n\nPlease share bulk pricing, customisation options and delivery timelines.';let m=mk(200);if(encodeURIComponent(m).length>3500)m=mk(48);return m}
 function slPaint(){const n=SL.length;
 document.querySelectorAll('.sl-add').forEach(b=>{const on=slHas(b.dataset.sku),nm=(b.closest('.card')&&b.closest('.card').querySelector('b')||{}).textContent||'';b.setAttribute('aria-pressed',on);b.title=on?'In shortlist':'Add to shortlist';b.setAttribute('aria-label',(on?'Remove from':'Add to')+' shortlist: '+nm);b.querySelector('span').textContent=on?'In shortlist':'Add to shortlist'});
-const t=slq('#slTray');slq('#slCount').textContent=n;t.setAttribute('aria-label',`Open shortlist, ${n} ${n==1?'item':'items'}`);slq('#slN').textContent=n?`${n} ${n==1?'item':'items'}`:'';if(!n)t.classList.remove('show');
+const t=slq('#slTray');slq('#slCount').textContent=n;t.setAttribute('aria-label',`My shortlist, ${n} ${n==1?'item':'items'}`);slq('#slN').textContent=n?`${n} ${n==1?'item':'items'}`:'';if(!n)t.classList.remove('show');
 if(typeof curP!=='undefined'&&curP)slDlg(curP);slList()}
 function slList(){const l=slq('#slList');
 const slImgSrc=u=>{if(!u)return '';if(location.protocol==='file:'&&!/^(?:https?:|data:)/i.test(u))return 'https://mysterling.in/'+String(u).replace(/^\/+/,'');return u;};
@@ -6913,14 +6914,15 @@ function loadNextProducts(){if(loadingMoreProducts||drawn>=Lc.length)return;load
 function count(el,n){let v=0;const st=Math.ceil(n/40),t=setInterval(()=>{v=Math.min(n,v+st);el.textContent=fmt(v);if(v>=n)clearInterval(t)},30)}
 function mq(){$('#mq').innerHTML='<div>'+CATS.map(c=>c+' ✦ ').join('').repeat(CATS.length>12?3:8)+'</div>'}
 function marqueeSet(html,hidden=false){const content=hidden?html.replace(/<button /g,'<button tabindex="-1" '):html;return `<div class="catalogue-marquee-set"${hidden?' aria-hidden="true"':''}>${content}</div>`}
-function marqueeRow(items,reverse=false,fixedAll=false){const html=items.join('');const rail=`<div class="catalogue-marquee${reverse?' is-reverse':''}" aria-label="${reverse?'More categories':'Categories'}"><div class="catalogue-marquee-track">${marqueeSet(html)}${marqueeSet(html,true)}</div></div>`;return `<div class="category-line">${fixedAll?'<button class="chip all-products-fixed" data-c="">All products</button>':''}${rail}</div>`}
+function marqueeRow(items,reverse=false){const html=items.join('');const rail=`<div class="catalogue-marquee${reverse?' is-reverse':''}" aria-label="${reverse?'More categories':'Categories'}"><div class="catalogue-marquee-track">${marqueeSet(html)}${marqueeSet(html,true)}</div></div>`;return `<div class="category-line">${rail}</div>`}
 function speedMarquees(){document.querySelectorAll('.catalogue-marquee').forEach(rail=>{const first=rail.querySelector('.catalogue-marquee-set:not([aria-hidden="true"])');if(!first)return;const width=first.scrollWidth||first.getBoundingClientRect().width||1500,pps=rail.id==='brails'?34:44;rail.style.setProperty('--duration',Math.max(18,width/pps)+'s')})}
 function pauseMarquee(rail){if(!rail)return;rail.classList.add('is-paused');clearTimeout(rail._resumeTimer);rail._resumeTimer=setTimeout(()=>rail.classList.remove('is-paused'),3000)}
 const CAT_ORDER=['Festive & Corporate Gift Hampers','Dry Fruits, Chocolates & Gourmet Foods','Executive Combo Gift Sets','Employee Onboarding Kits','Gift Hampers Packaging & Baskets','Smartwatches & Fitness Wearables','Smart Tech & Computer Accessories','Audio & Bluetooth Speakers','Power & Charging Gadgets','Home & Desk Lighting','Eco-Friendly Bamboo, Cork & Sustainable Gifts','Bottles, Sippers & Flasks','Mugs, Cups & Glassware','Electrical Home & Kitchen Appliances','Cookware & Kitchen Tools','Dining Sets & Lunch Boxes','Diaries, Notebooks & Planners','Pens & Luxury Writing','Desk Organizers & Stands','Keychains, Lanyards & Giveaways','Backpacks & Laptop Bags','Luggage, Trolleys & Duffels','Wallets, Cardholders & Pouches','Car & Travel Accessories','Umbrellas & Outdoor','Home Decor, Frames & Planters','Candles & Aroma Diffusers','Perfumes, Grooming & Personal Care','Wellness & Massagers','Corporate Apparel & Wearables','Clocks, Watches & Timepieces','Trophies, Awards & Medals','Divine Idols & Pooja Gifts','Silver, Brass & Copper Artifacts','Barware & Cocktail Sets','Healthcare & Medical Communication'];
 function chips(){const cc={};P.forEach(p=>{if(p.c)cc[p.c]=(cc[p.c]||0)+1});const seen=new Set(Object.keys(cc));CATS=[...CAT_ORDER.filter(c=>seen.has(c)),...[...seen].filter(c=>!CAT_ORDER.includes(c)).sort()];
 const categoryItems=CATS.map((k,i)=>`<button class="chip" data-c="${i}">${esc(k)}</button>`);
 const perRow=Math.ceil(categoryItems.length/3),rows=[categoryItems.slice(0,perRow),categoryItems.slice(perRow,perRow*2),categoryItems.slice(perRow*2)];
-$('#chips').innerHTML=rows.map((items,i)=>items.length?marqueeRow(items,i===1,i===0):'').join('');
+const allRow='<div class="category-line all-products-row"><button class="chip all-products-fixed" data-c="">All products</button></div>';
+$('#chips').innerHTML=allRow+rows.map((items,i)=>items.length?marqueeRow(items,i===1):'').join('');
 const SL=window.SP_SHELF_LOGOS||{},DL=window.SP_DARK_LOGO_PLATES||new Set(),brandItems=P.length>200?BR.map(b=>{const n=P.filter(p=>b[2].includes(p.b)).length,f=SL[b[0]];if(!n||!f)return'';const cls=DL.has(b[0])?' class="bm-dark-plate"':'',img=`<img${cls} src="assets/brand_logos_shelves/${f}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`;return `<button class="chip bchip" data-b="${b[0]}" title="${b[1]}">${img}<span class="bname">${esc(b[1])}</span></button>`}).filter(Boolean):[];
 $('#brails').innerHTML=brandItems.length?`<div class="catalogue-marquee-track">${marqueeSet(brandItems.join(''))}${marqueeSet(brandItems.join(''),true)}</div>`:'';
 mark();mq();requestAnimationFrame(speedMarquees)}
