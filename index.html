@@ -1454,47 +1454,6 @@ dialog{max-width:min(clamp(900px,62vw,1400px),94vw)}
   font-size: .9rem;
 }
 
-/* Graceful hide on live servers when image is missing; friendly local file:// picker */
-.trust-pic.is-missing {
-  display: none;
-}
-.trust-pic.is-missing.is-local {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 20px;
-  text-align: center;
-  cursor: pointer;
-  border: 2px dashed rgba(139, 77, 255, .42);
-  background: rgba(139, 77, 255, .07);
-}
-#about .trust-pic.is-missing.is-local {
-  border-color: rgba(255, 255, 255, .38);
-  background: rgba(255, 255, 255, .08);
-  color: #fff;
-}
-.trust-pic.is-missing img,
-.trust-pic.is-missing .trust-cap {
-  display: none;
-}
-.trust-local-hint {
-  font-size: .82rem;
-  font-weight: 700;
-  color: inherit;
-  opacity: .88;
-}
-.trust-local-btn {
-  padding: 6px 14px;
-  border-radius: 99px;
-  border: 1px solid currentColor;
-  background: transparent;
-  color: inherit;
-  font: 700 .78rem 'Bricolage Grotesque', system-ui, sans-serif;
-  cursor: pointer;
-}
-
 @media (max-width: 800px) {
   .ab-team {
     grid-template-columns: 1fr;
@@ -5968,22 +5927,22 @@ nav button.btn {
   <li class="rv">
     <span class="jn-n">1</span>
     <div class="jn-c"><h3>Pick</h3><p>Browse 8000+ products, or tell us your occasion, quantity and budget. You can also chat with Aanya to share your requirement.</p></div>
-    <div class="jn-media"><figure class="trust-pic" data-trust-slot="client-collaboration"><img src="assets/img/journey-client-collaboration.webp" alt="Sterling Prime consultant collaborating with corporate HR clients over sample gift boxes" loading="lazy" decoding="async"><figcaption class="trust-cap">Client collaboration in action</figcaption></figure></div>
+    <div class="jn-media"><figure class="trust-pic"><img src="assets/img/journey-client-collaboration.webp" alt="Sterling Prime consultant collaborating with corporate HR clients over sample gift boxes" loading="lazy" decoding="async"><figcaption class="trust-cap">Client collaboration in action</figcaption></figure></div>
   </li>
   <li class="rv">
     <span class="jn-n">2</span>
     <div class="jn-c"><h3>Brand</h3><p>Share your logo and we apply it with the printing or branding that suits each product, then send you a mock-up.</p></div>
-    <div class="jn-media"><figure class="trust-pic" data-trust-slot="behind-the-scenes-craft"><img src="assets/img/journey-behind-the-scenes.webp" alt="Print specialist inspecting custom branded corporate notebook and Pantone colour match" loading="lazy" decoding="async"><figcaption class="trust-cap">Behind-the-scenes print &amp; colour check</figcaption></figure></div>
+    <div class="jn-media"><figure class="trust-pic"><img src="assets/img/journey-behind-the-scenes.webp" alt="Print specialist inspecting custom branded corporate notebook and Pantone colour match" loading="lazy" decoding="async"><figcaption class="trust-cap">Behind-the-scenes print &amp; colour check</figcaption></figure></div>
   </li>
   <li class="rv">
     <span class="jn-n">3</span>
     <div class="jn-c"><h3>Approve</h3><p>Review the mock-up and quotation, ask for changes, and confirm when you are happy.</p></div>
-    <div class="jn-media"><figure class="trust-pic" data-trust-slot="03_approve"><img src="assets/img/journey-approve.webp" alt="Client reviewing custom branded corporate gift mock-up and GST quotation for final approval" loading="lazy" decoding="async"><figcaption class="trust-cap">Mock-up &amp; quotation sign-off</figcaption></figure></div>
+    <div class="jn-media"><figure class="trust-pic"><img src="assets/img/journey-approve.webp" alt="Client reviewing custom branded corporate gift mock-up and GST quotation for final approval" loading="lazy" decoding="async"><figcaption class="trust-cap">Mock-up &amp; quotation sign-off</figcaption></figure></div>
   </li>
   <li class="rv">
     <span class="jn-n">4</span>
     <div class="jn-c"><h3>Take flight</h3><p>We produce, pack and deliver pan-India, typically 10–12 days from the date of confirmation.</p></div>
-    <div class="jn-media"><figure class="trust-pic" data-trust-slot="real-result-handover"><img src="assets/img/journey-handover.webp" alt="On-site delivery handover of branded corporate gift hampers to smiling client team" loading="lazy" decoding="async"><figcaption class="trust-cap">On-site handover &amp; launch delivery</figcaption></figure></div>
+    <div class="jn-media"><figure class="trust-pic"><img src="assets/img/journey-handover.webp" alt="On-site delivery handover of branded corporate gift hampers to smiling client team" loading="lazy" decoding="async"><figcaption class="trust-cap">On-site handover &amp; launch delivery</figcaption></figure></div>
   </li>
 </ol></div></section>
 <section id="craft" class="craft-sec">
@@ -6092,7 +6051,7 @@ nav button.btn {
 <p>From practical desk accessories, luxury drinkware and smart electronics to executive joiner kits, festive gourmet hampers and medical communication models, our portfolio covers every corporate occasion and budget.</p></article>
 <div class="ab-stats"><div class="st rv" style="--d:.25s"><b data-num="8000" data-suf="+">8000+</b><small>Products range</small></div><div class="st rv" style="--d:.35s"><b data-num="80" data-suf="+">80+</b><small>Leading partner brands</small></div><div class="st rv" style="--d:.45s"><b>Custom</b><small>Logo branding on every product</small></div><div class="st rv" style="--d:.55s"><b data-num="10" data-num2="12">10–12</b><small>Days, pan-India delivery</small></div></div></div>
 <div class="ab-team rv" style="--d:.2s">
-  <figure class="trust-pic" data-trust-slot="meet-the-team">
+  <figure class="trust-pic">
     <img src="assets/img/about-meet-the-team.webp" alt="Sterling Prime corporate gifting specialists in their sunlit Mumbai studio" loading="lazy" decoding="async">
     <figcaption class="trust-cap">Lower Parel studio · Mumbai team</figcaption>
   </figure>
@@ -6263,7 +6222,7 @@ nav button.btn {
 </section>
 <section id="contact" class="ct"><span class="eyc rv">Get in touch</span><h2 class="rv" style="--d:.08s">Company details</h2><p class="sub rv" style="--d:.16s">Reach our team for quotes, mock-ups and bulk orders.</p>
 <div class="ct-support rv" style="--d:.18s">
-  <figure class="trust-pic" data-trust-slot="friendly-support">
+  <figure class="trust-pic">
     <img src="assets/img/contact-friendly-support.webp" alt="Friendly Sterling Prime client success specialist assisting a corporate gifting enquiry" loading="lazy" decoding="async">
     <figcaption class="trust-cap">Client success &amp; onboarding desk</figcaption>
   </figure>
@@ -7582,92 +7541,6 @@ tz.onkeydown=function(e){if(e.key==='Enter')open()};
 document.getElementById('fab').onclick=open;document.getElementById('x').onclick=close;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('open'))close()});
 tzT=setTimeout(showTz,1200);
-})();
-</script><script>
-(()=>{
-  const isLocal = location.protocol === 'file:';
-  const getTrustCandidates = im => {
-    if (im._trustCandidates) return im._trustCandidates;
-    const raw = im.getAttribute('src') || '';
-    const m = raw.match(/^(assets\/(?:trust|Trust)\/)([^/.]+)(\.[a-z0-9]+)$/i);
-    if (!m) {
-      im._trustCandidates = [];
-      return im._trustCandidates;
-    }
-    const base = m[2], ext = m[3].toLowerCase();
-    const bases = [base];
-    if (base.includes('_')) bases.push(base.replace(/_/g, '-'));
-    else if (base.includes('-')) bases.push(base.replace(/-/g, '_'));
-    const exts = [ext, '.png', '.jpg', '.jpeg', '.webp'].filter((v, i, a) => a.indexOf(v) === i);
-    const dirs = ['assets/trust/', 'assets/Trust/'];
-    const list = [];
-    for (const b of bases) {
-      for (const e of exts) {
-        for (const d of dirs) {
-          const cand = d + b + e;
-          if (cand !== raw && !list.includes(cand)) list.push(cand);
-        }
-      }
-    }
-    im._trustCandidates = list;
-    return list;
-  };
-  const tryAltCase = im => {
-    const list = getTrustCandidates(im);
-    const idx = +(im.dataset.altIdx || 0);
-    if (idx < list.length) {
-      im.dataset.altIdx = String(idx + 1);
-      im.src = list[idx];
-      return true;
-    }
-    return false;
-  };
-
-  // Also add assets/Trust/ case-fallback to value-card photos
-  document.querySelectorAll('#about .v .v-photo').forEach(im => {
-    im.addEventListener('error', () => { tryAltCase(im); });
-  });
-
-  document.querySelectorAll('.trust-pic').forEach(fig => {
-    const im = fig.querySelector('img');
-    if (!im) return;
-    const slot = fig.dataset.trustSlot || 'photo';
-    const onOk = () => {
-      if (im.naturalWidth > 0) {
-        fig.classList.remove('is-missing', 'is-local');
-        fig.querySelectorAll('.trust-local-hint,.trust-local-btn,input[type=file]').forEach(el => el.remove());
-      }
-    };
-    const onFail = () => {
-      if (tryAltCase(im)) return;
-      fig.classList.add('is-missing');
-      if (isLocal && !fig.querySelector('.trust-local-btn')) {
-        fig.classList.add('is-local');
-        const hint = document.createElement('span');
-        hint.className = 'trust-local-hint';
-        hint.textContent = 'Save as assets/trust/' + slot + '.png — or preview now:';
-        const inp = document.createElement('input');
-        inp.type = 'file';
-        inp.accept = 'image/*';
-        inp.hidden = true;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'trust-local-btn';
-        btn.textContent = 'Choose photo';
-        btn.onclick = e => { e.stopPropagation(); inp.click(); };
-        fig.onclick = () => { if (fig.classList.contains('is-missing')) inp.click(); };
-        inp.onchange = () => {
-          const f = inp.files && inp.files[0];
-          if (!f) return;
-          im.src = URL.createObjectURL(f);
-        };
-        fig.append(hint, btn, inp);
-      }
-    };
-    im.addEventListener('load', onOk);
-    im.addEventListener('error', onFail);
-    if (im.complete) { im.naturalWidth > 0 ? onOk() : onFail(); }
-  });
 })();
 </script>
 
